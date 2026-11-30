@@ -1007,3 +1007,21 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-11-27,FTNT,139.48,In Zone,Zulaufend,"Abwarten – Kauflimit bei 138,68 (-0,6 % vom aktuellen Kurs)"
 2026-11-26,SAN.PA,98.83,In Zone,Zulaufend,"Abwarten – Kauflimit bei 97,73 (-1,1 % vom aktuellen Kurs)"
 2026-11-27,005930.KS,179100.0,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-11-30,GOOGL,295.16,In Zone,Zulaufend,"Abwarten – Kauflimit bei 284,36 (-3,7 % vom aktuellen Kurs)"
+2026-11-30,ZTS,81.38,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-11-30,ADBE,226.43,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-11-30,QCOM,170.73,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-11-30,CSCO,98.13,In Zone,Zulaufend,"Abwarten – Kauflimit bei 97,57 (-0,6 % vom aktuellen Kurs)"
+2026-11-30,MU,690.46,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-11-30,ANET,182.14,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-11-30,COST,1079.73,Impuls vollendet,Zulaufend,"Abwarten – Kauflimit bei 849,71 (-21,3 % vom aktuellen Kurs)"
+2026-11-30,MCD,278.34,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-11-30,DIS,128.57,Neues Hoch / Trend läuft,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-11-30,GS,829.52,In Zone,Zulaufend,"Abwarten – Kauflimit bei 819,30 (-1,2 % vom aktuellen Kurs)"
+2026-11-30,BRK-B,573.89,Impuls vollendet,Zulaufend,"Abwarten – Kauflimit bei 468,16 (-18,4 % vom aktuellen Kurs)"
+2026-11-30,NU,12.98,In Zone,Zulaufend,"Abwarten – Kauflimit bei 12,97 (-0,0 % vom aktuellen Kurs)"
+2026-11-30,DE,659.11,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-11-30,ALV.DE,466.8,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 405,57 erwartet"
+2026-11-30,ASML.AS,1222.0,In Zone,Zulaufend,"Abwarten – Kauflimit bei 1219,47 (-0,2 % vom aktuellen Kurs)"
+2026-11-30,FTNT,144.42,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-11-30,ZS,260.46,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
