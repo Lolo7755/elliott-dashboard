@@ -1030,3 +1030,24 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-01,ASML.AS,1211.8,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
 2026-12-01,000660.KS,1260000.0,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
 2026-12-01,ASML.AS,1226.0,In Zone,Zulaufend,"Abwarten – Kauflimit bei 1219,47 (-0,5 % vom aktuellen Kurs)"
+2026-12-01,TXN,295.0,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-01,MRVL,153.67,Nachkaufbereich,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-01,CSGP,32.11,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-01,NVDA,156.67,In Zone,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-01,META,647.97,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-01,AMD,463.7,In Zone,Zulaufend,"Abwarten – Kauflimit bei 427,81 (-7,7 % vom aktuellen Kurs)"
+2026-12-01,CSCO,101.68,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-01,SNOW,300.05,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-01,MU,731.58,In Zone (unten),Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-01,ANET,195.73,In Zone,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-01,ABNB,184.54,In Zone,Zulaufend,"Abwarten – Kauflimit bei 182,34 (-1,2 % vom aktuellen Kurs)"
+2026-12-01,PFE,28.28,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-01,CAT,590.44,In Zone (unten),Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-01,DE,653.25,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 575,67 (-11,9 % vom aktuellen Kurs)"
+2026-12-01,UPS,115.31,Welle 5 läuft,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-01,ASML.AS,1216.2,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-01,OR.PA,449.65,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 400,20 erwartet"
+2026-12-01,NOVO-B.CO,284.4,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-01,RR.L,1344.8,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-11-30,8035.T,8723.0,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-01,LITE,580.35,In Zone (unten),Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
