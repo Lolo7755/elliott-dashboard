@@ -1029,3 +1029,4 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-11-30,NU,12.97,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
 2026-12-01,ASML.AS,1211.8,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
 2026-12-01,000660.KS,1260000.0,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-01,ASML.AS,1226.0,In Zone,Zulaufend,"Abwarten – Kauflimit bei 1219,47 (-0,5 % vom aktuellen Kurs)"
