@@ -1071,3 +1071,29 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-02,CRWD,239.25,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
 2026-12-02,COST,1090.29,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 849,71 erwartet"
 2026-12-02,CAT,586.2,Welle 5 läuft,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-03,FISV,55.14,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-03,TXN,294.63,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-03,PG,175.14,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 163,39 erwartet"
+2026-12-03,AAPL,346.85,Impuls vollendet,Zulaufend,"Abwarten – Kauflimit bei 315,98 (-8,9 % vom aktuellen Kurs)"
+2026-12-03,META,627.51,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-03,AVGO,344.08,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-03,AMD,490.43,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-03,QCOM,169.03,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-03,PLTR,181.77,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 133,86 (-26,4 % vom aktuellen Kurs)"
+2026-12-03,PANW,461.91,Alternativ: Korrektur beendet,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 318,36 erwartet"
+2026-12-03,SNOW,283.64,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-03,ABNB,182.18,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-03,BKNG,147.92,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-03,MCD,281.09,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-03,PFE,28.31,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-03,CAT,596.19,In Zone,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-03,DE,665.78,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-03,ALV.DE,464.2,Impuls vollendet,Zulaufend,"Abwarten – Kauflimit bei 405,57 (-12,6 % vom aktuellen Kurs)"
+2026-12-03,BAS.DE,51.05,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-03,IFX.DE,47.86,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-03,ASML.AS,1263.8,In Zone,Zulaufend,"Abwarten – Kauflimit bei 1219,47 (-3,5 % vom aktuellen Kurs)"
+2026-12-03,OR.PA,457.2,Impuls vollendet,Neues Hoch / Trend läuft,Kein Einstieg im Hoch – auf Korrektur warten; Bestand halten
+2026-12-03,SHEL.L,3765.5,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 2875,41 (-23,6 % vom aktuellen Kurs)"
+2026-12-03,ITX.MC,59.66,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 44,66 erwartet"
+2026-12-02,8035.T,8777.0,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-03,ZS,302.75,In Zone (unten),Zulaufend,"Abwarten – Kauflimit bei 292,42 (-3,4 % vom aktuellen Kurs)"
