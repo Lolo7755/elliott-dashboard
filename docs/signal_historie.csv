@@ -1159,3 +1159,26 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-07,SHEL.L,3806.5,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
 2026-12-04,ACHR,3.38,,Abwärtstrend,"Kein Long-Einstieg – erst über 5,07 (letztes Zwischenhoch) wieder interessant"
 2026-12-07,BESI.AS,138.7,,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-07,FISV,54.71,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-07,UNH,358.55,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-07,META,650.6,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-07,AVGO,310.22,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-07,QCOM,155.93,Nachkaufbereich,Abwärtstrend,"Kein Long-Einstieg – erst über 183,40 (letztes Zwischenhoch) wieder interessant"
+2026-12-07,PANW,455.14,Impuls vollendet,Zulaufend,"Abwarten – Kauflimit bei 319,42 (-29,8 % vom aktuellen Kurs)"
+2026-12-07,SNOW,282.54,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-07,MU,678.12,Welle 5 läuft,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-07,ANET,191.1,Welle 5 läuft,Zulaufend,"Abwarten – Kauflimit bei 185,98 (-2,7 % vom aktuellen Kurs)"
+2026-12-07,ABNB,184.18,In Zone,Zulaufend,"Abwarten – Kauflimit bei 182,34 (-1,0 % vom aktuellen Kurs)"
+2026-12-07,BKNG,148.69,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-07,MELI,1467.1,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-07,TSLA,368.12,Welle 5 läuft,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-07,GS,801.48,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-07,BRK-B,576.33,Impuls vollendet,Zulaufend,"Abwarten – Kauflimit bei 468,16 (-18,8 % vom aktuellen Kurs)"
+2026-12-07,CAT,563.65,Welle 5 läuft,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-07,BAS.DE,51.62,Nachkaufbereich,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-07,ASML.AS,1222.6,In Zone,Zulaufend,"Abwarten – Kauflimit bei 1219,47 (-0,3 % vom aktuellen Kurs)"
+2026-12-07,OR.PA,464.5,Zulaufend,Neues Hoch / Trend läuft,Kein Einstieg im Hoch – auf Korrektur warten; Bestand halten
+2026-12-07,INFY,13.19,Zulaufend,Neues Hoch / Trend läuft,Kein Einstieg im Hoch – auf Korrektur warten; Bestand halten
+2026-12-07,BHP,75.99,Welle 5 läuft,Zulaufend,"Abwarten – Kauflimit bei 71,15 (-6,4 % vom aktuellen Kurs)"
+2026-12-07,LITE,552.29,Welle 5 läuft,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-07,ZS,273.85,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
