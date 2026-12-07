@@ -1,0 +1,116 @@
+/* ===== Vorschau-Varianten (nur vorschau.html) ===== */
+.pv{margin-bottom:18px}
+.pv[hidden]{display:none}
+.pvhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:10px}
+.pvhead .ph{margin:0}
+.pvdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:1px}
+.pvdot.kauf{background:var(--green)} .pvdot.verkauf{background:var(--red)}
+.pvleg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:12px}
+.pvleg-bar{display:inline-block;width:140px;height:8px;border-radius:6px;background:linear-gradient(90deg,var(--red),var(--panel2),var(--green))}
+
+/* --- Umschalter unten --- */
+.pvbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:58;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;
+  border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.22);max-width:calc(100vw - 20px);overflow-x:auto}
+.pvbar-t{font:700 12px var(--display);padding:0 8px 0 10px;color:var(--mute);white-space:nowrap}
+.pvbar button,.pvbar-d,.pvbar-x{font:600 13px var(--font);color:var(--txt);background:none;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.pvbar button:hover,.pvbar-x:hover{background:var(--hover)}
+.pvbar button[aria-pressed="true"]{background:var(--grad);color:#fff}
+.pvbar-d{display:flex;align-items:center;gap:6px;border-left:1px solid var(--line);border-radius:0;margin-left:2px}
+.pvbar-d input{accent-color:var(--accent);margin:0}
+.pvbar-x{color:var(--mute);border-left:1px solid var(--line);border-radius:0 999px 999px 0}
+body{padding-bottom:76px}
+
+/* --- A: Wellen-Fokus --- */
+.pvA{padding:0;overflow:hidden;background:radial-gradient(700px 320px at 15% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--panel)}
+.pvA-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.pvA-chart{min-height:260px;padding:14px 0 6px 10px}
+.pvA-chart svg{display:block}
+.pvA-info{padding:22px 22px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.pvA-kicker{margin:0;font-size:12px;color:var(--accent);font-weight:700}
+.pvA-name{margin:0;font-size:28px;line-height:1.1;font-weight:800}
+.pvA-kurs{font:700 22px var(--display);font-variant-numeric:tabular-nums}
+.pvA-kurs span{font-size:15px;margin-left:6px}
+.pvA-status{font-size:13px;color:var(--mute)}
+.pvA-status b{color:var(--txt)}
+.pvA-dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.pvA-dl div{background:var(--panel2);border-radius:var(--r-sm);padding:8px 10px}
+.pvA-dl dt{font-size:11px;color:var(--mute)} .pvA-dl dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}
+.pvA-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pvA-chips button{font:600 12px var(--font);color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}
+.pvA-chips button[aria-selected="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel2))}
+.pvA-mehr{align-self:flex-start;font:600 13px var(--font);color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 14px;cursor:pointer}
+.pvA-mehr:hover{border-color:var(--accent)}
+.pvA-kurs.zeichnen,.pvA-kurs{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+svg .pvA-kurs{font:inherit}
+.pvA-zone{fill:color-mix(in srgb,var(--zone) 14%,transparent);stroke:color-mix(in srgb,var(--zone) 45%,transparent);stroke-dasharray:4 4}
+.pvA-zt{fill:var(--zone);font:700 11px var(--font)}
+.pvA-nk{stroke:var(--orange);stroke-dasharray:6 5;stroke-width:1.2;fill:var(--orange)}
+.pvA-stop{stroke:var(--red);stroke-dasharray:3 4;stroke-width:1.2;fill:var(--red)}
+.pvA-ax{fill:var(--mute);font:600 11px var(--font);stroke:none}
+.pvA-preis{fill:var(--txt);font-weight:800}
+.pvA-welle{fill:none;stroke:var(--violet);stroke-width:1.6;stroke-dasharray:2 5;stroke-linecap:round;opacity:.9}
+.pvA-lab circle{fill:var(--panel);stroke:var(--violet);stroke-width:2}
+.pvA-lab text{fill:var(--violet);font:800 13px var(--display);text-anchor:middle}
+.pvA-jetzt{fill:var(--accent);stroke:var(--panel);stroke-width:2}
+.pvA-jetzt.puls{animation:pvpuls 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pvpuls{0%{filter:drop-shadow(0 0 0 var(--accent))}50%{filter:drop-shadow(0 0 8px var(--accent))}100%{filter:drop-shadow(0 0 0 var(--accent))}}
+
+/* --- B: Heatmap --- */
+.pvB-map{position:relative;width:100%;border-radius:var(--r-md);overflow:hidden}
+.pvB-sek{position:absolute;border-radius:10px;background:color-mix(in srgb,var(--panel2) 70%,transparent);pointer-events:none}
+.pvB-sek span{position:absolute;left:8px;top:3px;font:700 11px var(--font);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 12px)}
+.pvB-tile{position:absolute;border:0;border-radius:6px;color:var(--txt);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;overflow:hidden;
+  transition:transform .12s, box-shadow .12s;font:inherit}
+.pvB-tile b{font:800 13px var(--display);letter-spacing:-.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pvB-tile span{font-size:11px;font-variant-numeric:tabular-nums;opacity:.9}
+.pvB-tile:hover,.pvB-tile:focus-visible{transform:scale(1.04);z-index:2;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.pvB-tile .pvdot{position:absolute;top:4px;right:4px;margin:0}
+.pvB-tile.klein b{font-size:10.5px} .pvB-tile.klein span{font-size:9.5px}
+.pvC-pin{stroke:var(--accent);stroke-width:1;opacity:.6}
+
+/* --- C: Weltkarte --- */
+.pvC-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+.pvC-map{min-width:0}
+.pvC-map svg{display:block;width:100%;height:auto}
+.pvC-see{fill:color-mix(in srgb,var(--zone) 6%,var(--panel));stroke:var(--line)}
+.pvC-land{fill:var(--panel2);stroke:var(--panel);stroke-width:.6}
+.pvC-land.hat{cursor:pointer;stroke:color-mix(in srgb,var(--txt) 25%,transparent)}
+.pvC-land.hat:hover,.pvC-land.aktiv{stroke:var(--txt);stroke-width:1.4}
+.pvC-bub{cursor:pointer}
+.pvC-bub circle{fill:color-mix(in srgb,var(--panel) 75%,transparent);stroke:var(--accent);stroke-width:1.5;backdrop-filter:blur(2px)}
+.pvC-bub text{fill:var(--txt);font:800 11px var(--display);text-anchor:middle;pointer-events:none}
+.pvC-list h4{margin:0 0 8px;font:700 16px var(--display)}
+.pvC-rows{display:flex;flex-direction:column;gap:2px;max-height:330px;overflow:auto}
+.pvC-rows button{display:flex;justify-content:space-between;gap:8px;font:inherit;color:inherit;background:none;border:0;border-radius:8px;padding:6px 8px;cursor:pointer;text-align:left}
+.pvC-rows button:hover{background:var(--hover)}
+.pvC-rows b{font-variant-numeric:tabular-nums}
+
+@media (max-width:900px){
+  .pvA-grid,.pvC-grid{grid-template-columns:1fr}
+  .pvA-info{border-left:0;border-top:1px solid var(--line)}
+  .pvA-chart{padding-left:4px}
+}
+@media (max-width:640px){
+  .pvbar{bottom:8px}
+  .pvbar-t{display:none}
+  .pvbar button,.pvbar-d,.pvbar-x{padding:7px 9px;font-size:12px}
+}
+
+/* ===== D: Feinschliff (kombinierbar mit allen Varianten) ===== */
+body.pvD{font-size:14.5px}
+body.pvD main{padding-top:22px}
+body.pvD .panel{border-radius:22px;border-color:color-mix(in srgb,var(--line) 70%,transparent);padding:18px 20px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--txt) 2.5%,var(--panel)),var(--panel) 120px)}
+body.pvD .ph{font-size:17px;letter-spacing:-.02em}
+body.pvD .ph::before{content:"";display:inline-block;width:4px;height:15px;border-radius:3px;background:var(--grad);margin-right:9px;vertical-align:-1px;flex:none}
+body.pvD .ph{justify-content:flex-start}
+body.pvD .ph > .mute, body.pvD .ph > .phr{margin-left:auto}
+body.pvD .hero h2{font-size:clamp(34px,4.4vw,54px);font-weight:800;letter-spacing:-.035em}
+body.pvD .hcard{border-radius:18px;padding:16px 18px}
+body.pvD td, body.pvD th, body.pvD .hcard, body.pvD .ticker{font-variant-numeric:tabular-nums}
+body.pvD tbody tr{transition:background .12s}
+body.pvD tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+body.pvD .ticker > *{border-radius:12px}
+body.pvD .btn{border-radius:12px}
+body.pvD .pv, body.pvD .panel{margin-bottom:22px}
+[data-theme="dark"] body.pvD, body.pvD[data-theme="dark"]{--panel:#191e27;--line:#262c37}
