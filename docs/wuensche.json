@@ -1,6 +1,22 @@
 {
  "wuensche": [
   {
+   "datum": "2026-12-07 14:15",
+   "eingabe": "Wird automatisch bearbeitet – einfach auf „Create“ klicken.",
+   "issue": 3,
+   "status": "nicht_gefunden"
+  },
+  {
+   "datum": "2026-12-07 14:15",
+   "eingabe": "BE Semiconductor Industries",
+   "issue": 3,
+   "symbol": "BESI.AS",
+   "boerse": "Amsterdam",
+   "name": "BE Semiconductor Industries N.V",
+   "currency": "EUR",
+   "status": "hinzugefuegt"
+  },
+  {
    "datum": "2026-12-07 13:42",
    "eingabe": "Wird automatisch bearbeitet – einfach auf „Create“ klicken.",
    "issue": 2,
