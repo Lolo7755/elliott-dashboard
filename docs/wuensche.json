@@ -1,6 +1,22 @@
 {
  "wuensche": [
   {
+   "datum": "2026-12-07 13:42",
+   "eingabe": "Wird automatisch bearbeitet – einfach auf „Create“ klicken.",
+   "issue": 2,
+   "status": "nicht_gefunden"
+  },
+  {
+   "datum": "2026-12-07 13:42",
+   "eingabe": "Archer Aviation",
+   "issue": 2,
+   "symbol": "ACHR",
+   "boerse": "NYSE",
+   "name": "Archer Aviation",
+   "currency": "USD",
+   "status": "hinzugefuegt"
+  },
+  {
    "datum": "2026-11-14 11:11",
    "eingabe": "Wird automatisch bearbeitet – einfach auf „Create“ klicken.",
    "issue": 1,
