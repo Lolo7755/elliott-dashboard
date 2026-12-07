@@ -1148,3 +1148,13 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-04,AMD,451.14,Welle 5 läuft,Zulaufend,"Abwarten – Kauflimit bei 427,81 (-5,2 % vom aktuellen Kurs)"
 2026-12-04,QCOM,161.97,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
 2026-12-04,SNOW,293.19,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-07,ALV.DE,471.9,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 405,57 erwartet"
+2026-12-07,BAS.DE,51.69,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-07,IFX.DE,45.16,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-07,DHL.DE,59.88,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 49,92 erwartet"
+2026-12-07,ASML.AS,1214.0,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-07,OR.PA,465.0,Neues Hoch / Trend läuft,Zulaufend,"Abwarten – Kauflimit bei 418,11 (-10,1 % vom aktuellen Kurs)"
+2026-12-07,NESN.SW,88.3,Neues Hoch / Trend läuft,Zulaufend,"Abwarten – Kauflimit bei 83,44 (-5,5 % vom aktuellen Kurs)"
+2026-12-07,NOVN.SW,133.84,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 110,16 erwartet"
+2026-12-07,SHEL.L,3806.5,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-04,ACHR,3.38,,Abwärtstrend,"Kein Long-Einstieg – erst über 5,07 (letztes Zwischenhoch) wieder interessant"
