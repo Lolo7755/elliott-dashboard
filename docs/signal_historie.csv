@@ -1188,3 +1188,25 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-04,NESN.SW,88.34,Zulaufend,Neues Hoch / Trend läuft,Kein Einstieg im Hoch – auf Korrektur warten; Bestand halten
 2026-12-04,SHEL.L,3757.5,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 2875,41 (-23,5 % vom aktuellen Kurs)"
 2026-12-08,8035.T,8783.0,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-08,FISV,52.33,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-08,UNH,361.71,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-08,AAPL,354.05,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 315,98 erwartet"
+2026-12-08,AVGO,312.04,In Zone,Zulaufend,"Abwarten – Kauflimit bei 311,86 (-0,1 % vom aktuellen Kurs)"
+2026-12-08,AMD,418.96,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-08,QCOM,156.7,Abwärtstrend,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-08,PLTR,184.42,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-08,PANW,471.11,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 322,66 erwartet"
+2026-12-08,SNOW,298.5,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-08,MU,665.05,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-08,ANET,193.32,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-08,BKNG,151.32,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-08,MELI,1479.13,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-08,COST,1085.86,Impuls vollendet,Zulaufend,"Abwarten – Kauflimit bei 849,71 (-21,7 % vom aktuellen Kurs)"
+2026-12-08,DE,652.5,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 575,67 (-11,8 % vom aktuellen Kurs)"
+2026-12-08,BAS.DE,51.78,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-08,IFX.DE,45.76,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-08,PUM.DE,23.01,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-08,NESN.SW,87.6,Neues Hoch / Trend läuft,Zulaufend,"Abwarten – Kauflimit bei 83,44 (-4,7 % vom aktuellen Kurs)"
+2026-12-08,SHEL.L,3796.0,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-07,8035.T,8335.0,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-08,BHP,76.25,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
