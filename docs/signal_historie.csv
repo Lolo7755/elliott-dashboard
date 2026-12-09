@@ -1210,3 +1210,4 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-08,SHEL.L,3796.0,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
 2026-12-07,8035.T,8335.0,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
 2026-12-08,BHP,76.25,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-07,BAS.DE,51.62,Nachkaufbereich,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
