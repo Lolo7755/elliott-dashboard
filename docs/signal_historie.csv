@@ -1266,3 +1266,5 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-11,ZAL.DE,27.96,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
 2026-12-11,OR.PA,454.2,Neues Hoch / Trend läuft,Zulaufend,"Abwarten – Kauflimit bei 419,62 (-7,6 % vom aktuellen Kurs)"
 2026-12-11,000660.KS,1165000.0,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-11,ZAL.DE,28.26,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-11,OR.PA,456.0,Zulaufend,Neues Hoch / Trend läuft,Kein Einstieg im Hoch – auf Korrektur warten; Bestand halten
