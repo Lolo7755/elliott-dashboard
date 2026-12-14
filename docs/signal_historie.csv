@@ -1281,3 +1281,17 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-10,000660.KS,1268000.0,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
 2026-12-11,LITE,574.78,In Zone (unten),Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
 2026-12-11,000660.KS,1165000.0,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-14,TXN,261.85,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-14,CSGP,31.14,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-14,NVDA,123.62,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-14,META,659.14,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-14,TSLA,362.57,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-14,PEP,138.81,Nachkaufbereich,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-14,BAC,44.26,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-14,V,428.79,Impuls vollendet,Zulaufend,"Abwarten – Kauflimit bei 340,00 (-20,7 % vom aktuellen Kurs)"
+2026-12-14,ZAL.DE,27.59,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-14,PUM.DE,19.63,Nachkaufbereich,Abwärtstrend,"Kein Long-Einstieg – erst über 27,84 (letztes Zwischenhoch) wieder interessant"
+2026-12-14,OR.PA,463.7,Neues Hoch / Trend läuft,Zulaufend,"Abwarten – Kauflimit bei 419,62 (-9,5 % vom aktuellen Kurs)"
+2026-12-14,NOVO-B.CO,278.9,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-14,TSM,323.08,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-14,BHP,70.71,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
