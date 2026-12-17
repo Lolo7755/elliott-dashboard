@@ -1360,3 +1360,21 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-16,INFY,11.89,Zulaufend,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
 2026-12-15,RELIANCE.NS,1271.0,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
 2026-12-16,TTWO,201.58,Welle 5 läuft,Zulaufend,"Abwarten – Kauflimit bei 198,73 (-1,4 % vom aktuellen Kurs)"
+2026-12-15,TXN,259.04,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-15,MRVL,149.16,Welle 5 läuft,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-15,CSGP,30.09,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-15,ZTS,77.62,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-15,META,657.72,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-15,AMD,415.79,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-15,QCOM,145.98,Nachkaufbereich,Abwärtstrend,"Kein Long-Einstieg – erst über 183,40 (letztes Zwischenhoch) wieder interessant"
+2026-12-15,PLTR,177.96,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 133,86 (-24,8 % vom aktuellen Kurs)"
+2026-12-15,ANET,190.48,Welle 5 läuft,Zulaufend,"Abwarten – Kauflimit bei 185,98 (-2,4 % vom aktuellen Kurs)"
+2026-12-15,MCD,282.71,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-15,DIS,129.72,Zulaufend,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-15,AXP,289.59,In Zone,Zulaufend,"Abwarten – Kauflimit bei 289,38 (-0,1 % vom aktuellen Kurs)"
+2026-12-15,RTX,199.65,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-15,ASML.AS,1197.4,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-15,SAN.PA,98.72,In Zone,Zulaufend,"Abwarten – Kauflimit bei 97,73 (-1,0 % vom aktuellen Kurs)"
+2026-12-15,TSM,317.41,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-17,000660.KS,1223000.0,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-15,INFY,12.48,In Zone (unten),Zulaufend,"Abwarten – Kauflimit bei 12,38 (-0,8 % vom aktuellen Kurs)"
