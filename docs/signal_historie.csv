@@ -1378,3 +1378,19 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-15,TSM,317.41,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
 2026-12-17,000660.KS,1223000.0,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
 2026-12-15,INFY,12.48,In Zone (unten),Zulaufend,"Abwarten – Kauflimit bei 12,38 (-0,8 % vom aktuellen Kurs)"
+2026-12-16,TXN,273.26,In Zone,Zulaufend,"Abwarten – Kauflimit bei 264,77 (-3,1 % vom aktuellen Kurs)"
+2026-12-16,MRVL,159.15,Nachkaufbereich,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-16,CSGP,29.84,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-16,ZTS,76.37,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-16,META,677.91,In Zone,Zulaufend,"Abwarten – Kauflimit bei 675,37 (-0,4 % vom aktuellen Kurs)"
+2026-12-16,AMD,454.45,In Zone,Zulaufend,"Abwarten – Kauflimit bei 427,81 (-5,9 % vom aktuellen Kurs)"
+2026-12-16,QCOM,157.21,Abwärtstrend,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-16,PLTR,182.96,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-16,ANET,204.11,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-16,MCD,279.0,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-16,DIS,126.24,Nachkaufbereich,Zulaufend,"Abwarten – Kauflimit bei 118,38 (-6,2 % vom aktuellen Kurs)"
+2026-12-16,AXP,289.07,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-16,RTX,196.61,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 166,40 (-15,4 % vom aktuellen Kurs)"
+2026-12-16,TSM,333.4,In Zone,Zulaufend,"Abwarten – Kauflimit bei 323,96 (-2,8 % vom aktuellen Kurs)"
+2026-12-16,INFY,11.89,Zulaufend,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-16,RELIANCE.NS,1240.0,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 1149,01 (-7,3 % vom aktuellen Kurs)"
