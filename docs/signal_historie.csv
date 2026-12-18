@@ -1471,3 +1471,5 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-18,BHP,74.02,In Zone,Zulaufend,"Abwarten – Kauflimit bei 71,15 (-3,9 % vom aktuellen Kurs)"
 2026-12-18,TTWO,210.01,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
 2026-12-18,ZS,284.45,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-17,IFX.DE,47.96,Welle 5 läuft,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-17,ITX.MC,58.24,Impuls vollendet,Zulaufend,"Abwarten – Kauflimit bei 44,66 (-23,3 % vom aktuellen Kurs)"
