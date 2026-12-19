@@ -1473,3 +1473,15 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-18,ZS,284.45,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
 2026-12-17,IFX.DE,47.96,Welle 5 läuft,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
 2026-12-17,ITX.MC,58.24,Impuls vollendet,Zulaufend,"Abwarten – Kauflimit bei 44,66 (-23,3 % vom aktuellen Kurs)"
+2026-12-17,ROL,36.52,Nachkaufbereich,Zulaufend,"Abwarten – Kauflimit bei 35,61 (-2,5 % vom aktuellen Kurs)"
+2026-12-17,ZTS,78.7,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-17,AMZN,259.43,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 208,60 (-19,6 % vom aktuellen Kurs)"
+2026-12-17,CSCO,125.22,Impuls vollendet,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-17,SNOW,285.05,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-17,BKNG,148.21,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-17,MCD,279.68,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-17,DIS,126.37,Nachkaufbereich,Zulaufend,"Abwarten – Kauflimit bei 118,38 (-6,3 % vom aktuellen Kurs)"
+2026-12-17,GS,814.51,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-17,RTX,196.59,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 166,40 (-15,4 % vom aktuellen Kurs)"
+2026-12-17,INFY,11.93,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-17,TTWO,205.49,Welle 5 läuft,Zulaufend,"Abwarten – Kauflimit bei 198,73 (-3,3 % vom aktuellen Kurs)"
