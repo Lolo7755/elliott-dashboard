@@ -1485,3 +1485,26 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-17,RTX,196.59,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 166,40 (-15,4 % vom aktuellen Kurs)"
 2026-12-17,INFY,11.93,In Zone,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
 2026-12-17,TTWO,205.49,Welle 5 läuft,Zulaufend,"Abwarten – Kauflimit bei 198,73 (-3,3 % vom aktuellen Kurs)"
+2026-12-21,GOOGL,290.16,In Zone,Zulaufend,"Abwarten – Kauflimit bei 284,36 (-2,0 % vom aktuellen Kurs)"
+2026-12-21,ROL,37.8,Zulaufend,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-21,CSGP,33.13,In Zone (unten),Zulaufend,"Abwarten – Kauflimit bei 32,15 (-3,0 % vom aktuellen Kurs)"
+2026-12-21,ZTS,81.68,In Zone (unten),Zulaufend,"Abwarten – Kauflimit bei 81,45 (-0,3 % vom aktuellen Kurs)"
+2026-12-21,AMZN,269.62,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-21,QCOM,165.15,In Zone (unten),Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-21,CSCO,131.5,Welle 5 läuft,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 96,54 erwartet"
+2026-12-21,PANW,493.26,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 336,42 erwartet"
+2026-12-21,SNOW,296.99,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-21,BKNG,151.25,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-21,MELI,1488.75,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-21,MCD,281.56,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-21,DIS,130.66,Zulaufend,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-21,GS,821.39,In Zone,Zulaufend,"Abwarten – Kauflimit bei 819,30 (-0,3 % vom aktuellen Kurs)"
+2026-12-21,V,432.53,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 340,00 erwartet"
+2026-12-21,CAT,581.49,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-21,RTX,205.42,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-21,ALV.DE,467.3,Zulaufend,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 405,57 erwartet"
+2026-12-21,IFX.DE,49.79,In Zone (unten),Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-21,AZN.L,13678.0,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-21,INFY,12.14,In Zone (unten),In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-21,FTNT,195.13,Welle 5 läuft,Ziel 1 erreicht,Teilverkauf 1 (ca. 1/3) am alten Hoch
+2026-12-21,TTWO,209.97,Zulaufend,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
