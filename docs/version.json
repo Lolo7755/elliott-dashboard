@@ -1,6 +1,11 @@
 {
-  "version": "2026-11-17.3",
+  "version": "2026-12-22.1",
   "aenderungen": [
+    {"version": "2026-12-22.1", "datum": "22.12.2026", "punkte": [
+      "Wellen-Fokus: großer Chart zur Aufgabe des Tages mit Wellenzählung, Kaufzone, Nachkauf und Stopp",
+      "Heatmap: alle Aktien der Watchlist als Kacheln nach Branche – für Tag, Woche, Monat oder seit 1.1.",
+      "Feinschliff: größere Überschrift, ruhigere Abstände, klarere Abschnitte"
+    ]},
     {"version": "2026-11-17.3", "datum": "17.11.2026", "punkte": [
       "Kurzer Hinweis „keine Anlageberatung“ beim ersten Start und klein unter „Heute zu tun“",
       "Schutz gegen veraltete Kursdaten: Liefert Yahoo ältere Kurse als beim letzten Lauf, bleibt das letzte richtige Ergebnis stehen – alte Signale tauchen nicht mehr erneut auf"

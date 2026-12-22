@@ -535,3 +535,76 @@ footer .vbtn{margin-top:8px}
 .erstinfo p{margin:0}
 .erstinfo .upd{flex:none}
 @media (max-width:760px){ .erstinfo{left:10px;right:10px;bottom:10px;max-width:none} }
+
+/* ---------- Wellen-Fokus ---------- */
+.wdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:1px}
+.wdot.kauf{background:var(--green)} .wdot.verkauf{background:var(--red)}
+.wfok{display:grid;grid-template-columns:minmax(0,1fr) 310px;overflow:hidden}
+.wfok[hidden]{display:none}
+.wf-chart{min-width:0;min-height:270px;align-self:center;padding:10px 0 4px}
+.wf-chart svg{display:block}
+.wf-info{display:flex;flex-direction:column;gap:8px;min-width:0;padding:22px;border-left:1px solid var(--line)}
+.wf-kicker{margin:0;font-size:12px;font-weight:700;color:var(--accent)}
+.wf-name{margin:0;font-size:28px;line-height:1.1;font-weight:800;overflow-wrap:anywhere}
+.wf-kurs{font:700 22px var(--display);font-variant-numeric:tabular-nums}
+.wf-kurs span{font-size:15px;margin-left:4px}
+.wf-stat{font-size:13px;color:var(--mute)}
+.wf-dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.wf-dl div{background:var(--panel2);border-radius:var(--r-sm);padding:8px 10px;min-width:0}
+.wf-dl dt{font-size:11px;color:var(--mute)}
+.wf-dl dd{margin:2px 0 0;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.wf-info .btn{align-self:flex-start;background:var(--panel2);border-color:var(--line);font-weight:600}
+.wf-info .btn:hover{border-color:var(--accent)}
+.wf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.wf-chips button{font:600 12px var(--font);color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}
+.wf-chips button:hover{border-color:var(--accent)}
+.wf-chips button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel2))}
+.wf-k{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.wf-k[data-neu]{stroke-dasharray:1;animation:wfzeichnen 1.3s ease-out both}
+@keyframes wfzeichnen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.wf-z{fill:color-mix(in srgb,var(--zone) 15%,transparent);stroke:color-mix(in srgb,var(--zone) 45%,transparent);stroke-dasharray:4 4}
+.wf-zt{fill:var(--zone);font:700 11px var(--font)}
+.wf-h{stroke-width:1.2;stroke-dasharray:5 5}
+.wf-h.stopp{stroke:var(--red)} .wf-h.nach{stroke:var(--orange)} .wf-h.ziel{stroke:var(--green)}
+.wf-a{fill:var(--mute);font:600 11px var(--font);font-variant-numeric:tabular-nums}
+.wf-a.preis{fill:var(--txt);font-weight:800;font-size:12.5px} .wf-a.stopp{fill:var(--red)} .wf-a.nach{fill:var(--orange)} .wf-a.ziel{fill:var(--green)}
+.wf-w{fill:none;stroke:var(--violet);stroke-width:1.6;stroke-dasharray:2 5;stroke-linecap:round}
+.wf-p{fill:var(--panel);stroke:var(--violet);stroke-width:2}
+.wf-l{fill:var(--violet);font:800 13px var(--display);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.wf-j{fill:var(--accent);stroke:var(--panel);stroke-width:2}
+
+/* ---------- Watchlist-Heatmap ---------- */
+.hm-map{position:relative;width:100%}
+.hm-sek{position:absolute;display:flex;gap:6px;padding:2px 8px 0 3px;font:700 11.5px var(--font);color:var(--mute);white-space:nowrap}
+.hm-sek span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hm-t{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;border:0;border-radius:6px;overflow:hidden;cursor:pointer;font:inherit;line-height:1.2}
+.hm-t b{font:800 13px var(--display);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-t span{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-t.klein b{font-size:10.5px} .hm-t.klein span{font-size:9.5px}
+.hm-t:hover,.hm-t:focus-visible{z-index:2;box-shadow:0 0 0 2px var(--txt)}
+.hm-t .wdot{position:absolute;top:3px;right:3px;margin:0;width:9px;height:9px;box-shadow:0 0 0 2px #fff}
+.hm-leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px}
+.hm-bar{width:140px;height:8px;border-radius:6px;background:linear-gradient(90deg,var(--red),var(--panel2),var(--green))}
+.hm-pkt .wdot{margin:0 5px 0 0}
+
+@media (max-width:900px){ .wfok{grid-template-columns:minmax(0,1fr)} .wf-info{border-left:0;border-top:1px solid var(--line)} }
+
+/* ===== Feinschliff – zum Abschalten class="fein" am <body> in index.html entfernen ===== */
+body.fein{font-size:14.5px}
+body.fein main{padding-top:22px}
+body.fein .panel{border-radius:22px;border-color:color-mix(in srgb,var(--line) 70%,transparent);padding:18px 20px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--txt) 2.5%,var(--panel)),var(--panel) 120px)}
+body.fein .ph{font-size:17px;letter-spacing:-.02em}
+body.fein .ph::before{content:"";display:inline-block;width:4px;height:15px;border-radius:3px;background:var(--grad);margin-right:2px;vertical-align:-1px;flex:none}
+body.fein .ph{justify-content:flex-start}
+body.fein .ph > .mute, body.fein .ph > .phr{margin-left:auto}
+body.fein .hero h2{font-size:clamp(34px,4.4vw,54px);font-weight:800;letter-spacing:-.035em}
+body.fein .hcard{border-radius:18px;padding:16px 18px}
+body.fein td, body.fein th, body.fein .hcard, body.fein .ticker{font-variant-numeric:tabular-nums}
+body.fein tbody tr{transition:background .12s}
+body.fein tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+body.fein .ticker > *{border-radius:12px}
+body.fein .btn{border-radius:12px}
+body.fein main > .panel{margin-bottom:22px}
+body.fein .wfok{padding:0}
+[data-theme="dark"] body.fein, body.fein[data-theme="dark"]{--panel:#191e27;--line:#262c37}

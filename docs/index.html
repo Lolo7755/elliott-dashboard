@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Regelbasierte Elliott-Wellen-Analyse mit Fibonacci-Zonen. Keine Anlageberatung.">
 </head>
-<body>
+<body class="fein">
 <header class="topbar">
   <div class="brand">
     <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><polyline points="6,30 12,20 16,25 24,10 28,17 34,6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -65,6 +65,16 @@
     </div>
   </section>
 
+  <section class="panel wfok" id="wfok" aria-labelledby="wfName" hidden>
+    <div class="wf-chart" id="wfChart"></div>
+    <div class="wf-info">
+      <p class="wf-kicker" id="wfKicker">Im Fokus</p>
+      <h3 class="wf-name" id="wfName">–</h3>
+      <div id="wfInfo"></div>
+      <div class="wf-chips" id="wfChips" role="group" aria-label="Aktie für das Wellenbild wählen"></div>
+    </div>
+  </section>
+
   <section class="panel termine" id="termine" aria-labelledby="tmTitel">
     <div class="tmhead">
       <h3 class="ph" id="tmTitel">Termine <span class="mute small" id="tmZeitraum"></span></h3>
@@ -98,16 +108,22 @@
   <section class="panel tabbed">
     <div class="phead">
       <div class="ptabs" role="tablist">
-        <button class="on" data-ptab="sek">Sektoren</button>
+        <button class="on" data-ptab="hm">Heatmap</button>
+        <button data-ptab="sek">Sektoren</button>
         <button data-ptab="mkt">Markt</button>
         <button data-ptab="news">News</button>
         <button data-ptab="ch">Chancen</button>
         <button data-ptab="lb">Live-Bilanz</button>
         <button data-ptab="mf">Marktfilter-Backtest</button>
       </div>
-      <span class="seg small" id="secSeg"><button data-sec="tag">Tag</button><button data-sec="woche" class="on">Woche</button><button data-sec="monat">Monat</button><button data-sec="ytd">Seit 1.1.</button></span>
+      <span class="seg small" id="secSeg"><button data-sec="tag" class="on">Tag</button><button data-sec="woche">Woche</button><button data-sec="monat">Monat</button><button data-sec="ytd">Seit 1.1.</button></span>
     </div>
-    <div class="ppane" id="pane-sek"><div class="heat" id="heat"></div></div>
+    <div class="ppane" id="pane-hm">
+      <div class="hm-map" id="hmMap"></div>
+      <div class="hm-leg small mute"><span id="hmMin"></span><i class="hm-bar"></i><span id="hmMax"></span><span id="hmSub"></span>
+        <span class="hm-pkt"><i class="wdot kauf"></i>Kaufaufgabe</span><span class="hm-pkt"><i class="wdot verkauf"></i>Verkaufsaufgabe</span></div>
+    </div>
+    <div class="ppane" id="pane-sek" hidden><div class="heat" id="heat"></div></div>
     <div class="ppane" id="pane-mkt" hidden><div id="mkt"></div></div>
     <div class="ppane" id="pane-news" hidden><div id="newsP"></div></div>
     <div class="ppane" id="pane-ch" hidden><div id="chP"></div></div>

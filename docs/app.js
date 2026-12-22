@@ -1,7 +1,7 @@
 "use strict";
 const AMPEL_ORDER = {gruen: 0, orange: 1, rot: 2};
 let DATA = [], MAKRO = [], MARKT = null, AUS = [], TOPMV = [], RAW = {};
-let filter = "alle", sortKey = "ampel", sortDir = 1, chart = null, calTab = "makro", secTab = "woche";
+let filter = "alle", sortKey = "ampel", sortDir = 1, chart = null, calTab = "makro", secTab = "tag";
 let openSym = null, horizon = "lang";
 const DETAIL = {};
 
@@ -14,7 +14,7 @@ function applyTheme(pref){
   document.querySelectorAll("[data-theme-set]").forEach(b => b.classList.toggle("on", b.dataset.themeSet === pref));
   if (openSym) showDetail(openSym, horizon);
 }
-document.querySelectorAll("[data-theme-set]").forEach(b => b.onclick = () => applyTheme(b.dataset.themeSet));
+document.querySelectorAll("[data-theme-set]").forEach(b => b.onclick = () => { applyTheme(b.dataset.themeSet); renderHeatmap(); });
 document.querySelectorAll("[data-theme-set]").forEach(b => b.classList.toggle("on", b.dataset.themeSet === document.documentElement.dataset.pref));
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
@@ -206,6 +206,120 @@ function renderSectors(){
       <div class="n">${s.name}</div><div class="p">${num1(v)}</div><span class="s">${s.symbol}</span></div>`; }).join("");
 }
 
+// ---------- Watchlist-Heatmap (Kacheln nach Branche) ----------
+const HM_SCALE = {tag: 3, woche: 7, monat: 14, ytd: 40};
+const escH = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const aufgabeVon = sym => (RAW.aufgaben || []).find(t => t.symbol === sym);
+function kachelText(a){ // Zahlenkürzel (Asien) sagen niemandem etwas – dort den Namen nehmen
+  const s = a.symbol.replace(/\.[A-Z]{1,3}$/, ""); return /^\d/.test(s) ? a.name.split(" ")[0] : s; }
+function hexRgb(h){ h = h.trim().replace("#", ""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }
+function hmFarbe(v, skala, f){
+  if (v == null) return ["transparent", "var(--mute)"];
+  const t = Math.min(1, Math.abs(v) / skala), m = .14 + t * .76, z = v >= 0 ? f.g : f.r;
+  const c = f.p.map((p, i) => Math.round(p + (z[i] - p) * m));
+  const L = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }).reduce((s, x, i) => s + x * [.2126, .7152, .0722][i], 0);
+  return [`rgb(${c})`, 1.05 / (L + .05) > (L + .05) / .0555 ? "#fff" : "#10141b"]; // jeweils besser lesbare Schrift
+}
+function squarify(items, x, y, w, h){
+  const total = items.reduce((s, i) => s + i.wert, 0), aus = []; if (!total || w <= 0 || h <= 0) return aus;
+  const k = w * h / total; let zeile = [];
+  const sum = z => z.reduce((s, i) => s + i.wert * k, 0);
+  const schlecht = (z, seite) => { const s = sum(z), fl = z.map(i => i.wert * k);
+    return Math.max(seite * seite * Math.max(...fl) / (s * s), s * s / (seite * seite * Math.min(...fl))); };
+  const legen = () => { const s = sum(zeile);
+    if (w >= h) { const b = s / h; let yy = y; zeile.forEach(i => { const ih = i.wert * k / b; aus.push({...i, x, y: yy, w: b, h: ih}); yy += ih; }); x += b; w -= b; }
+    else { const b = s / w; let xx = x; zeile.forEach(i => { const iw = i.wert * k / b; aus.push({...i, x: xx, y, w: iw, h: b}); xx += iw; }); y += b; h -= b; }
+    zeile = []; };
+  items.forEach(i => { const seite = Math.min(w, h);
+    if (zeile.length && schlecht(zeile.concat(i), seite) > schlecht(zeile, seite)) legen();
+    zeile.push(i); });
+  if (zeile.length) legen();
+  return aus;
+}
+function renderHeatmap(){
+  const el = document.getElementById("hmMap"), W = el.clientWidth; if (!W || !DATA.length) return;
+  const H = W < 600 ? 860 : Math.round(Math.max(440, Math.min(580, W * .42))), wert = a => a.perf ? a.perf[secTab] : null;
+  el.style.height = H + "px";
+  const cs = getComputedStyle(document.documentElement), f = {g: hexRgb(cs.getPropertyValue("--green")), r: hexRgb(cs.getPropertyValue("--red")), p: hexRgb(cs.getPropertyValue("--panel2"))};
+  const gr = {}; DATA.forEach(a => { const s = (a.meta && a.meta.sektor) || "Sonstige"; (gr[s] = gr[s] || []).push(a); });
+  Object.keys(gr).filter(n => n !== "Weitere" && gr[n].length < 3).forEach(n => { (gr.Weitere = gr.Weitere || []).push(...gr[n]); delete gr[n]; }); // Mini-Branchen zusammenfassen
+  const sek = Object.entries(gr).map(([n, xs]) => ({n, xs, wert: xs.length})).sort((a, b) => b.wert - a.wert);
+  el.innerHTML = squarify(sek, 0, 0, W, H).map(b => {
+    const mit = b.xs.filter(a => wert(a) != null), o = mit.length ? mit.reduce((s, a) => s + wert(a), 0) / mit.length : null;
+    const ts = [...b.xs].sort((u, v) => (wert(v) ?? -999) - (wert(u) ?? -999)).map(a => ({a, wert: 1}));
+    return `<div class="hm-sek" style="left:${b.x}px;top:${b.y}px;width:${b.w}px" title="${escH(b.n)}: ${b.xs.length} Aktien, im Schnitt ${o == null ? "–" : num1(o)}"><span>${escH(b.n)}</span>${o != null && b.w > 130 ? `<b class="${o >= 0 ? "pos" : "neg"}">${num1(o)}</b>` : ""}</div>`
+      + squarify(ts, b.x + 1, b.y + 20, b.w - 4, b.h - 24).map(t => { const a = t.a, v = wert(a), [bg, fg] = hmFarbe(v, HM_SCALE[secTab], f), auf = aufgabeVon(a.symbol);
+        return `<button type="button" class="hm-t${t.w < 60 || W < 600 ? " klein" : ""}" data-sym="${escH(a.symbol)}" title="${escH(a.name)} · ${v == null ? "–" : num1(v)} · ${escH(a.status)}" aria-label="${escH(a.name)}, ${v == null ? "kein Wert" : num1(v)}"
+          style="left:${t.x}px;top:${t.y}px;width:${Math.max(0, t.w - 2)}px;height:${Math.max(0, t.h - 2)}px;background:${bg};color:${fg}">${t.w > 26 && t.h > 18 ? `<b>${escH(kachelText(a))}</b>` : ""}${t.w > 42 && t.h > 34 && v != null ? `<span>${num1(v)}</span>` : ""}${auf ? `<i class="wdot ${auf.typ}"></i>` : ""}</button>`; }).join("");
+  }).join("");
+  el.querySelectorAll("[data-sym]").forEach(b => b.onclick = () => showDetail(b.dataset.sym));
+  document.getElementById("hmMin").textContent = num1(-HM_SCALE[secTab]); document.getElementById("hmMax").textContent = num1(HM_SCALE[secTab]);
+  document.getElementById("hmSub").textContent = `${DATA.filter(a => wert(a) > 0).length} von ${DATA.length} im Plus`;
+}
+
+// ---------- Wellen-Fokus: großer Chart zur Aufgabe des Tages ----------
+// Zeigt bewusst Wochenchart, Zone und Stopp der langfristigen Zählung – darauf beruhen auch die Aufgaben.
+let fokus = null;
+function fokusListe(){
+  const auf = RAW.aufgaben || [], syms = [...auf.filter(t => t.typ === "kauf"), ...auf.filter(t => t.typ !== "kauf")].map(t => t.symbol);
+  EMPF.forEach(e => syms.push(typeof e === "string" ? e : e.symbol || (e.a && e.a.symbol)));
+  [...DATA].sort((a, b) => b.score - a.score).slice(0, 7).forEach(a => syms.push(a.symbol));
+  return [...new Set(syms)].map(s => DATA.find(a => a.symbol === s)).filter(Boolean).slice(0, Math.max(7, Math.min(12, auf.length)));
+}
+async function renderFokus(){
+  const liste = fokusListe(), sec = document.getElementById("wfok"); sec.hidden = !liste.length; if (!liste.length) return;
+  if (!liste.some(a => a.symbol === fokus)) fokus = liste[0].symbol;
+  const a = liste.find(x => x.symbol === fokus), t = aufgabeVon(fokus), z = a.zone || {}, tag = a.perf && a.perf.tag;
+  document.getElementById("wfChips").innerHTML = liste.map(x => { const y = aufgabeVon(x.symbol);
+    return `<button type="button" aria-pressed="${x === a}" data-sym="${escH(x.symbol)}">${escH(x.name)}${y ? `<i class="wdot ${y.typ}"></i>` : ""}</button>`; }).join("");
+  document.querySelectorAll("#wfChips button").forEach(b => b.onclick = () => { fokus = b.dataset.sym; renderFokus(); });
+  document.getElementById("wfKicker").textContent = t ? "Heute zu tun" : `Hoher Score: ${a.score} von 100`;
+  document.getElementById("wfName").textContent = a.name;
+  const zi = a.ziele || {}, nr = [1, 2, 3].find(n => zi["t" + n] != null && zi["t" + n] > a.kurs);
+  document.getElementById("wfInfo").innerHTML = `
+    <div class="wf-kurs">${fmt(a.kurs, a.currency)} <span class="${tag >= 0 ? "pos" : "neg"}">${tag == null ? "" : num1(tag)}</span></div>
+    <div class="wf-stat">${t ? `<b class="${t.typ === "kauf" ? "pos" : "neg"}">${vText(t)}</b><br>` : ""}${escH(a.status)}</div>
+    <dl class="wf-dl"><div><dt>Kaufzone</dt><dd>${fmt(z.unten)} – ${fmt(z.oben)}</dd></div><div><dt>Nachkauf</dt><dd>${fmt(z.nachkauf)}</dd></div>
+      <div><dt>Stopp</dt><dd class="neg">${fmt(z.invalidierung)}</dd></div><div><dt>${nr ? "Ziel " + nr : "Ziele"}</dt><dd class="pos">${nr ? fmt(zi["t" + nr]) : "alle erreicht"}</dd></div></dl>
+    <button type="button" class="btn">Details öffnen</button>`;
+  document.querySelector("#wfInfo .btn").onclick = () => showDetail(a.symbol);
+  const voll = await getFull(a); if (fokus !== a.symbol) return;
+  zeichneFokus(voll, nr ? {nr, v: zi["t" + nr]} : null);
+}
+function zeichneFokus(a, ziel){
+  const el = document.getElementById("wfChart"), alle = a.chart || [], lb = (a.welle && a.welle.labels) || [];
+  if (alle.length < 5) { el.innerHTML = '<div class="empty">Für diese Aktie gibt es noch keinen Chart.</div>'; return; }
+  let ab = lb.length ? alle.findIndex(c => c.time >= lb[0].date) : 0; if (ab < 0) ab = 0;
+  ab = Math.max(0, Math.min(ab - Math.ceil((alle.length - ab) * .1), alle.length - 52));
+  const k = alle.slice(ab), n = k.length - 1, z = a.zone || {}, W = Math.max(300, el.clientWidth), H = W < 600 ? 270 : 390, P = {l: 12, r: 82, t: 30, b: 42};
+  const lab = lb.filter(l => l.date >= k[0].time).map(l => { let i = k.findIndex(c => c.time >= l.date); return {...l, i: i < 0 ? n : i}; });
+  const letzt = a.kurs, w = k.map(c => c.close).concat(letzt, lab.map(l => l.price), [z.oben, z.unten, z.nachkauf, z.invalidierung].filter(v => v != null));
+  let lo = Math.min(...w), hi = Math.max(...w); if (ziel && ziel.v < hi + (hi - lo) * .35) hi = Math.max(hi, ziel.v);
+  const pad = (hi - lo) * .05; lo -= pad; hi += pad;
+  const x = i => +(P.l + i / n * (W - P.l - P.r)).toFixed(1), y = v => +(P.t + (hi - v) / (hi - lo) * (H - P.t - P.b)).toFixed(1), re = W - P.r;
+  const pfad = k.map((c, i) => `${i ? "L" : "M"}${x(i)},${y(i === n ? letzt : c.close)}`).join("");
+  // Beschriftung rechts: Kurs hat Vorrang, die übrigen weichen aus
+  const ach = [{v: letzt, c: "preis", t: fmt(letzt)}, {v: z.invalidierung, c: "stopp", t: "Stopp"}, {v: z.nachkauf, c: "nach", t: "Nachkauf"}, ziel && ziel.v <= hi && {v: ziel.v, c: "ziel", t: "Ziel " + ziel.nr}].filter(l => l && l.v != null);
+  const belegt = []; ach.forEach(l => { let p = y(l.v) + 4, weg = 0; while (belegt.some(b => Math.abs(b - p) < 14) && weg < 12) { weg++; p = y(l.v) + 4 + (l.v <= letzt ? 1 : -1) * weg * 5; } belegt.push(p); l.p = p; });
+  const wl = lab.length > 1 ? `<polyline class="wf-w" points="${lab.map(l => x(l.i) + "," + y(l.price)).join(" ")}"/>` + lab.map((l, j) => {
+    const hoch = j ? l.price >= lab[j - 1].price : l.price > lab[1].price, rand = x(l.i) > re - 46, links = x(l.i) < 34;
+    return `<circle class="wf-p" cx="${x(l.i)}" cy="${y(l.price)}" r="4.5"/><text class="wf-l" x="${x(l.i)}" y="${y(l.price) + (hoch ? -11 : 21)}" style="text-anchor:${rand ? "end" : links ? "start" : "middle"}">${escH(l.label)}</text>`; }).join("") : "";
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Wochenchart ${escH(a.name)} mit Wellenzählung, Kaufzone und Stopp">
+    <defs><linearGradient id="wfFl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".28"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></linearGradient>
+      <linearGradient id="wfLn" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${re}" y2="0"><stop offset="0" stop-color="#14b8a6"/><stop offset=".65" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+      <filter id="wfGl" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    ${z.oben != null && z.unten != null ? `<rect class="wf-z" x="${P.l}" width="${re - P.l}" y="${y(z.oben)}" height="${Math.max(2, y(z.unten) - y(z.oben))}"/><text class="wf-zt" x="${P.l + 8}" y="${y(z.oben) - 6}">Kaufzone</text>` : ""}
+    ${ach.slice(1).map(l => `<line class="wf-h ${l.c}" x1="${P.l}" x2="${re}" y1="${y(l.v)}" y2="${y(l.v)}"/>`).join("")}
+    <path d="${pfad}L${x(n)},${H - P.b}L${P.l},${H - P.b}Z" fill="url(#wfFl)"/>
+    <path class="wf-k" d="${pfad}" stroke="url(#wfLn)" filter="url(#wfGl)" pathLength="1"${ruhig || zeichneFokus.zuletzt === a.symbol ? "" : ' data-neu=""'}/>
+    ${wl}<circle class="wf-j" cx="${x(n)}" cy="${y(letzt)}" r="5.5"/>
+    ${ach.map(l => `<text class="wf-a ${l.c}" x="${re + 9}" y="${l.p}">${l.t}</text>`).join("")}
+    <text class="wf-a" x="${P.l}" y="${H - 7}">${dateDe(k[0].time)}</text><text class="wf-a" x="${re}" y="${H - 7}" style="text-anchor:end">${dateDe(a.stand)}</text></svg>`;
+  zeichneFokus.zuletzt = a.symbol;
+}
+let fokusRz; addEventListener("resize", () => { clearTimeout(fokusRz); fokusRz = setTimeout(() => { renderHeatmap(); if (DATA.length) renderFokus(); }, 180); });
+
 // ---------- Ausreißer heute ----------
 function hinweis(a, tag){
   if (!a) return ["", ""];
@@ -357,7 +471,7 @@ async function load(){
   const kursStand0 = Object.entries(DATA.reduce((m, a) => (m[a.stand] = (m[a.stand] || 0) + 1, m), {})).sort((x, y) => y[1] - x[1])[0];
   STAND = kursStand0 ? kursStand0[0] : null;
   EMPF = empfehlungen();
-  renderTodo(STAND); renderOutliers();
+  renderTodo(STAND); renderOutliers(); renderFokus(); renderHeatmap();
   renderMarkt(); renderNews(); renderChancen(); renderLive(); renderWoche();
   const tq = d.trefferquote || {};
   const kursStand = Object.entries(DATA.reduce((m, a) => (m[a.stand] = (m[a.stand] || 0) + 1, m), {})).sort((x, y) => y[1] - x[1])[0];
@@ -935,15 +1049,16 @@ document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
 });
 document.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => {
   document.querySelectorAll("[data-sec]").forEach(x => x.classList.remove("on"));
-  b.classList.add("on"); secTab = b.dataset.sec; renderSectors();
+  b.classList.add("on"); secTab = b.dataset.sec; renderSectors(); renderHeatmap();
 });
 document.querySelectorAll("th[data-s]").forEach(th => th.onclick = () => {
   const k = th.dataset.s; sortDir = (sortKey === k) ? -sortDir : (["w1", "score", "crv", "ev"].includes(k) ? -1 : 1); sortKey = k; render();
 });
 document.querySelectorAll("[data-ptab]").forEach(b => b.onclick = () => {
   document.querySelectorAll("[data-ptab]").forEach(x => x.classList.toggle("on", x === b));
-  ["sek", "mkt", "news", "ch", "lb", "mf"].forEach(k => document.getElementById("pane-" + k).hidden = b.dataset.ptab !== k);
-  document.getElementById("secSeg").style.visibility = b.dataset.ptab === "sek" ? "visible" : "hidden";
+  ["hm", "sek", "mkt", "news", "ch", "lb", "mf"].forEach(k => document.getElementById("pane-" + k).hidden = b.dataset.ptab !== k);
+  document.getElementById("secSeg").style.visibility = ["hm", "sek"].includes(b.dataset.ptab) ? "visible" : "hidden";
+  if (b.dataset.ptab === "hm") renderHeatmap();
 });
 document.getElementById("q").oninput = render;
 document.getElementById("fLand").onchange = render;
