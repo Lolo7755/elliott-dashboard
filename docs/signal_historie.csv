@@ -1540,3 +1540,7 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-22,SAN.PA,99.3,In Zone,Zulaufend,"Abwarten – Kauflimit bei 97,73 (-1,6 % vom aktuellen Kurs)"
 2026-12-22,SHEL.L,3811.5,Zulaufend,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
 2026-12-22,FTNT,196.73,Ziel 1 erreicht,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 138,85 erwartet"
+2026-12-21,IFX.DE,49.79,In Zone (unten),Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-21,SAN.PA,97.62,Zulaufend,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-21,SHEL.L,3722.5,Alternativ: Korrektur beendet,Zulaufend,"Abwarten – Kauflimit bei 2875,41 (-22,8 % vom aktuellen Kurs)"
+2026-12-21,ITX.MC,58.94,Impuls vollendet,Zulaufend,"Abwarten – Kauflimit bei 44,66 (-24,2 % vom aktuellen Kurs)"
