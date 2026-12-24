@@ -172,7 +172,17 @@ def verlauf(pfad: Path, aufgaben: list[dict] | None, results: list[dict], empfeh
         neu.setdefault(a["datum"], []).append(e)
     if haupt:
         neu.setdefault(haupt, [])
+    # Gleicher Tag erneut berechnet -> ersetzen (idempotent). Aber nur für Aktien, deren Aufgabe dieser Lauf für
+    # genau diesen Tag wirklich berechnet hat: Einträge abgeschlossener Tage bleiben immer stehen.
+    try:
+        zust = json.loads((pfad.parent / "aufgaben_zustand.json").read_text(encoding="utf-8"))["aktien"]
+    except Exception:
+        zust = {}
+    def berechnet(sym, d):
+        h = (zust.get(sym) or {}).get("heute") or {}
+        return sym in by and by[sym]["stand"] == d and h.get("datum") == d
     for d, xs in neu.items():
-        j["tage"][d] = xs  # gleicher Tag erneut berechnet -> ersetzen (idempotent)
+        neue = {x["symbol"] for x in xs}
+        j["tage"][d] = [x for x in j["tage"].get(d, []) if x["symbol"] not in neue and not berechnet(x["symbol"], d)] + xs
     j["tage"] = dict(sorted(j["tage"].items()))
     pfad.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")

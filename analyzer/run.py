@@ -92,6 +92,11 @@ def fetch(symbol: str):
     except Exception:
         pass
     df.index = pd.DatetimeIndex(df.index).tz_localize(None).normalize()
+    # Leere Kurszeilen (Yahoo liefert nachts für den letzten Tag teils nur das Datum) zuerst entfernen: sonst
+    # verdrängen sie echte Kurse, und der Schutz gegen veraltete Daten in main() erkennt den alten Stand nicht.
+    df = df.dropna(subset=["High", "Low", "Close"])
+    if df.empty:
+        raise ValueError("keine Kursdaten")
     df = df[~df.index.duplicated(keep="last")].sort_index()
     try:
         cur = t.fast_info.get("currency") or ""
