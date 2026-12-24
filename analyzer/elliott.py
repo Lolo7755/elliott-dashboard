@@ -30,11 +30,12 @@ FIB_INVALID = 0.786
 # Hilfsfunktionen
 # --------------------------------------------------------------------------- #
 def to_weekly(daily: pd.DataFrame) -> pd.DataFrame:
-    """Tageskerzen (Open/High/Low/Close) -> Wochenkerzen (Freitag)."""
-    w = daily.resample("W-FRI").agg(
-        {"Open": "first", "High": "max", "Low": "min", "Close": "last"}
-    )
-    return w.dropna()
+    """Tageskerzen (Open/High/Low/Close, ggf. Volume) -> Wochenkerzen (Freitag)."""
+    regeln = {"Open": "first", "High": "max", "Low": "min", "Close": "last"}
+    if "Volume" in daily.columns:
+        regeln["Volume"] = "sum"
+    w = daily.resample("W-FRI").agg(regeln)
+    return w.dropna(subset=["Open", "High", "Low", "Close"])
 
 
 def annual_vol(daily: pd.DataFrame, years: int = 3) -> float:
@@ -286,7 +287,7 @@ def analyze(daily: pd.DataFrame, symbol: str, name: str = "", currency: str = ""
     daily = daily.dropna(subset=["High", "Low", "Close"]).copy()
     vol = annual_vol(daily)
     if horizon == "kurz":
-        w = daily.iloc[-300:][["Open", "High", "Low", "Close"]]  # ca. 14 Monate Tageskerzen
+        w = daily.iloc[-300:][[c for c in ("Open", "High", "Low", "Close", "Volume") if c in daily.columns]]  # ca. 14 Monate Tageskerzen
         mid = float(np.clip(0.18 * vol, 0.04, 0.12))
     else:
         w = to_weekly(daily.iloc[-252 * 10:])  # max. 10 Jahre Wochenchart
@@ -431,6 +432,10 @@ def analyze(daily: pd.DataFrame, symbol: str, name: str = "", currency: str = ""
         {"time": d.strftime("%Y-%m-%d"), "open": r(o), "high": r(h), "low": r(l), "close": r(c)}
         for d, o, h, l, c in zip(wc.index, wc["Open"], wc["High"], wc["Low"], wc["Close"])
     ]
+    if "Volume" in wc.columns:  # Handelsvolumen (auf 4 Stellen gerundet) für Volumenbalken und Volumenprofil
+        for k, vol_k in zip(candles, wc["Volume"].fillna(0)):
+            if vol_k > 0:
+                k["v"] = int(float(f"{float(vol_k):.4g}"))
 
     return {
         "symbol": symbol,

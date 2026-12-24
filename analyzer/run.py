@@ -97,7 +97,7 @@ def fetch(symbol: str):
         cur = t.fast_info.get("currency") or ""
     except Exception:
         cur = ""
-    return df[["Open", "High", "Low", "Close"]], cur, t
+    return df[[c for c in ("Open", "High", "Low", "Close", "Volume") if c in df.columns]], cur, t
 
 
 SCHNELL = os.environ.get("BACKTEST_MODUS", "voll") == "schnell"
