@@ -1,8 +1,8 @@
 // Service Worker des Elliott-Dashboards: macht die Seite installierbar und zeigt offline den letzten Stand.
 // Strategie: immer zuerst frisch aus dem Netz laden (Daten ändern sich täglich), nur bei fehlender
 // Verbindung aus dem Zwischenspeicher. Externe Bibliotheken/Schriften: aus dem Speicher, im Hintergrund erneuern.
-const CACHE = "elliott-v2";
-const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const CACHE = "elliott-v3";
+const SHELL = ["./", "index.html", "style.css", "neu.css", "app.js", "neu.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 const EXTERN = ["unpkg.com", "fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", e => {

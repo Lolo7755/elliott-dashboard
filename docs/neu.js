@@ -1,5 +1,5 @@
 "use strict";
-/* MarketCompass – Design „Strömung“ (Vorschau). Ändert nur das Aussehen, keine Daten und keine Berechnungen. */
+/* MarketCompass – Design „Strömung“. Ändert nur das Aussehen, keine Daten und keine Berechnungen. */
 (() => {
   const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wurzel = document.documentElement, dunkel = () => wurzel.dataset.theme === "dark";

@@ -1,6 +1,10 @@
 {
-  "version": "2026-12-24.2",
+  "version": "2026-12-24.3",
   "aenderungen": [
+    {"version": "2026-12-24.3", "datum": "24.12.2026", "punkte": [
+      "Neues Design: Ein Band in Türkis, Blau und Violett fließt durch die ganze Seite, die Bereiche gehen weich ineinander über",
+      "Termine als Zeitlinie, der Wellen-Chart liegt offen im Kopfbereich"
+    ]},
     {"version": "2026-12-24.2", "datum": "24.12.2026", "punkte": [
       "100 weitere Aktien: die nächstgrößten Unternehmen der Welt – jetzt sind es 240",
       "Roche ist zurück (neues Börsenkürzel seit März 2026)"
