@@ -1,6 +1,10 @@
 {
-  "version": "2026-12-24.1",
+  "version": "2026-12-24.2",
   "aenderungen": [
+    {"version": "2026-12-24.2", "datum": "24.12.2026", "punkte": [
+      "100 weitere Aktien: die nächstgrößten Unternehmen der Welt – jetzt sind es 240",
+      "Roche ist zurück (neues Börsenkürzel seit März 2026)"
+    ]},
     {"version": "2026-12-24.1", "datum": "24.12.2026", "punkte": [
       "Volumen im Chart: unten je Tag oder Woche, rechts das Volumenprofil – bei welchem Kurs am meisten gehandelt wurde",
       "Verlauf: „Wie lief es?“ – Ergebnis hinter jeder Aufgabe und oben die Trefferquote",

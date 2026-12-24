@@ -1,0 +1,296 @@
+/* ===== MarketCompass – Design „Strömung“ (Vorschau) =====
+   Liegt über style.css. Zum Zurücknehmen: vorschau.html, neu.css und neu.js löschen.
+   Idee: Ein Band fließt durch die ganze Seite. Die Farbe folgt der Position: oben Türkis, Mitte Blau, unten Violett –
+   derselbe Verlauf wie die Linie im Wellen-Chart. Bereiche haben keine Kästen, sondern Schleier, die ineinander auslaufen. */
+:root{
+  --font:"Figtree Variable","Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Bricolage Grotesque Variable","Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --t:#14b8a6; --b:#3b82f6; --v:#8b5cf6;
+  --weich:cubic-bezier(.22,.8,.24,1);
+  --rand:clamp(16px,3.2vw,56px);
+}
+[data-theme="dark"] body.neu{
+  --panel:#141c26; --panel2:#1b2531; --line:#263241; --bg2:#101720; --txt:#e9eff5; --mute:#93a1b3; --hover:#1a2430;
+  --schleier:18,26,36; --feld:rgba(148,190,220,.065); --feld2:rgba(148,190,220,.11); --haar:rgba(160,195,225,.13);
+  --g1:#f87171;--g2:#fb9a55;--g3:#f5c451;--g4:#a3d65c;--g5:#34d399; --s5:#34d399; --s4:#a3d65c; --s3:#f0c04c; --s2:#fb9a55; --s1:#f87171; --smix:17%;
+  --green:#34d399; --red:#f87171; --orange:#f5b04c; --glass:var(--feld); --glass2:var(--feld); --edge:transparent;
+}
+[data-theme="light"] body.neu{
+  --panel:#ffffff; --panel2:#eef4f7; --line:#dbe5eb; --bg2:#f6fafb; --txt:#0f1c28; --mute:#566778; --hover:#eef5f8;
+  --schleier:255,255,255; --feld:rgba(255,255,255,.55); --feld2:rgba(255,255,255,.92); --haar:rgba(24,62,92,.12);
+  --g1:#ef4f4f;--g2:#fb8c3c;--g3:#f7c948;--g4:#8fd14f;--g5:#12b981; --s5:#0a7f52; --s4:#4d7c0f; --s3:#96640a; --s2:#c2500e; --s1:#cf2f2f; --smix:13%;
+  --green:#0c8a58; --red:#d23434; --orange:#b86a08; --glass:var(--feld); --glass2:var(--feld); --edge:transparent;
+}
+[data-theme="dark"]{--bg:#0c121a}
+[data-theme="light"]{--bg:#edf4f7}
+
+html:has(body.neu){height:auto;background:var(--bg)}
+body.neu{height:auto;min-height:100%;background:none;font-size:14.5px;line-height:1.5}
+#strom{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body.neu main{padding:0 0 24px;max-width:none}
+body.neu .num,body.neu b,body.neu dd,body.neu td{font-variant-numeric:tabular-nums}
+body.neu ::selection{background:color-mix(in srgb,var(--t) 35%,transparent)}
+body.neu h1,body.neu h2,body.neu h3{letter-spacing:-.022em}
+
+/* ---------- Kopfzeile: liegt schwerelos auf der Strömung ---------- */
+body.neu .topbar{padding:14px var(--rand);background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 94%,transparent) 55%,color-mix(in srgb,var(--bg) 70%,transparent) 80%,transparent);
+  backdrop-filter:none;box-shadow:none;border:0}
+body.neu .topbar::before{content:"";position:absolute;inset:0 0 -10px;z-index:-1;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent);pointer-events:none}
+body.neu .logo{width:40px;height:40px;filter:drop-shadow(0 6px 16px rgba(20,184,166,.4))}
+body.neu .brand h1{font-size:19px}
+body.neu .actions{gap:4px}
+body.neu .btn,body.neu button.btn{font:600 13.5px var(--font);border:0;border-radius:999px;padding:9px 14px;background:transparent;backdrop-filter:none;box-shadow:none;color:var(--txt);transition:background .2s,color .2s}
+body.neu .btn:hover{background:var(--feld2);box-shadow:none}
+body.neu .btn svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
+body.neu .btn.small{padding:6px 12px;background:var(--feld)}
+body.neu .btn.small:hover{background:var(--feld2)}
+body.neu .seg,body.neu .htabs{position:relative;isolation:isolate;border:0;border-radius:999px;background:var(--feld);backdrop-filter:none;box-shadow:none;padding:3px;overflow:visible}
+body.neu .seg button,body.neu .htabs button{border-radius:999px;padding:6px 12px;font-weight:600;transition:color .2s}
+body.neu .seg button.on{background:none;color:var(--txt)}
+body.neu .seg button svg{width:16px;height:16px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.neu .actions .seg{margin-left:8px}
+
+/* Gleitende Markierung hinter dem aktiven Knopf */
+body.neu .gleit{position:absolute;z-index:-1;left:0;top:0;border-radius:999px;background:var(--feld2);transition:transform .42s var(--weich),width .42s var(--weich),height .42s var(--weich);pointer-events:none}
+body.neu .gleit.farbe{background:linear-gradient(110deg,var(--t),var(--b));box-shadow:0 8px 22px -8px color-mix(in srgb,var(--b) 65%,transparent)}
+body.neu .gleit.still{transition:none}
+
+/* ---------- Kursband ---------- */
+body.neu .ticker{gap:0;margin:0;padding:6px var(--rand) 2px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--rand),#000 calc(100% - var(--rand)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--rand),#000 calc(100% - var(--rand)),transparent)}
+body.neu .ticker>*{border:0;background:none;box-shadow:none;backdrop-filter:none;border-radius:0;padding:4px 18px;font-size:13px;position:relative}
+body.neu .ticker>*:first-child{padding-left:0}
+body.neu .ticker>*+*::before{content:"";position:absolute;left:0;top:25%;bottom:25%;width:1px;background:linear-gradient(180deg,transparent,var(--haar) 30%,var(--haar) 70%,transparent)}
+
+/* ---------- Kopfbereich: Datum, offener Wellen-Chart, Lageband ---------- */
+body.neu .hero{margin:0;padding:clamp(28px,4.5vw,60px) 0 0;border-radius:0;overflow:visible}
+body.neu .hero .wave{display:none}
+body.neu .herohead{margin:0;padding:0 var(--rand)}
+body.neu .hero .herohead h2{font-size:clamp(40px,6.2vw,92px);line-height:1;letter-spacing:-.032em;padding-bottom:.08em;background-image:linear-gradient(96deg,var(--txt) 24%,var(--t) 62%,var(--b) 96%)}
+[data-theme="dark"] body.neu .hero .herohead h2{background-image:linear-gradient(96deg,#f3f8fb 24%,#5eead4 62%,#8ab8ff 96%)}
+body.neu .herohead p{font-size:clamp(15px,1.25vw,18.5px);line-height:1.5;max-width:64ch;margin-top:12px}
+
+body.neu .wfok{background:none!important;border:0;box-shadow:none;border-radius:0;overflow:visible;margin:clamp(6px,1.4vw,20px) 0 0!important;padding:0;grid-template-columns:minmax(0,1fr) minmax(290px,340px);backdrop-filter:none}
+body.neu .wf-chart{padding:0;margin-left:calc(var(--rand) - 12px)}
+body.neu .wf-info{border:0;padding:12px var(--rand) 12px 18px;gap:6px;justify-content:center;position:relative}
+body.neu .wf-info::before{content:"";position:absolute;z-index:-1;inset:-40px -10px -40px -50px;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 62%,transparent) 50%,transparent);pointer-events:none}
+body.neu .wf-kicker{font-size:13.5px}
+body.neu .wf-name{font-size:clamp(28px,2.5vw,40px);letter-spacing:-.035em}
+body.neu .wf-kurs{font-size:21px}
+body.neu .wf-dl{gap:0;margin:12px 0 10px;border-radius:18px;background:var(--feld);overflow:hidden}
+body.neu .wf-dl div{background:none;border-radius:0;padding:10px 14px;position:relative}
+body.neu .wf-dl div:nth-child(odd)::after{content:"";position:absolute;right:0;top:18%;bottom:18%;width:1px;background:linear-gradient(180deg,transparent,var(--haar),transparent)}
+body.neu .wf-dl div:nth-child(-n+2)::before{content:"";position:absolute;left:12%;right:12%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--haar),transparent)}
+body.neu .wf-dl dt{font-size:12px} body.neu .wf-dl dd{font-size:14.5px}
+body.neu .wf-info .btn{background:linear-gradient(110deg,var(--t),var(--b));color:#fff;padding:10px 20px;box-shadow:0 12px 28px -12px color-mix(in srgb,var(--b) 80%,transparent);transition:filter .2s,box-shadow .2s}
+body.neu .wf-info .btn:hover{filter:brightness(1.08);box-shadow:0 14px 34px -10px color-mix(in srgb,var(--b) 90%,transparent)}
+body.neu .wf-chips{margin-top:12px;gap:2px;margin-left:-10px}
+body.neu .wf-chips button{background:none;border:0;color:var(--mute);padding:5px 10px;font-size:13px;transition:color .2s,background .2s}
+body.neu .wf-chips button:hover{color:var(--txt);background:var(--feld)}
+body.neu .wf-chips button[aria-pressed="true"]{color:var(--txt);background:var(--feld2)}
+body.neu .wf-k{stroke-width:2.8}
+body.neu .wf-l{stroke:var(--bg);font-size:14px} body.neu .wf-p{fill:var(--bg)} body.neu .wf-j{stroke:var(--bg)}
+body.neu .wf-z{stroke:none;fill:url(#wfZone)} body.neu .wf-a{font-size:12px} body.neu .wf-zt{font-size:12px}
+body.neu .wf-h{stroke-width:1;opacity:.75;stroke-dasharray:2 6;stroke-linecap:round}
+
+/* Lageband: drei Bereiche, eine Fläche */
+body.neu .herogrid{margin:clamp(18px,2vw,30px) var(--rand) 0;gap:0;grid-template-columns:minmax(0,1.2fr) minmax(0,1.05fr) minmax(0,1.05fr);border-radius:30px;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--t) 13%,rgba(var(--schleier),.74)),rgba(var(--schleier),.7) 38%,color-mix(in srgb,var(--b) 12%,rgba(var(--schleier),.74)))}
+body.neu .hcard,[data-theme="light"] body.neu .hcard{background:none;border:0;box-shadow:none;backdrop-filter:none;border-radius:0;padding:24px clamp(18px,2vw,32px)}
+body.neu .hcard::before{left:0;right:auto;top:14%;bottom:14%;height:auto;width:1px;opacity:1;background:linear-gradient(180deg,transparent,var(--haar) 25%,var(--haar) 75%,transparent)}
+body.neu .hcard:first-child::before{display:none}
+body.neu .k{font-size:13.5px;margin-bottom:10px}
+body.neu .hcard .big{font-size:30px;letter-spacing:-.03em}
+body.neu .exp{font-size:12.5px;line-height:1.5}
+body.neu .lagefacts,body.neu .wlstats{gap:18px;margin-top:14px}
+body.neu .lagefacts div,body.neu .wlstats div{background:none;padding:0}
+body.neu .lagefacts b,body.neu .wlstats b{font-size:20px;letter-spacing:-.02em}
+body.neu .lagefacts span,body.neu .wlstats span{font-size:12.5px;line-height:1.35;display:block}
+body.neu .wlbar{--green:var(--g5);--orange:var(--g3);--red:var(--g1);height:12px;border-radius:99px;gap:0;margin:8px 0 14px;box-shadow:none}
+body.neu .wllegend{font-size:13px;gap:4px 18px} body.neu .wllegend b{font-size:18px}
+body.neu .mood{gap:20px} body.neu .mood svg{width:148px;height:86px}
+/* Farben der Einschätzungen: aus derselben Skala, in Hell und Dunkel gut lesbar */
+body.neu [style*="color:#15803d"],body.neu [style*="color:#16a34a"]{color:var(--s5)!important}
+body.neu [style*="color:#4d7c0f"],body.neu [style*="color:#65a30d"]{color:var(--s4)!important}
+body.neu [style*="color:#a16207"],body.neu [style*="color:#ca8a04"]{color:var(--s3)!important}
+body.neu [style*="color:#ea580c"]{color:var(--s2)!important}
+body.neu [style*="color:#b91c1c"],body.neu [style*="color:#dc2626"]{color:var(--s1)!important}
+body.neu .score{--c:var(--mute);background:color-mix(in srgb,var(--c) var(--smix),transparent)!important;color:var(--c);border-radius:999px;font-weight:750;min-width:42px;height:25px;padding:0 10px}
+body.neu .score[style*="16a34a"]{--c:var(--s5)} body.neu .score[style*="65a30d"]{--c:var(--s4)} body.neu .score[style*="ca8a04"]{--c:var(--s3)}
+body.neu .score[style*="ea580c"]{--c:var(--s2)} body.neu .score[style*="dc2626"]{--c:var(--s1)}
+body.neu .evb{border:0;padding:0;min-width:0;font-weight:700;font-size:13px}
+body.neu .tag{padding:2px 10px;font-size:11.5px}
+
+/* ---------- Bereiche: Schleier statt Kästen, jeder in seinem Farbton ---------- */
+body.neu main>.panel,body.neu .layout{position:relative;margin:0!important;padding:clamp(40px,3.8vw,62px) var(--rand) clamp(18px,1.8vw,30px);background:none!important;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
+body.neu main>.panel::before,body.neu .layout::before{content:"";position:absolute;inset:0;left:0;right:0;height:auto;width:auto;z-index:-1;opacity:1;border-radius:0;pointer-events:none;
+  background:linear-gradient(180deg,var(--oben,transparent),color-mix(in srgb,var(--ton) 9%,rgba(var(--schleier),.6)) var(--ein,0px),color-mix(in srgb,var(--ton2) 9%,rgba(var(--schleier),.6)) calc(100% - var(--aus,0px)),var(--unten,color-mix(in srgb,var(--ton2) 9%,rgba(var(--schleier),.6))))}
+body.neu .termine{--ton:var(--t);--ton2:#2a9fd0;--ein:190px} body.neu .tabbed{--ton:#2a9fd0;--ton2:var(--b)} body.neu .layout{--ton:var(--b);--ton2:var(--v);--aus:200px;--unten:transparent}
+body.neu .ph,body.neu .ptabs button{font-size:clamp(20px,1.7vw,26px);font-weight:750;letter-spacing:-.03em}
+body.neu .ph::before{display:none!important}
+body.neu .side .ph{font-size:21px;align-items:baseline}
+body.neu .ph .mute{font:500 13.5px var(--font);letter-spacing:0}
+
+/* Termine: eine durchgehende Zeitlinie */
+body.neu .tmhead{margin-bottom:22px}
+body.neu .tmctl{gap:14px} body.neu .tmctl .tabs{gap:2px}
+body.neu .tbtn,body.neu .lbtn{border:0;background:none;padding:6px 11px;font-size:13px;opacity:.5;border-radius:999px}
+body.neu .tbtn:hover,body.neu .lbtn:hover{background:var(--feld)}
+body.neu .tbtn.on,body.neu .lbtn.on{opacity:1}
+body.neu .tdot{border-radius:50%}
+body.neu .wboard{column-gap:0;row-gap:4px;grid-template-columns:repeat(10,minmax(128px,1fr));scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:10px}
+body.neu .wlabel{font-size:13px;font-weight:600;padding:0 10px} body.neu .wlabel.wk2{padding-left:10px}
+body.neu .wday,body.neu .wday.wk2{margin:0;background:none;border:0;border-radius:22px;padding:8px 6px 14px;gap:7px;box-shadow:none}
+body.neu .wdh{position:relative;border:0;padding:4px 6px 22px;font-size:13px}
+body.neu .wdh b{font-size:19px;letter-spacing:-.02em}
+body.neu .wdh::before{content:"";position:absolute;left:-6px;right:-6px;bottom:9px;height:2px;background:linear-gradient(90deg,var(--l1),var(--l2))}
+body.neu .wdh::after{content:"";position:absolute;left:8px;bottom:5px;width:10px;height:10px;border-radius:50%;background:var(--l1);box-shadow:0 0 0 4px var(--bg)}
+body.neu .wday.heute{background:linear-gradient(180deg,color-mix(in srgb,var(--t) 20%,transparent),transparent 92%)}
+body.neu .wday.heute .wdh::after{width:14px;height:14px;bottom:3px;left:6px;box-shadow:0 0 0 4px var(--bg),0 0 22px 4px color-mix(in srgb,var(--t) 70%,transparent)}
+body.neu .wdh em{background:none;color:var(--accent);font-size:13px;font-weight:700;padding:0}
+body.neu .ev{border:0;border-radius:12px;padding:7px 10px;font-size:12.5px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+body.neu .ev.makro.hoch{background:color-mix(in srgb,var(--c) 19%,transparent)}
+body.neu .ev.leer{background:none;opacity:.5}
+body.neu .ev.earn .evh{color:var(--orange)} body.neu .ev.div .evh{color:var(--accent)}
+body.neu .tmlist{border:0}
+
+/* Karteikarten + Kacheln */
+body.neu .phead{margin-bottom:20px}
+body.neu .ptabs{position:relative;isolation:isolate;gap:2px;margin-left:-14px}
+body.neu .ptabs button{background:none!important;box-shadow:none!important;padding:5px 14px;border-radius:999px;font-size:clamp(16px,1.25vw,20px);transition:color .2s}
+body.neu .ptabs button:hover{color:var(--txt)}
+body.neu .ppane:not([hidden]){animation:neuein .32s var(--weich)}
+@keyframes neuein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+body.neu .hm-t{border-radius:9px;transition:box-shadow .2s,filter .2s}
+body.neu .hm-t:hover,body.neu .hm-t:focus-visible{filter:brightness(1.12) saturate(1.1);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent),0 14px 30px -8px rgba(0,0,0,.5)}
+body.neu .hm-sek{font-size:12.5px;font-weight:600}
+body.neu .hm-bar{width:180px;background:linear-gradient(90deg,var(--red),var(--panel2),var(--green))}
+body.neu .heat{gap:6px} body.neu .hc{border-radius:18px;padding:13px 15px;min-height:76px} body.neu .hc .p{font-size:23px;letter-spacing:-.03em}
+body.neu .ncard,body.neu .chcard,body.neu .lbt,body.neu .kommentar{border:0;border-radius:20px;background:var(--feld);padding:16px 18px}
+body.neu .ncard{background:linear-gradient(120deg,color-mix(in srgb,var(--c,var(--b)) 12%,transparent),var(--feld) 45%)}
+body.neu .mkrow{border:0;border-radius:12px;padding:8px 10px;margin:0 -10px} body.neu .mkrow:hover{background:var(--feld)}
+body.neu .chip2{border:0;background:var(--feld2)}
+body.neu .chcard .rank,body.neu .pick .rank{background:linear-gradient(130deg,var(--t),var(--b))}
+
+/* ---------- Liste und Aufgaben: ein Blatt ---------- */
+body.neu .layout{grid-template-columns:minmax(0,1fr) 392px;gap:clamp(22px,2.4vw,44px)}
+body.neu .toolbar{margin-bottom:14px}
+body.neu .chips{position:relative;isolation:isolate;gap:2px}
+body.neu .fbtn{border:0;background:none;backdrop-filter:none;padding:8px 15px;font-size:13.5px;transition:color .25s}
+body.neu .fbtn:hover{color:var(--txt)}
+body.neu .fbtn.active{background:none;box-shadow:none;color:#fff}
+body.neu .tmlist .fbtn.active{background:linear-gradient(110deg,var(--t),var(--b))}
+body.neu input[type=search],body.neu select{border:0;background:var(--feld);backdrop-filter:none;padding:9px 16px;font-size:13.5px;transition:background .2s,box-shadow .2s}
+body.neu input[type=search]:hover,body.neu select:hover{background:var(--feld2)}
+body.neu input[type=search]:focus,body.neu select:focus{outline:0;box-shadow:0 0 0 2px var(--accent)}
+body.neu select option{background:var(--panel);color:var(--txt)}
+body.neu .tablewrap{background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;margin:0 -14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 60px),transparent)}
+body.neu table:not(.plan){border-collapse:separate;border-spacing:0}
+body.neu table:not(.plan) :is(th,td){border:0;padding:11px 12px}
+body.neu table:not(.plan) :is(th,td):first-child{padding-left:14px}
+body.neu thead th,[data-theme="light"] body.neu thead th{background:color-mix(in srgb,var(--b) 6%,var(--bg));backdrop-filter:none;font-size:12.5px;font-weight:600}
+body.neu thead th:first-child{border-radius:14px 0 0 14px} body.neu thead th:last-child{border-radius:0 14px 14px 0}
+body.neu tr.row td{transition:background .18s} body.neu tr.row:hover{background:none}
+body.neu tr.row:hover td{background:color-mix(in srgb,var(--b) 9%,transparent);box-shadow:none!important}
+body.neu tr.row:hover td:first-child{border-radius:14px 0 0 14px} body.neu tr.row:hover td:last-child{border-radius:0 14px 14px 0}
+body.neu td .nm{font-weight:650;font-size:15px}
+body.neu .dot{width:8px;height:8px}
+body.neu td>.dot{box-shadow:0 0 12px 1px currentColor} body.neu td>.dot.gruen{color:color-mix(in srgb,var(--green) 55%,transparent)} body.neu td>.dot.orange{color:color-mix(in srgb,var(--orange) 45%,transparent)} body.neu td>.dot.rot{color:color-mix(in srgb,var(--red) 45%,transparent)}
+body.neu .wbar .tr,body.neu .pr .axis,body.neu .meter,body.neu .part .bar{background:var(--feld2)}
+
+body.neu .side .panel{background:none!important;border:0;box-shadow:none;border-radius:0;padding:0;backdrop-filter:none}
+body.neu .side .panel::before{display:none}
+body.neu .side-in{gap:26px}
+@media (min-width:1251px){body.neu .side-in .panel:first-child{flex:0 1 auto;max-height:64%} body.neu .side-in .panel:last-child{flex:1 1 0}
+  body.neu .side-in .scroll{scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);padding-bottom:22px}}
+body.neu .task,body.neu .ol{border:0;border-radius:20px;padding:14px 16px;margin-bottom:8px;background:var(--feld);transition:background .2s}
+body.neu .task:has(.pill.kauf){background:linear-gradient(115deg,color-mix(in srgb,var(--green) 17%,transparent),var(--feld) 62%)}
+body.neu .task:has(.pill.verkauf){background:linear-gradient(115deg,color-mix(in srgb,var(--red) 15%,transparent),var(--feld) 62%)}
+body.neu .task:hover,body.neu .ol:hover{background:var(--feld2)}
+body.neu .task b{font-size:15.5px} body.neu .task .small{font-size:13px}
+body.neu .task .when{font-size:13.5px}
+body.neu .pick{border:0;border-radius:20px;padding:14px 16px;margin-bottom:8px;background:linear-gradient(120deg,color-mix(in srgb,var(--t) 24%,transparent),color-mix(in srgb,var(--b) 18%,transparent) 60%,color-mix(in srgb,var(--v) 14%,transparent))}
+body.neu .pick:hover{box-shadow:0 16px 34px -16px color-mix(in srgb,var(--b) 70%,transparent)}
+body.neu .pill{padding:4px 11px;font-size:12px}
+body.neu .grp{font-size:13px;font-weight:600}
+body.neu .mv{padding:7px 10px;margin:0 -10px;border-radius:12px;font-size:13.5px}
+body.neu .mv:hover{background:var(--feld)}
+body.neu .empty{background:var(--feld);border-radius:20px;padding:20px}
+body.neu .vbtn{font-size:13px;text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+body.neu footer{padding:40px var(--rand) 34px;max-width:120ch;margin:0;font-size:12.5px;opacity:1}
+
+/* ---------- Einzelansicht und Fenster ---------- */
+body.neu #ov{background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);animation:neublende .25s ease-out}
+body.neu .mdl{background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);animation:neublende .25s ease-out}
+@keyframes neublende{from{opacity:0}to{opacity:1}}
+body.neu #detail,body.neu .mbox{border:0;border-radius:34px;animation:neuauf .42s var(--weich);box-shadow:0 50px 120px -40px rgba(2,14,30,.65);
+  background:radial-gradient(1000px 520px at 0% 0%,color-mix(in srgb,var(--t) 20%,transparent),transparent 68%),radial-gradient(1000px 620px at 72% -8%,color-mix(in srgb,var(--b) 18%,transparent),transparent 68%),radial-gradient(1100px 900px at 100% 100%,color-mix(in srgb,var(--v) 14%,transparent),transparent 66%),var(--bg2)}
+@keyframes neuauf{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+[data-theme="light"] body.neu :is(#detail,.mbox){--feld:rgba(18,112,150,.06);--feld2:rgba(18,112,150,.115)}
+body.neu #detail{padding:clamp(18px,2.4vw,38px)} body.neu .mbox{padding:26px 30px}
+body.neu .dtop h2{font-size:clamp(30px,3.4vw,52px);letter-spacing:-.04em}
+body.neu .dtop h2 .sym{background:var(--feld2);border-radius:999px;padding:3px 12px;letter-spacing:0}
+body.neu .dprice b{font-size:26px}
+body.neu #closeBtn{background:var(--feld2)}
+body.neu .htabs button.on{background:none;color:#fff}
+body.neu .kbadge{border:0;background:var(--feld);box-shadow:none;backdrop-filter:none;padding:5px 6px 5px 14px}
+body.neu .box,body.neu .chartbox{border:0;border-radius:24px;box-shadow:none;backdrop-filter:none;background:var(--feld);padding:20px 22px}
+body.neu .chartbox{background:none;padding:0}
+body.neu .box h3{font-size:17px;letter-spacing:-.02em;margin-bottom:12px} body.neu .box h3::before{display:none}
+body.neu .sigcard{background:linear-gradient(125deg,color-mix(in srgb,var(--c) 22%,transparent),var(--feld) 70%)}
+body.neu .sigbig{font-size:25px;letter-spacing:-.03em}
+body.neu .dmain,body.neu .drow3{gap:18px} body.neu .dright{gap:18px}
+body.neu .facts div{background:none;padding:4px 0} body.neu .facts b{font-size:18px}
+body.neu .rk{border-bottom:0;padding:5px 0;font-size:13.5px} body.neu .plan td{border:0;padding:7px 2px;font-size:13.5px}
+body.neu .crvbar,body.neu .stack{gap:0;border-radius:99px;box-shadow:none}
+body.neu #volBtn{border:0;background:var(--feld);padding:7px 14px;font-size:13px} body.neu #volBtn[aria-pressed="true"]{background:color-mix(in srgb,var(--t) 24%,transparent)}
+body.neu .volzeile{font-size:13px}
+body.neu .q{border-radius:16px}
+body.neu ul.list li{border:0;padding:7px 0}
+body.neu .vday{border:0;background:var(--feld);border-radius:16px;transition:background .2s,box-shadow .2s} body.neu .vday:hover:not([disabled]){background:var(--feld2)} body.neu .vday.aus{background:none}
+body.neu .vday.sel{box-shadow:0 0 0 2px var(--accent)}
+body.neu .vbil{border:0;border-radius:24px;padding:18px 22px;background:linear-gradient(110deg,color-mix(in srgb,var(--t) 16%,transparent),color-mix(in srgb,var(--b) 14%,transparent))}
+body.neu .vbk>div>b{font-size:28px;letter-spacing:-.03em}
+body.neu .vrow{border:0;border-radius:18px;padding:11px 14px} body.neu .vrow:hover,body.neu .vrow:focus-visible{background:var(--feld)}
+body.neu .vtyp{border-radius:999px;padding:3px 10px} body.neu .mhead h2{font-size:25px;letter-spacing:-.03em}
+body.neu .wrow input{border:0;border-radius:999px;background:var(--feld2);padding:11px 18px}
+body.neu .wgo{background:linear-gradient(110deg,var(--t),var(--b));color:#fff}
+body.neu .erstinfo,body.neu .upd{border:0;border-radius:22px} body.neu .upd{background:color-mix(in srgb,var(--t) 26%,var(--panel));border-radius:999px;padding:9px 16px}
+
+/* Umschalter der Vorschau */
+.vorschau{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;align-items:center;gap:9px;padding:5px 6px 5px 14px;border-radius:999px;font-size:12.5px;color:var(--txt);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(14px);box-shadow:0 18px 44px -14px rgba(2,14,30,.55)}
+.vorschau a{text-decoration:none;font-weight:650;color:#fff;background:linear-gradient(110deg,var(--t),var(--b));border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+@supports (transition-behavior:allow-discrete){ ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s} }
+
+/* ---------- Kleinere Bildschirme ---------- */
+@media (max-width:1250px){
+  body.neu .layout{grid-template-columns:minmax(0,1fr)}
+  body.neu .herogrid{grid-template-columns:1fr 1fr}
+  body.neu .hcard#heroLage::before{display:none}
+  body.neu .hcard#mood::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--haar) 20%,var(--haar) 80%,transparent)}
+  body.neu .tablewrap{max-height:86vh;overscroll-behavior:auto}
+}
+@media (max-width:900px){ body.neu .wfok{grid-template-columns:minmax(0,1fr)} body.neu .wf-info{border:0;padding:4px var(--rand) 10px} }
+@media (max-width:760px){
+  body.neu{font-size:15px}
+  body.neu .topbar{position:relative;padding:14px var(--rand) 6px;gap:10px;background:none} body.neu .topbar::before{display:none}
+  body.neu .topbar .actions{width:100%;justify-content:space-between;flex-wrap:nowrap;gap:0} body.neu .topbar .actions:has(.upd:not([hidden])){flex-wrap:wrap;gap:8px}
+  body.neu .actions .btn{padding:10px;margin-left:-4px} body.neu .actions .btn svg{width:21px;height:21px} body.neu .actions .seg{margin:0} body.neu .actions .seg button{padding:7px 10px}
+  body.neu .wf-chart{margin-left:calc(var(--rand) - 12px)}
+  body.neu .herogrid{grid-template-columns:1fr;border-radius:26px;margin-left:10px;margin-right:10px}
+  body.neu .hcard{padding:20px 18px}
+  body.neu .hcard::before{display:block!important;left:8%;right:8%;top:0;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,transparent,var(--haar) 20%,var(--haar) 80%,transparent)}
+  body.neu .hcard:first-child::before,body.neu .hcard#mood::after{display:none!important}
+  body.neu main>.panel,body.neu .layout{padding-top:46px}
+  body.neu .ptabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--rand));padding-right:var(--rand)}
+  body.neu .ptabs button{white-space:nowrap;font-size:17px;padding:6px 13px}
+  body.neu .phead{flex-direction:column;align-items:stretch} body.neu #secSeg{align-self:flex-start}
+  body.neu .toolbar{flex-wrap:nowrap} body.neu .chips{scrollbar-width:none;margin-right:calc(-1*var(--rand));padding-right:var(--rand)} body.neu .fbtn{white-space:nowrap}
+  body.neu .filters{gap:8px} body.neu .filters select{flex:1 1 40%;min-width:0} body.neu input[type=search]{flex:1 1 100%}
+  body.neu #detail{border-radius:0;min-height:100%} body.neu .mbox{border-radius:0;padding:20px 18px}
+  body.neu .box{padding:18px 16px;border-radius:22px}
+  body.neu table:not(.plan) :is(th,td){padding:11px 7px}
+  .vorschau{right:10px;bottom:10px;left:auto}
+}
