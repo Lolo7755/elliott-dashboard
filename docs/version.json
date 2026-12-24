@@ -1,6 +1,11 @@
 {
-  "version": "2026-12-22.1",
+  "version": "2026-12-24.1",
   "aenderungen": [
+    {"version": "2026-12-24.1", "datum": "24.12.2026", "punkte": [
+      "Volumen im Chart: unten je Tag oder Woche, rechts das Volumenprofil – bei welchem Kurs am meisten gehandelt wurde",
+      "Verlauf: „Wie lief es?“ – Ergebnis hinter jeder Aufgabe und oben die Trefferquote",
+      "Hinweis direkt an der Aufgabe, wenn in den nächsten 14 Tagen Quartalszahlen kommen"
+    ]},
     {"version": "2026-12-22.1", "datum": "22.12.2026", "punkte": [
       "Wellen-Fokus: großer Chart zur Aufgabe des Tages mit Wellenzählung, Kaufzone, Nachkauf und Stopp",
       "Heatmap: alle Aktien der Watchlist als Kacheln nach Branche – für Tag, Woche, Monat oder seit 1.1.",

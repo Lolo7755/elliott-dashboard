@@ -86,6 +86,13 @@ const AKTION = {
   "Abwärtstrend":     ["verkauf", "Verkaufen",   a => `Szenario invalidiert – Restposition auflösen`],
 };
 // Aufgaben kommen aus dem Analyse-Lauf (mit Gedächtnis: jeder Teilkauf/-verkauf nur einmal pro Zyklus)
+// Hinweis an der Aufgabe, wenn in den nächsten 14 Tagen Quartalszahlen kommen (reiner Hinweis, kein Filter)
+function zahlenHinweis(a, typ){
+  const d = a.termine && a.termine.earnings; if (!d) return "";
+  const n = new Date(), tage = Math.round((new Date(d + "T00:00:00") - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
+  if (tage < 0 || tage > 14) return "";
+  return `<div class="zhinw">⚠️ Quartalszahlen ${tage === 0 ? "heute" : tage === 1 ? "morgen" : `in ${tage} Tagen`} (${wdKurz(d)})${typ === "kauf" ? " – der Kurs kann dann stark springen" : ""}</div>`;
+}
 function aktionVon(a){
   const t = a._auf;
   if (!t) return AKTION[a.status];
@@ -114,7 +121,7 @@ function renderTodo(stand){
     `<div class="pick" data-sym="${a.symbol}"><span class="rank">${i + 1}</span><div style="min-width:0"><b>${a.name}</b> ${scoreBadge(a.check)} <span class="score" style="background:${crvCol(a.crv)}">${crvTxt(a.crv)}</span>
       <div class="small">${wann("kauf")} · ${(t => t ? `Teilkauf ${t.tranche} von 3 (ca. 1/3)` : a.signal.split(" – ")[0])((RAW.aufgaben || []).find(t => t.symbol === a.symbol && t.typ === "kauf"))}</div>
       ${a.uebernacht || a.ev != null ? `<div class="small mute">${a.ev != null ? `Erwartungswert ${evTxt(a.ev)}` : ""}${a.uebernacht ? `${a.ev != null ? " · " : ""}Über Nacht ${a.uebernacht.pos_pct} % positiv, Ø ${sgn2(a.uebernacht.mittel_pct)} %` : ""}</div>` : ""}
-      <div class="small mute">${(a.check.pro || []).slice(0, 2).join(" · ")}</div></div></div>`).join("") : "";
+      <div class="small mute">${(a.check.pro || []).slice(0, 2).join(" · ")}</div>${zahlenHinweis(a, "kauf")}</div></div>`).join("") : "";
   if (!list.length) { el.innerHTML = top + '<div class="empty" style="margin-top:8px">Heute nichts zu tun.<br><span class="small">Keine neuen Teilkäufe oder Verkäufe – bestehende Positionen einfach halten.</span></div>';
     el.querySelectorAll("[data-sym]").forEach(t => t.onclick = () => showDetail(t.dataset.sym)); return; }
   const mfOf = a => a.markt_filter || {};
@@ -124,7 +131,7 @@ function renderTodo(stand){
       let sub = `<b class="when">${wann(typ)}</b><br>` + txt(a);
       if (mfOf(a).blockiert) { t = "warten"; lbl = "Pausiert"; sub = mfOf(a).hinweise[0]; }
       else if (mfOf(a).reduziert) sub = `<b class="when">${wann(typ)}</b><br>Nur Teilkauf 1 (ca. 1/3) – Markt angeschlagen`;
-      return `<div class="task" data-sym="${a.symbol}"><span class="pill ${t}">${lbl}</span><div><b>${a.name}</b> ${scoreBadge(a.check)}${isEmpf(a) ? " " + empfTag : ""}<br><span class="small mute">${sub}</span>${earnWarn(a)}</div></div>`; }).join(""); };
+      return `<div class="task" data-sym="${a.symbol}"><span class="pill ${t}">${lbl}</span><div><b>${a.name}</b> ${scoreBadge(a.check)}${isEmpf(a) ? " " + empfTag : ""}<br><span class="small mute">${sub}</span>${zahlenHinweis(a, typ)}</div></div>`; }).join(""); };
   el.innerHTML = top + grp("kauf", "Neue Kaufsignale (nach Score)", a => !mfOf(a).blockiert)
     + grp("kauf", "Kaufzone erreicht – pausiert durch Marktfilter", a => mfOf(a).blockiert)
     + grp("verkauf", "Verkaufen / Gewinne sichern", () => true);
@@ -278,7 +285,7 @@ async function renderFokus(){
   const zi = a.ziele || {}, nr = [1, 2, 3].find(n => zi["t" + n] != null && zi["t" + n] > a.kurs);
   document.getElementById("wfInfo").innerHTML = `
     <div class="wf-kurs">${fmt(a.kurs, a.currency)} <span class="${tag >= 0 ? "pos" : "neg"}">${tag == null ? "" : num1(tag)}</span></div>
-    <div class="wf-stat">${t ? `<b class="${t.typ === "kauf" ? "pos" : "neg"}">${vText(t)}</b><br>` : ""}${escH(a.status)}</div>
+    <div class="wf-stat">${t ? `<b class="${t.typ === "kauf" ? "pos" : "neg"}">${vText(t)}</b><br>` : ""}${escH(a.status)}</div>${zahlenHinweis(a, t && t.typ)}
     <dl class="wf-dl"><div><dt>Kaufzone</dt><dd>${fmt(z.unten)} – ${fmt(z.oben)}</dd></div><div><dt>Nachkauf</dt><dd>${fmt(z.nachkauf)}</dd></div>
       <div><dt>Stopp</dt><dd class="neg">${fmt(z.invalidierung)}</dd></div><div><dt>${nr ? "Ziel " + nr : "Ziele"}</dt><dd class="pos">${nr ? fmt(zi["t" + nr]) : "alle erreicht"}</dd></div></dl>
     <button type="button" class="btn">Details öffnen</button>`;
@@ -310,6 +317,8 @@ function zeichneFokus(a, ziel){
       <linearGradient id="wfLn" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${re}" y2="0"><stop offset="0" stop-color="#14b8a6"/><stop offset=".65" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
       <filter id="wfGl" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
     ${z.oben != null && z.unten != null ? `<rect class="wf-z" x="${P.l}" width="${re - P.l}" y="${y(z.oben)}" height="${Math.max(2, y(z.unten) - y(z.oben))}"/><text class="wf-zt" x="${P.l + 8}" y="${y(z.oben) - 6}">Kaufzone</text>` : ""}
+    ${(() => { const p = volAn ? volProfil(k, 40) : null; if (!p) return "";
+      return `<g aria-hidden="true">${p.sum.map((s, i) => { const b = s / p.max * (re - P.l) * .18, yo = y(p.lo + (i + 1) * p.st); return b < .5 ? "" : `<rect class="wf-v${i === p.poc ? " poc" : i >= p.va[0] && i <= p.va[1] ? " va" : ""}" x="${(re - b).toFixed(1)}" width="${b.toFixed(1)}" y="${yo}" height="${Math.max(1, y(p.lo + i * p.st) - yo - 1).toFixed(1)}"/>`; }).join("")}</g>`; })()}
     ${ach.slice(1).map(l => `<line class="wf-h ${l.c}" x1="${P.l}" x2="${re}" y1="${y(l.v)}" y2="${y(l.v)}"/>`).join("")}
     <path d="${pfad}L${x(n)},${H - P.b}L${P.l},${H - P.b}Z" fill="url(#wfFl)"/>
     <path class="wf-k" d="${pfad}" stroke="url(#wfLn)" filter="url(#wfGl)" pathLength="1"${ruhig || zeichneFokus.zuletzt === a.symbol ? "" : ' data-neu=""'}/>
@@ -664,7 +673,7 @@ async function showDetail(sym, h){
       ${isEmpf(a0) ? empfTag : ""}${mf.blockiert || mf.reduziert ? '<span class="tag warn">Marktfilter</span>' : ""}${earnWarn(a)}
     </div>
     <div class="dmain">
-      <div class="chartbox"><div id="chart"></div>
+      <div class="chartbox"><div class="volzeile small"><button type="button" id="volBtn" aria-pressed="${volAn}" title="Unten: Volumen je Kerze. Rechts: wie viel bei welchem Kurs gehandelt wurde" hidden>Volumen</button><span id="volInfo" class="mute"></span></div><div id="chart"></div>
         <div class="legend">
           <span><i style="background:#a855f7"></i>Elliott-Wellen</span>
           <span><i style="background:var(--zone)"></i>Einstiegszone</span>
@@ -673,6 +682,7 @@ async function showDetail(sym, h){
           <span><i style="background:var(--green)"></i>Ziele</span>
           ${v.welle && v.welle.alternative ? `<span><i style="height:0;border-top:3px dotted #ec4899"></i>Alternative Zählung <b>${v.welle.alternative.gewicht_pct} %</b></span>` : ""}
           ${v.szenarien ? `<span><i style="height:0;border-top:3px dashed #22c55e"></i>Hauptszenario ${v.szenarien.haupt.prob_pct != null ? "<b>" + v.szenarien.haupt.prob_pct + " %</b>" : ""}</span><span><i style="height:0;border-top:3px dashed #f97316"></i>Alternative ${v.szenarien.alternative.prob_pct != null ? "<b>" + v.szenarien.alternative.prob_pct + " %</b>" : ""}</span>` : ""}
+          ${volAn && v.chart && v.chart.some(k => k.v) ? `<span title="Zählt immer die gerade sichtbaren Kerzen. Kräftig: Bereich mit 70 % des Volumens"><i style="background:linear-gradient(90deg,var(--green) 55%,var(--red) 55%)"></i>Volumen je Kurs (rechts)</span><span><i style="height:0;border-top:3px dotted var(--orange)"></i>Meistgehandelter Kurs</span>` : ""}
           <span>${horizon === "kurz" ? "Tageskerzen, Wellen über Wochen bis Monate" : "Wochenkerzen, Wellen über Monate bis Jahre"}</span>
         </div></div>
       <div class="dright">
@@ -719,10 +729,59 @@ async function showDetail(sym, h){
   ov.style.display = "block"; document.body.style.overflow = "hidden";
   document.getElementById("closeBtn").onclick = closeDetail;
   el.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { if (!b.disabled) showDetail(sym, b.dataset.h); });
-  if (v.chart && v.chart.length) drawChart(v, horizon); else document.getElementById("chart").innerHTML = '<div class="empty">Chartdaten kommen mit dem nächsten Lauf.</div>';
+  document.getElementById("volBtn").onclick = () => { volAn = !volAn; try { localStorage.setItem("mc_vol", volAn ? "1" : "0"); } catch(e) {} renderFokus(); showDetail(sym, horizon); };
+  if (v.chart && v.chart.length) drawChart(v, horizon, c); else document.getElementById("chart").innerHTML = '<div class="empty">Chartdaten kommen mit dem nächsten Lauf.</div>';
 }
 
-function drawChart(v, h){
+// ---------- Volumen: Balken je Kerze (unten) und Volumenprofil je Kursniveau (rechts) ----------
+let volAn = true; try { volAn = localStorage.getItem("mc_vol") !== "0"; } catch(e) {}
+const volTxt = n => n >= 1e9 ? (n / 1e9).toLocaleString("de-DE", {maximumFractionDigits: 1}) + " Mrd." : n >= 1e6 ? (n / 1e6).toLocaleString("de-DE", {maximumFractionDigits: 1}) + " Mio." : n >= 1e3 ? Math.round(n / 1e3) + " Tsd." : String(Math.round(n));
+// Verteilt das Volumen jeder Kerze gleichmäßig auf ihre Spanne Tief–Hoch. poc = Kursniveau mit dem meisten Volumen,
+// va = engster Bereich um den poc mit 70 % des Volumens.
+function volProfil(kerzen, zeilen){
+  const ks = kerzen.filter(c => c.v > 0); if (ks.length < 5) return null;
+  const lo = Math.min(...ks.map(c => c.low)), hi = Math.max(...ks.map(c => c.high)), st = (hi - lo) / zeilen; if (!(st > 0)) return null;
+  const auf = new Array(zeilen).fill(0), ab = new Array(zeilen).fill(0); let ges = 0;
+  ks.forEach(c => { const z = c.close >= c.open ? auf : ab, sp = c.high - c.low; ges += c.v;
+    const i0 = Math.min(zeilen - 1, Math.floor((c.low - lo) / st)), i1 = Math.min(zeilen - 1, Math.floor((c.high - lo) / st));
+    if (i0 === i1 || sp <= 0) { z[i0] += c.v; return; }
+    for (let i = i0; i <= i1; i++) z[i] += c.v * Math.max(0, Math.min(c.high, lo + (i + 1) * st) - Math.max(c.low, lo + i * st)) / sp; });
+  const sum = auf.map((x, i) => x + ab[i]), max = Math.max(...sum), poc = sum.indexOf(max);
+  let a = poc, b = poc, s = max;
+  while (s < ges * .7 && (a > 0 || b < zeilen - 1)) { const u = a > 0 ? sum[a - 1] : -1, o = b < zeilen - 1 ? sum[b + 1] : -1; if (o >= u) s += sum[++b]; else s += sum[--a]; }
+  return {lo, hi, st, auf, ab, sum, max, ges, poc, va: [a, b], pocKurs: lo + (poc + .5) * st};
+}
+class VolumenProfil { // Zeichenschicht für den Chart; rechnet immer mit den gerade sichtbaren Kerzen
+  constructor(kerzen, melden){ this.k = kerzen; this.melden = melden; this.key = ""; this.p = null; }
+  attached({chart, series}){ this.c = chart; this.s = series; }
+  detached(){ this.c = this.s = null; }
+  updateAllViews(){}
+  paneViews(){ return [{zOrder: () => "bottom", renderer: () => ({draw: t => t.useMediaCoordinateSpace(({context, mediaSize}) => this.malen(context, mediaSize))})}]; }
+  malen(x, gr){
+    if (!this.c) return;
+    const ts = this.c.timeScale(), sicht = this.k.filter(c => { const q = ts.timeToCoordinate(c.time); return q != null && q >= 0 && q <= gr.width; });
+    if (!sicht.length) return;
+    const key = sicht[0].time + sicht[sicht.length - 1].time;
+    if (key !== this.key) { this.key = key; this.p = volProfil(sicht, 48); setTimeout(() => this.melden(this.p), 0); }
+    const p = this.p; if (!p) return;
+    const breit = gr.width * .24, gruen = cssVar("--green"), rot = cssVar("--red");
+    p.sum.forEach((s, i) => { if (!s) return;
+      const yo = this.s.priceToCoordinate(p.lo + (i + 1) * p.st), yu = this.s.priceToCoordinate(p.lo + i * p.st); if (yo == null || yu == null) return;
+      const w = s / p.max * breit, wa = p.auf[i] / p.max * breit, h = Math.max(1, yu - yo - 1);
+      x.globalAlpha = i === p.poc ? .62 : i >= p.va[0] && i <= p.va[1] ? .36 : .17;
+      x.fillStyle = gruen; x.fillRect(gr.width - w, yo, wa, h); x.fillStyle = rot; x.fillRect(gr.width - w + wa, yo, w - wa, h); });
+    const yp = this.s.priceToCoordinate(p.pocKurs);
+    if (yp != null) { x.globalAlpha = .9; x.strokeStyle = cssVar("--orange"); x.lineWidth = 1.5; x.setLineDash([2, 3]); x.beginPath(); x.moveTo(0, yp); x.lineTo(gr.width, yp); x.stroke(); x.setLineDash([]); }
+    x.globalAlpha = 1;
+  }
+}
+function volSatz(p, kurs, cur){ // Einordnung in Alltagssprache
+  if (!p) return "";
+  const ab = (p.pocKurs / kurs - 1) * 100;
+  return `Am meisten gehandelt wurde um <b>${fmt(p.pocKurs, cur)}</b> (${Math.abs(ab) < 1 ? "etwa beim aktuellen Kurs" : `${num1(Math.abs(ab)).replace("+", "")} ${ab < 0 ? "unter" : "über"} dem aktuellen Kurs${Math.abs(ab) <= 25 ? `, wirkt oft als ${ab < 0 ? "Unterstützung" : "Widerstand"}` : ""}`}).`;
+}
+
+function drawChart(v, h, cur){
   const box = document.getElementById("chart");
   chart = LightweightCharts.createChart(box, {
     layout: {background: {color: cssVar("--panel")}, textColor: cssVar("--mute"), fontFamily: "Inter, system-ui, sans-serif"},
@@ -732,6 +791,25 @@ function drawChart(v, h){
   });
   const s = chart.addCandlestickSeries({upColor: "#22c55e", downColor: "#ef4444", borderVisible: false, wickUpColor: "#22c55e", wickDownColor: "#ef4444"});
   s.setData(v.chart);
+  const info = document.getElementById("volInfo"), hatVol = v.chart.some(c => c.v > 0);
+  document.getElementById("volBtn").hidden = !hatVol; info.textContent = "";
+  if (hatVol && volAn) {
+    const vs = chart.addHistogramSeries({priceScaleId: "vol", priceFormat: {type: "volume"}, priceLineVisible: false, lastValueVisible: false});
+    vs.setData(v.chart.map(c => ({time: c.time, value: c.v || 0, color: c.close >= c.open ? "rgba(34,197,94,.45)" : "rgba(239,68,68,.45)"})));
+    chart.priceScale("vol").applyOptions({scaleMargins: {top: .87, bottom: 0}});
+    chart.priceScale("right").applyOptions({scaleMargins: {top: .06, bottom: .16}});
+    let profil = null; const ruhe = () => { info.innerHTML = volSatz(profil, v.kurs, cur); };
+    s.attachPrimitive(new VolumenProfil(v.chart, p => { profil = p; ruhe(); }));
+    const nach = new Map(v.chart.map(c => [c.time, c]));
+    chart.subscribeCrosshairMove(m => {
+      const c = m.time && nach.get(typeof m.time === "string" ? m.time : `${m.time.year}-${String(m.time.month).padStart(2, "0")}-${String(m.time.day).padStart(2, "0")}`), kurs = m.point ? s.coordinateToPrice(m.point.y) : null;
+      if (!m.point || kurs == null) return ruhe();
+      const i = profil ? Math.floor((kurs - profil.lo) / profil.st) : -1, teil = [];
+      if (c && c.v) teil.push(`${h === "kurz" ? "Am" : "Woche bis"} ${dateDe(c.time)}: <b>${volTxt(c.v)}</b> Aktien gehandelt`);
+      if (profil && i >= 0 && i < profil.sum.length) teil.push(`um ${fmt(kurs, cur)}: <b>${(profil.sum[i] / profil.ges * 100).toLocaleString("de-DE", {maximumFractionDigits: 1})} %</b> des sichtbaren Volumens`);
+      teil.length ? info.innerHTML = teil.join(" · ") : ruhe();
+    });
+  }
   const line = (price, color, title, style = 0, w = 2) => price != null && s.createPriceLine({price, color, lineWidth: w, lineStyle: style, axisLabelVisible: true, title});
   line(v.zone.oben, "#3b82f6", "Zone oben");
   line(v.zone.unten, "#3b82f6", "Zone unten");
@@ -1087,12 +1165,38 @@ async function verlaufLaden(){
   try { const r = await fetch("aufgaben_historie.json?ts=" + Date.now()); VH = r.ok ? await r.json() : {tage: {}}; } catch(e) { VH = {tage: {}}; }
   return VH;
 }
+// Ergebnis einer Kaufaufgabe, wenn man den späteren Verkaufsaufgaben folgt: Ziel 1/2 = je 1/3, Stufe 3/4 = Rest.
+function kaufErgebnis(tag, t){
+  const a = DATA.find(x => x.symbol === t.symbol); if (!a || !t.kurs || tag >= STAND) return null;
+  let rest = 1, erg = 0, bis = null;
+  for (const d of Object.keys(VH.tage).sort()) { if (d <= tag || rest < .01) continue;
+    VH.tage[d].filter(x => x.symbol === t.symbol && x.typ === "verkauf" && !x.blockiert && x.kurs).forEach(x => {
+      const teil = x.stufe >= 3 ? rest : Math.min(rest, 1 / 3); erg += teil * (x.kurs / t.kurs - 1); rest -= teil; if (rest < .01) bis = d; }); }
+  return {pct: (erg + Math.max(0, rest) * (a.kurs / t.kurs - 1)) * 100, bis, teils: rest < .99 && !bis};
+}
+function renderBilanz(){
+  const ks = [], vs = [];
+  Object.entries(VH.tage).forEach(([d, xs]) => xs.forEach(t => { if (t.blockiert) return;
+    if (t.typ === "kauf") { const r = kaufErgebnis(d, t); if (r) ks.push({...r, t, d}); }
+    else { const a = DATA.find(x => x.symbol === t.symbol); if (a && t.kurs && d < STAND) vs.push((a.kurs / t.kurs - 1) * 100); } }));
+  const el = document.getElementById("vBilanz"); if (!ks.length) { el.hidden = true; return; } el.hidden = false;
+  const o = xs => xs.reduce((s, x) => s + x, 0) / xs.length, plus = xs => xs.filter(x => x.pct > 0).length, f = v => `<b class="${v >= 0 ? "pos" : "neg"}">${num1(v)}</b>`;
+  const so = [...ks].sort((a, b) => b.pct - a.pct), best = so[0], schw = so[so.length - 1], runter = vs.filter(x => x < 0).length;
+  const stufen = [1, 2, 3].map(n => [n, ks.filter(x => Math.min(3, x.t.tranche) === n)]).filter(x => x[1].length)
+    .map(([n, xs]) => `Teilkauf ${n}: ${plus(xs)} von ${xs.length} im Plus, Ø ${f(o(xs.map(x => x.pct)))}`).join(" · ");
+  el.innerHTML = `<div class="vbk"><div><b>${Math.round(plus(ks) / ks.length * 100)} %</b><span>Trefferquote: ${plus(ks)} von ${ks.length} Käufen im Plus</span></div>
+      <div>${f(o(ks.map(x => x.pct)))}<span>im Schnitt je Kauf</span></div>
+      ${vs.length ? `<div><b>${runter} von ${vs.length}</b><span>Verkäufen: Kurs steht heute tiefer (Ø ${num1(o(vs))})</span></div>` : ""}
+      <div class="vbt"><span>Bester: ${escH(best.t.name)} ${f(best.pct)}</span><span>Schwächster: ${escH(schw.t.name)} ${f(schw.pct)}</span></div></div>
+    <details><summary class="small">Nach Teilkauf und Rechenweg</summary><p class="small mute">${stufen}</p>
+    <p class="small mute">Gerechnet ab dem Schlusskurs des Aufgabentags bis zum ${dateDe(STAND)}, mit den Verkaufsaufgaben: je 1/3 bei Ziel 1 und 2, sonst der Rest. Ohne Gebühren, Steuern und Wechselkurse.</p></details>`;
+}
 async function verlaufOeffnen(){
   modalAuf("mVerlauf");
   const h = await verlaufLaden(), tage = Object.keys(h.tage).sort();
   if (!vSel) vSel = [...tage].reverse().find(d => h.tage[d].length) || STAND || isoD(new Date());
   const d = new Date(vSel + "T12:00:00"); vMonat = new Date(d.getFullYear(), d.getMonth(), 1);
-  renderVerlauf();
+  renderBilanz(); renderVerlauf();
 }
 function renderVerlauf(){
   const h = VH || {tage: {}}, tage = Object.keys(h.tage).sort(), erst = tage[0], letzt = tage[tage.length - 1];
@@ -1123,11 +1227,13 @@ function renderVerlaufTag(){
   if (!xs.length) { el.innerHTML = titel + '<div class="empty">An diesem Abend gab es nichts zu tun.</div>'; return; }
   const zeile = t => { const a = DATA.find(x => x.symbol === t.symbol), jetzt = a ? a.kurs : null, cur = t.currency || (a && a.currency) || "";
     const ch = jetzt != null && t.kurs ? (jetzt / t.kurs - 1) * 100 : null, gut = ch == null ? "" : ((t.typ === "kauf") === (ch >= 0) ? "pos" : "neg");
+    const r = t.typ === "kauf" && !t.blockiert ? kaufErgebnis(vSel, t) : null, erg = r ? r.pct : (t.typ !== "kauf" && vSel < STAND ? ch : null);
+    const lief = erg == null ? "" : `<span class="verg"><b class="${(t.typ === "kauf") === (erg >= 0) ? "pos" : "neg"}">${num1(erg)}</b><span class="small mute">${t.typ !== "kauf" ? "Kurs seitdem" : r.bis ? "verkauft am " + dateDe(r.bis).slice(0, 6) : r.teils ? "teils verkauft" : "noch offen"}</span></span>`;
     return `<div class="vrow ${t.typ}" ${a ? `data-sym="${t.symbol}" role="button" tabindex="0"` : ""}>
       <span class="vtyp">${t.typ === "kauf" ? "Kauf" : "Verkauf"}</span>
       <div class="vmain"><b>${t.empfohlen ? "⭐ " : ""}${t.name}</b> <span class="mute small">${t.symbol}</span>
         <div class="small">${vText(t)}${t.blockiert ? ' · <span class="mute">pausiert durch Marktfilter</span>' : ""}</div>
-        <div class="small mute">damals ${fmt(t.kurs, cur)}${jetzt != null && vSel !== STAND ? ` · jetzt ${fmt(jetzt, cur)} <b class="${gut}">${sgn2(ch)} %</b>` : ""}${t.stopp ? ` · Stopp ${fmt(t.stopp)}` : ""}${t.nachgetragen ? " · nachgetragen" : ""}</div></div></div>`; };
+        <div class="small mute">damals ${fmt(t.kurs, cur)}${jetzt != null && vSel !== STAND ? ` · jetzt ${fmt(jetzt, cur)}${lief ? "" : ` <b class="${gut}">${sgn2(ch)} %</b>`}` : ""}${t.stopp ? ` · Stopp ${fmt(t.stopp)}` : ""}${t.nachgetragen ? " · nachgetragen" : ""}</div></div>${lief}</div>`; };
   const k = xs.filter(t => t.typ === "kauf"), v = xs.filter(t => t.typ !== "kauf");
   el.innerHTML = titel + (k.length ? `<div class="grp">Kaufen · ${k.length}</div>` + k.map(zeile).join("") : "")
     + (v.length ? `<div class="grp">Verkaufen · ${v.length}</div>` + v.map(zeile).join("") : "");

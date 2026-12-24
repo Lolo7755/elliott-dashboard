@@ -608,3 +608,23 @@ body.fein .btn{border-radius:12px}
 body.fein main > .panel{margin-bottom:22px}
 body.fein .wfok{padding:0}
 [data-theme="dark"] body.fein, body.fein[data-theme="dark"]{--panel:#191e27;--line:#262c37}
+
+/* ---------- Zahlen-Hinweis, Volumen, „Wie lief es?“ ---------- */
+.zhinw{margin-top:4px;font-size:12px;font-weight:600;color:var(--orange)}
+.volzeile{display:flex;align-items:center;gap:10px;min-height:30px;margin-bottom:6px}
+#volBtn{flex:none;font:600 12px var(--font);color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer}
+#volBtn[hidden]{display:none}
+#volBtn[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel2))}
+.wf-v{fill:var(--mute);opacity:.13} .wf-v.va{opacity:.24} .wf-v.poc{fill:var(--orange);opacity:.6}
+.vbil{margin:0 0 16px;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
+.vbil[hidden]{display:none}
+.vbil p{margin:8px 0 0} .vbil b{white-space:nowrap}
+.vbil details{margin-top:8px} .vbil summary{cursor:pointer;color:var(--mute);width:max-content}
+.vbk{display:grid;grid-template-columns:repeat(3,auto) minmax(0,1.2fr);gap:10px 26px;align-items:start}
+.vbk>div>b{display:block;font:800 22px var(--display);font-variant-numeric:tabular-nums}
+.vbk span{font-size:12px;color:var(--mute)}
+.vbt{display:flex;flex-direction:column;gap:3px;align-self:center}
+.vmain{flex:1}
+.verg{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-variant-numeric:tabular-nums}
+.verg b.pos{color:var(--green)} .verg b.neg{color:var(--red)}
+@media (max-width:760px){ .vbk{grid-template-columns:1fr 1fr} .volzeile{align-items:flex-start} }
