@@ -133,6 +133,7 @@ def main() -> int:
     t_start = time.time()
     print(f"Modus: {'schnell (Backtest vom Vortag)' if SCHNELL else 'voll'}")
     results, errors = [], []
+    vergeblich = 0  # wie oft das Nachladen veralteter Kurse nichts gebracht hat
     for item in load_watchlist():
         sym = item["symbol"]
         try:
@@ -141,11 +142,13 @@ def main() -> int:
             # Schutz gegen veraltete Yahoo-Daten: liefert Yahoo einen älteren letzten Handelstag als beim
             # vorigen Lauf (z. B. Freitag statt Montag), darf der Lauf nicht "zurückspringen" – sonst tauchen
             # alte Signale und Aufgaben erneut auf. Erst nochmal laden, sonst das letzte Ergebnis behalten.
-            if prev and prev.get("stand") and df.index[-1].strftime("%Y-%m-%d") < prev["stand"]:
+            if prev and prev.get("stand") and df.index[-1].strftime("%Y-%m-%d") < prev["stand"] and vergeblich < 6:
                 time.sleep(5)
                 df2, cur2, t2 = fetch(sym)
                 if df2.index[-1] > df.index[-1]:
-                    df, cur, ticker = df2, cur2, t2
+                    df, cur, ticker, vergeblich = df2, cur2, t2, 0
+                else:
+                    vergeblich += 1  # nach 6 Fehlversuchen in Folge liegt es an Yahoo: nicht jede Aktie doppelt laden
             if prev and prev.get("stand") and df.index[-1].strftime("%Y-%m-%d") < prev["stand"] \
                     and (DOCS / "aktien" / datei(sym)).exists():
                 res = json.loads((DOCS / "aktien" / datei(sym)).read_text(encoding="utf-8"))
