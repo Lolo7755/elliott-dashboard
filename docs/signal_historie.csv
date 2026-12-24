@@ -1575,3 +1575,107 @@ datum,symbol,kurs,status_alt,status_neu,signal_neu
 2026-12-22,IFX.DE,48.67,Welle 5 läuft,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
 2026-12-22,ENR.DE,132.7,Welle 5 läuft,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
 2026-12-24,DRO.AX,1.55,Neues Hoch / Trend läuft,Zulaufend,"Abwarten – Kauflimit bei 1,39 (-10,5 % vom aktuellen Kurs)"
+2026-12-23,BAS.DE,50.15,Nachkaufbereich,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-23,IFX.DE,49.22,In Zone (unten),Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,ENR.DE,136.84,In Zone,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,ROP.SW,410.4,,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 345,06 erwartet"
+2026-12-24,0939.HK,10.45,,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 8,16 erwartet"
+2026-12-24,1288.HK,7.02,,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 5,33 erwartet"
+2026-12-24,1398.HK,8.01,,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 6,91 erwartet"
+2026-12-24,3988.HK,6.12,,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-23,INTC,58.0,,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-23,PM,183.87,,Zulaufend,"Abwarten – Kauflimit bei 164,12 (-10,7 % vom aktuellen Kurs)"
+2026-12-23,AMGN,473.88,,Zulaufend,"Abwarten – Kauflimit bei 401,78 (-15,2 % vom aktuellen Kurs)"
+2026-12-23,WFC,79.41,,Zulaufend,"Abwarten – Kauflimit bei 73,88 (-7,0 % vom aktuellen Kurs)"
+2026-12-23,LIN,504.7,,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-23,AMAT,302.12,,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-24,0857.HK,9.78,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,LRCX,181.28,,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-24,0941.HK,79.2,,Zulaufend,"Abwarten – Kauflimit bei 73,87 (-6,7 % vom aktuellen Kurs)"
+2026-12-23,DELL,360.77,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,GEV,814.77,,Abwärtstrend,"Kein Long-Einstieg – erst über 1195,94 (letztes Zwischenhoch) wieder interessant"
+2026-12-24,8306.T,3061.0,,Zulaufend,"Abwarten – Kauflimit bei 2501,59 (-18,3 % vom aktuellen Kurs)"
+2026-12-23,VZ,50.86,,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-23,GILD,161.97,,Zulaufend,"Abwarten – Kauflimit bei 134,75 (-16,8 % vom aktuellen Kurs)"
+2026-12-23,ARM,187.6,,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-23,KLAC,140.57,,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-23,WELL,262.81,,Neues Hoch / Trend läuft,Kein Einstieg im Hoch – auf Korrektur warten; Bestand halten
+2026-12-23,APH,78.31,,Zulaufend,"Abwarten – Kauflimit bei 61,47 (-21,5 % vom aktuellen Kurs)"
+2026-12-23,ABT,106.77,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,C,111.48,,Zulaufend,"Abwarten – Kauflimit bei 106,02 (-4,9 % vom aktuellen Kurs)"
+2026-12-23,TMUS,169.48,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,TD,109.15,,Zulaufend,"Abwarten – Kauflimit bei 99,17 (-9,1 % vom aktuellen Kurs)"
+2026-12-24,CBA.AX,161.1,,Zulaufend,"Abwarten – Kauflimit bei 151,88 (-5,7 % vom aktuellen Kurs)"
+2026-12-23,ADI,362.62,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-24,3968.HK,54.0,,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-23,UNP,288.9,,Zulaufend,"Abwarten – Kauflimit bei 235,42 (-18,5 % vom aktuellen Kurs)"
+2026-12-24,IBE.MC,23.9,,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 20,31 erwartet"
+2026-12-24,1088.HK,42.1,,Zulaufend,"Abwarten – Kauflimit bei 35,23 (-16,3 % vom aktuellen Kurs)"
+2026-12-23,DHR,236.64,,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-23,SCHW,95.33,,Zulaufend,"Abwarten – Kauflimit bei 94,09 (-1,3 % vom aktuellen Kurs)"
+2026-12-23,APP,496.49,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-24,SAN.MC,10.72,,Zulaufend,"Abwarten – Kauflimit bei 9,00 (-16,1 % vom aktuellen Kurs)"
+2026-12-23,T,24.18,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-24,PRX.AS,34.68,,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-24,6501.T,5877.0,,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 3924,94 erwartet"
+2026-12-23,COP,135.37,,Zulaufend,"Abwarten – Kauflimit bei 125,86 (-7,0 % vom aktuellen Kurs)"
+2026-12-23,TJX,138.94,,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-24,SU.PA,236.65,,Zulaufend,"Abwarten – Kauflimit bei 235,03 (-0,7 % vom aktuellen Kurs)"
+2026-12-24,ABI.BR,70.64,,Zulaufend,"Abwarten – Kauflimit bei 65,24 (-7,6 % vom aktuellen Kurs)"
+2026-12-24,2318.HK,51.2,,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-24,SAF.PA,331.2,,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-23,ABBN.SW,70.1,,Zulaufend,"Abwarten – Kauflimit bei 60,26 (-14,0 % vom aktuellen Kurs)"
+2026-12-24,2628.HK,22.82,,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-24,9983.T,76050.0,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,NET,395.37,,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 280,12 erwartet"
+2026-12-24,ULVR.L,5122.0,,Zulaufend,"Abwarten – Kauflimit bei 5120,03 (-0,0 % vom aktuellen Kurs)"
+2026-12-23,BX,113.54,,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-23,IBKR,82.13,,Zulaufend,"Abwarten – Kauflimit bei 64,25 (-21,8 % vom aktuellen Kurs)"
+2026-12-24,6098.T,16290.0,,Zulaufend,"Abwarten – Kauflimit bei 13342,57 (-18,1 % vom aktuellen Kurs)"
+2026-12-24,8316.T,2972.0,,Zulaufend,"Abwarten – Kauflimit bei 2402,98 (-19,1 % vom aktuellen Kurs)"
+2026-12-23,STX,606.11,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,CB,360.47,,Zulaufend,"Abwarten – Kauflimit bei 333,80 (-7,4 % vom aktuellen Kurs)"
+2026-12-23,SPGI,468.76,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,WDC,362.62,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-24,D05.SI,61.13,,Zulaufend,"Abwarten – Kauflimit bei 54,63 (-10,6 % vom aktuellen Kurs)"
+2026-12-24,RMS.PA,1202.5,,Abwärtstrend,"Kein Long-Einstieg – erst über 1421,00 (letztes Zwischenhoch) wieder interessant"
+2026-12-23,IBN,36.82,,Zulaufend,"Abwarten – Kauflimit bei 26,19 (-28,9 % vom aktuellen Kurs)"
+2026-12-24,0883.HK,21.78,,Zulaufend,"Abwarten – Kauflimit bei 21,53 (-1,2 % vom aktuellen Kurs)"
+2026-12-23,ACN,223.89,,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-23,PGR,227.47,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,UCG.MI,81.77,,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-23,ETN,335.89,,Zulaufend,"Abwarten – Kauflimit bei 316,96 (-5,6 % vom aktuellen Kurs)"
+2026-12-23,PLD,131.7,,Abwärtstrend,"Kein Long-Einstieg – erst über 153,35 (letztes Zwischenhoch) wieder interessant"
+2026-12-23,PDD,89.88,,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-23,MO,76.83,,Zulaufend,"Abwarten – Kauflimit bei 64,56 (-16,0 % vom aktuellen Kurs)"
+2026-12-24,RIO.L,6102.0,,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-24,BBVA.MC,21.79,,Zulaufend,"Abwarten – Kauflimit bei 17,32 (-20,5 % vom aktuellen Kurs)"
+2026-12-24,AI.PA,185.8,,Zulaufend,"Abwarten – Kauflimit bei 157,38 (-15,3 % vom aktuellen Kurs)"
+2026-12-23,MCK,1086.48,,Zulaufend,"Abwarten – Kauflimit bei 736,10 (-32,2 % vom aktuellen Kurs)"
+2026-12-24,BATS.L,4529.0,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,INVE-B.ST,426.15,,Zulaufend,"Abwarten – Kauflimit bei 332,11 (-22,1 % vom aktuellen Kurs)"
+2026-12-23,ADP,312.5,,Zulaufend,"Abwarten – Kauflimit bei 280,85 (-10,1 % vom aktuellen Kurs)"
+2026-12-23,SCCO,143.69,,In Zone,Teilkauf 1 (ca. 1/3) – Langfrist-Einstiegsbereich erreicht
+2026-12-23,LOW,218.14,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-24,6857.T,27225.0,,Abwärtstrend,"Kein Long-Einstieg – erst über 32130,00 (letztes Zwischenhoch) wieder interessant"
+2026-12-23,PH,954.22,,Zulaufend,"Abwarten – Kauflimit bei 767,79 (-19,5 % vom aktuellen Kurs)"
+2026-12-23,ZURN.SW,694.6,,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 574,95 erwartet"
+2026-12-24,6861.T,15655.0,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-24,3328.HK,8.8,,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-23,BMY,56.1,,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-23,MDT,93.34,,Nachkaufbereich,Letzter Nachkauf (Rest) – Invalidierung nah
+2026-12-23,CME,319.65,,Ziel 1 erreicht,Teilverkauf 1 (ca. 1/3) am alten Hoch
+2026-12-24,8058.T,5055.0,,Alternativ: Korrektur beendet,Kleine Position möglich – Hauptszenario erwartet aber noch die Zone
+2026-12-23,CFR.SW,167.0,,Zulaufend,"Abwarten – Kauflimit bei 164,29 (-1,6 % vom aktuellen Kurs)"
+2026-12-24,BNP.PA,95.85,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-24,8411.T,7556.0,,Zulaufend,"Abwarten – Kauflimit bei 5916,14 (-21,7 % vom aktuellen Kurs)"
+2026-12-23,SYK,295.44,,In Zone (unten),Teilkauf 2 / Nachkauf (ca. 1/3)
+2026-12-23,NEM,107.8,,Zulaufend,"Abwarten – Kauflimit bei 97,69 (-9,4 % vom aktuellen Kurs)"
+2026-12-24,BP.L,562.85,,Zulaufend,"Abwarten – Kauflimit bei 520,37 (-7,5 % vom aktuellen Kurs)"
+2026-12-23,ENB,48.99,,Zulaufend,"Abwarten – Kauflimit bei 47,98 (-2,1 % vom aktuellen Kurs)"
+2026-12-23,SO,93.43,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,REGN,1043.34,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-23,ENEL.MI,10.08,,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 7,88 erwartet"
+2026-12-23,ISP.MI,5.78,,Zulaufend,"Abwarten – Kauflimit bei 4,89 (-15,4 % vom aktuellen Kurs)"
+2026-12-23,HCA,509.41,,Welle 5 läuft,Halten – Aufwärtswelle aus der Zone gestartet
+2026-12-24,CS.PA,48.7,,Impuls vollendet,"Teilverkauf (ca. 1/3) – 5 Wellen vollendet, Korrektur Richtung 41,22 erwartet"
