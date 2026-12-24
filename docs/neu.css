@@ -196,7 +196,7 @@ body.neu tr.row:hover td{background:color-mix(in srgb,var(--b) 9%,transparent);b
 body.neu tr.row:hover td:first-child{border-radius:14px 0 0 14px} body.neu tr.row:hover td:last-child{border-radius:0 14px 14px 0}
 body.neu td .nm{font-weight:650;font-size:15px}
 body.neu .dot{width:8px;height:8px}
-body.neu td>.dot{box-shadow:0 0 12px 1px currentColor} body.neu td>.dot.gruen{color:color-mix(in srgb,var(--green) 55%,transparent)} body.neu td>.dot.orange{color:color-mix(in srgb,var(--orange) 45%,transparent)} body.neu td>.dot.rot{color:color-mix(in srgb,var(--red) 45%,transparent)}
+body.neu .listing td>.dot{box-shadow:0 0 12px 1px currentColor} body.neu td>.dot.gruen{color:color-mix(in srgb,var(--green) 55%,transparent)} body.neu td>.dot.orange{color:color-mix(in srgb,var(--orange) 45%,transparent)} body.neu td>.dot.rot{color:color-mix(in srgb,var(--red) 45%,transparent)}
 body.neu .wbar .tr,body.neu .pr .axis,body.neu .meter,body.neu .part .bar{background:var(--feld2)}
 
 body.neu .side .panel{background:none!important;border:0;box-shadow:none;border-radius:0;padding:0;backdrop-filter:none}
@@ -232,7 +232,9 @@ body.neu #detail{padding:clamp(18px,2.4vw,38px)} body.neu .mbox{padding:26px 30p
 body.neu .dtop h2{font-size:clamp(30px,3.4vw,52px);letter-spacing:-.04em}
 body.neu .dtop h2 .sym{background:var(--feld2);border-radius:999px;padding:3px 12px;letter-spacing:0}
 body.neu .dprice b{font-size:26px}
-body.neu #closeBtn{background:var(--feld2)}
+/* Schließen bleibt beim Scrollen immer oben rechts sichtbar */
+body.neu #closeBtn{float:right;position:sticky;top:max(12px,env(safe-area-inset-top));z-index:20;margin:0 0 8px 16px;padding:11px 18px;font-size:14.5px;background:var(--panel);box-shadow:0 10px 28px -10px rgba(2,14,30,.55),0 0 0 1px var(--haar)}
+body.neu #closeBtn:hover{background:var(--panel2)}
 body.neu .htabs button.on{background:none;color:#fff}
 body.neu .kbadge{border:0;background:var(--feld);box-shadow:none;backdrop-filter:none;padding:5px 6px 5px 14px}
 body.neu .box,body.neu .chartbox{border:0;border-radius:24px;box-shadow:none;backdrop-filter:none;background:var(--feld);padding:20px 22px}
@@ -286,8 +288,10 @@ body.neu .erstinfo,body.neu .upd{border:0;border-radius:22px} body.neu .upd{back
   body.neu .phead{flex-direction:column;flex-wrap:nowrap;align-items:stretch} body.neu .ptabs{min-width:0} body.neu #secSeg{align-self:flex-start}
   body.neu .toolbar{flex-wrap:nowrap} body.neu .chips{scrollbar-width:none;margin-right:calc(-1*var(--rand));padding-right:var(--rand)} body.neu .fbtn{white-space:nowrap}
   body.neu .filters{gap:8px} body.neu .filters select{flex:1 1 40%;min-width:0} body.neu input[type=search]{flex:1 1 100%}
+  body.neu #closeBtn{float:none;display:flex;width:max-content;margin:0 0 10px auto;min-height:44px}
   body.neu #detail{border-radius:0;min-height:100%} body.neu .mbox{border-radius:0;padding:20px 18px}
   body.neu .box{padding:18px 16px;border-radius:22px}
+  body.neu .plan td{font-size:13px;padding:7px 0} body.neu .plan td:first-child{white-space:normal} body.neu .plan td.num{padding-left:8px;white-space:nowrap}
   body.neu table:not(.plan) :is(th,td){padding:11px 7px}
 }
 

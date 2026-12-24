@@ -1,6 +1,9 @@
 {
-  "version": "2026-12-24.3",
+  "version": "2026-12-24.4",
   "aenderungen": [
+    {"version": "2026-12-24.4", "datum": "24.12.2026", "punkte": [
+      "Aktie schließen: Der Knopf sitzt jetzt oben über dem Namen und bleibt beim Scrollen immer sichtbar"
+    ]},
     {"version": "2026-12-24.3", "datum": "24.12.2026", "punkte": [
       "Neues Design: Ein Band in Türkis, Blau und Violett fließt durch die ganze Seite, die Bereiche gehen weich ineinander über",
       "Termine als Zeitlinie, der Wellen-Chart liegt offen im Kopfbereich"

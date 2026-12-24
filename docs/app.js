@@ -663,10 +663,10 @@ async function showDetail(sym, h){
   const w = v.welle || {};
   const mf = a.markt_filter || {}, crv = crvCalc(v, k);
   el.innerHTML = `
+    <button class="btn" id="closeBtn" type="button">✕ Schließen</button>
     <div class="dtop">
       <div><h2><span class="dot ${a.ampel}" style="width:12px;height:12px"></span>${a.name}<span class="sym">${a.symbol}</span></h2>
         <div class="dprice"><b>${fmt(k, c)}</b>${a.perf ? pctTxt(a.perf.tag) + " heute" : ""} <span class="mute">· Stand ${dateDe(a.stand)}${a.meta ? " · " + [a.meta.land, a.meta.sektor].filter(Boolean).join(", ") : ""}</span></div></div>
-      <button class="btn" id="closeBtn">✕ Schließen</button>
     </div>
     <div class="dtools">
       <div class="htabs" role="tablist">${tab("lang", "Langfristig", a)}${tab("kurz", "Kurzfristig", hasKurz ? a.kurz : null)}</div>
