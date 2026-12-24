@@ -34,6 +34,7 @@ from analyzer.score import entscheidungscheck
 from analyzer import marktfilter as MF
 from analyzer import journal as J
 from analyzer import aufgaben as AUF
+from analyzer import ruecksetzer as RS
 from analyzer.kommentar import abendkommentar
 from analyzer.statistik import saison, uebernacht
 
@@ -304,6 +305,16 @@ def main() -> int:
     except Exception as e:
         print(f"Aufgaben-Verlauf-Fehler {e}", file=sys.stderr)
 
+    # Rücksetzer im Aufwärtstrend: eigene Gruppe, getrennt von den normalen Aufgaben
+    rs_heute = None
+    try:
+        rs = RS.berechnen(kurse, {r["symbol"]: r for r in results}, RS.lesen(DOCS / "ruecksetzer.json"))
+        (DOCS / "ruecksetzer.json").write_text(json.dumps(rs, ensure_ascii=False), encoding="utf-8")
+        rs_heute = RS.heute(rs, results, aufgaben)
+        print(f"Rücksetzer heute: {[x['symbol'] for x in rs_heute]}  Statistik: {json.dumps(rs['statistik'], ensure_ascii=False)}")
+    except Exception as e:
+        print(f"Rücksetzer-Fehler {e}", file=sys.stderr)
+
     # Live-Bilanz: neue Kaufsignale aufnehmen und mit echten Kursen nachhalten
     try:
         lb = J.aktualisieren(DOCS / "live_bilanz.json", results, kurse, set(empfehlungen), DOCS / "signal_historie.csv")
@@ -388,7 +399,7 @@ def main() -> int:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     (DOCS / "data.json").write_text(
         json.dumps({"erstellt": now, "modus": "schnell" if SCHNELL else "voll", "dauer_s": round(time.time() - t_start), "trefferquote": gesamt, "markt": markt, "ausreisser": ausreisser,
-                    "top_bewegungen": top, "marktfilter": marktfilter, "empfehlungen": empfehlungen, "aufgaben": aufgaben, "kommentar": kommentar,
+                    "top_bewegungen": top, "marktfilter": marktfilter, "empfehlungen": empfehlungen, "aufgaben": aufgaben, "ruecksetzer": rs_heute, "kommentar": kommentar,
                     "live_bilanz": live_stat, "chancen": chancen, "wichtige_news": wichtige_news,
                     "aktien": summary, "fehler": errors}, ensure_ascii=False),
         encoding="utf-8",
