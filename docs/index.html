@@ -188,14 +188,18 @@
 <div id="ov"><section id="detail" role="dialog" aria-modal="true"></section></div>
 <div class="mdl" id="mVerlauf" hidden><section class="mbox mbox-wide" role="dialog" aria-modal="true" aria-labelledby="vTitel">
   <header class="mhead"><h2 id="vTitel">Verlauf der Aufgaben</h2><button class="mx" data-close type="button" aria-label="Schließen">✕</button></header>
+  <div class="seg vtabs" role="tablist"><button type="button" role="tab" data-vtab="auf" class="on">Aufgaben</button><button type="button" role="tab" data-vtab="rs">Rücksetzer</button></div>
+  <div id="vAuf">
   <p class="mute small mintro">Was an welchem Abend zu tun gewesen wäre – zum Nachholen, falls du einen Abend verpasst hast. Kurs „damals“ ist der Schlusskurs des Tages.</p>
   <div class="vbil" id="vBilanz" hidden></div>
   <div class="vgrid">
     <div class="vcal"><div class="vnav"><button class="btn small" id="vPrev" type="button" aria-label="Vormonat">‹</button><b id="vMonat"></b><button class="btn small" id="vNext" type="button" aria-label="Nächster Monat">›</button></div>
       <div class="vwd"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span></div><div class="vdays" id="vDays"></div>
-      <div class="vleg small mute"><span><i class="dk"></i>Kauf</span><span><i class="dv"></i>Verkauf</span></div></div>
+      <div class="vleg small mute"><span><i class="dk"></i>Kauf</span><span><i class="dv"></i>Verkauf</span><span><i class="dr"></i>Rücksetzer</span></div></div>
     <div class="vtag" id="vTag"></div>
   </div>
+  </div>
+  <div id="vRs" hidden></div>
 </section></div>
 <div class="erstinfo" id="erstInfo" role="note" hidden>
   <p><b>Hinweis:</b> MarketCompass zeigt automatisch berechnete, technische Signale zu Informationszwecken. Das ist keine Anlageberatung und keine Kauf- oder Verkaufsempfehlung. Prüfe jede Entscheidung selbst – du handelst auf eigenes Risiko.</p>

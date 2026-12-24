@@ -207,6 +207,8 @@ body.neu .side-in{gap:26px}
 body.neu .task,body.neu .ol{border:0;border-radius:20px;padding:14px 16px;margin-bottom:8px;background:var(--feld);transition:background .2s}
 body.neu .task:has(.pill.kauf){background:linear-gradient(115deg,color-mix(in srgb,var(--green) 17%,transparent),var(--feld) 62%)}
 body.neu .task:has(.pill.verkauf){background:linear-gradient(115deg,color-mix(in srgb,var(--red) 15%,transparent),var(--feld) 62%)}
+body.neu .task.rs{background:linear-gradient(115deg,color-mix(in srgb,var(--rs) 17%,transparent),var(--feld) 62%)}
+body.neu .rsm .vrow .vtyp{min-width:74px;text-align:center}
 body.neu .task:hover,body.neu .ol:hover{background:var(--feld2)}
 body.neu .task b{font-size:15.5px} body.neu .task .small{font-size:13px}
 body.neu .task .when{font-size:13.5px}
@@ -286,6 +288,7 @@ body.neu .erstinfo,body.neu .upd{border:0;border-radius:22px} body.neu .upd{back
   body.neu .ptabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--rand));padding-right:var(--rand)}
   body.neu .ptabs button{white-space:nowrap;font-size:17px;padding:6px 13px}
   body.neu .phead{flex-direction:column;flex-wrap:nowrap;align-items:stretch} body.neu .ptabs{min-width:0} body.neu #secSeg{align-self:flex-start}
+  body.neu .side-in .scroll{max-height:none;overflow:visible}
   body.neu .toolbar{flex-wrap:nowrap} body.neu .chips{scrollbar-width:none;margin-right:calc(-1*var(--rand));padding-right:var(--rand)} body.neu .fbtn{white-space:nowrap}
   body.neu .filters{gap:8px} body.neu .filters select{flex:1 1 40%;min-width:0} body.neu input[type=search]{flex:1 1 100%}
   body.neu #closeBtn{float:none;display:flex;width:max-content;margin:0 0 10px auto;min-height:44px}

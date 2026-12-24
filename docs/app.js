@@ -114,16 +114,26 @@ function aufgaben(){
     return true;
   });
 }
+// Rücksetzer im Aufwärtstrend: eigene Gruppe, zählt nicht zu den normalen Kaufaufgaben
+function rsGruppe(){
+  const xs = Array.isArray(RAW.ruecksetzer) ? RAW.ruecksetzer : null, link = '<button type="button" class="vbtn" data-rs>Rückblick</button>';
+  const kopf = n => `<div class="grp rsgrp"><span>Rücksetzer im Aufwärtstrend${n ? ` · ${n}` : ""}</span>${link}</div>`;
+  const ys = (xs || []).map(t => ({t, a: DATA.find(x => x.symbol === t.symbol)})).filter(x => x.a);
+  if (!ys.length) return kopf(0) + `<p class="small mute rsleer">${xs ? "Heute keiner: Keine Aktie ist im Aufwärtstrend in einer Woche um 10 % gefallen." : "Wird ab dem nächsten Lauf täglich geprüft."}</p>`;
+  return kopf(ys.length) + ys.map(({t, a}) => `<div class="task rs" data-sym="${a.symbol}"><span class="pill rs">Rücksetzer</span><div><b>${escH(a.name)}</b> ${scoreBadge(a.check)}<br>
+    <span class="small mute"><b class="when">${num1(t.woche_pct)} in einer Woche</b><br>Möglicher Nachkauf bei ${fmt(a.kurs, a.currency)} · Stopp ${fmt(t.stopp)}</span>${zahlenHinweis(a, "kauf")}</div></div>`).join("");
+}
 function renderTodo(stand){
   const list = aufgaben(), el = document.getElementById("todo");
+  const klicks = () => { el.querySelectorAll("[data-sym]").forEach(t => t.onclick = () => showDetail(t.dataset.sym)); el.querySelectorAll("[data-rs]").forEach(b => b.onclick = () => { vTab = "rs"; verlaufOeffnen(); }); };
   document.getElementById("todoDate").textContent = stand ? `Stand ${wdKurz(stand)}` : "";
   const top = EMPF.length ? `<div class="grp">⭐ Top-Empfehlungen für heute Abend</div>` + EMPF.map((a, i) =>
     `<div class="pick" data-sym="${a.symbol}"><span class="rank">${i + 1}</span><div style="min-width:0"><b>${a.name}</b> ${scoreBadge(a.check)} <span class="score" style="background:${crvCol(a.crv)}">${crvTxt(a.crv)}</span>
       <div class="small">${wann("kauf")} · ${(t => t ? `Teilkauf ${t.tranche} von 3 (ca. 1/3)` : a.signal.split(" – ")[0])((RAW.aufgaben || []).find(t => t.symbol === a.symbol && t.typ === "kauf"))}</div>
       ${a.uebernacht || a.ev != null ? `<div class="small mute">${a.ev != null ? `Erwartungswert ${evTxt(a.ev)}` : ""}${a.uebernacht ? `${a.ev != null ? " · " : ""}Über Nacht ${a.uebernacht.pos_pct} % positiv, Ø ${sgn2(a.uebernacht.mittel_pct)} %` : ""}</div>` : ""}
       <div class="small mute">${(a.check.pro || []).slice(0, 2).join(" · ")}</div>${zahlenHinweis(a, "kauf")}</div></div>`).join("") : "";
-  if (!list.length) { el.innerHTML = top + '<div class="empty" style="margin-top:8px">Heute nichts zu tun.<br><span class="small">Keine neuen Teilkäufe oder Verkäufe – bestehende Positionen einfach halten.</span></div>';
-    el.querySelectorAll("[data-sym]").forEach(t => t.onclick = () => showDetail(t.dataset.sym)); return; }
+  if (!list.length) { el.innerHTML = top + '<div class="empty" style="margin-top:8px">Heute nichts zu tun.<br><span class="small">Keine neuen Teilkäufe oder Verkäufe – bestehende Positionen einfach halten.</span></div>' + rsGruppe();
+    klicks(); return; }
   const mfOf = a => a.markt_filter || {};
   const grp = (typ, title, filt) => { const xs = list.filter(a => aktionVon(a)[0] === typ && filt(a))
       .sort((x, y) => (y.check ? y.check.score : 0) - (x.check ? x.check.score : 0)); if (!xs.length) return "";
@@ -134,8 +144,8 @@ function renderTodo(stand){
       return `<div class="task" data-sym="${a.symbol}"><span class="pill ${t}">${lbl}</span><div><b>${a.name}</b> ${scoreBadge(a.check)}${isEmpf(a) ? " " + empfTag : ""}<br><span class="small mute">${sub}</span>${zahlenHinweis(a, typ)}</div></div>`; }).join(""); };
   el.innerHTML = top + grp("kauf", "Neue Kaufsignale (nach Score)", a => !mfOf(a).blockiert)
     + grp("kauf", "Kaufzone erreicht – pausiert durch Marktfilter", a => mfOf(a).blockiert)
-    + grp("verkauf", "Verkaufen / Gewinne sichern", () => true);
-  el.querySelectorAll("[data-sym]").forEach(t => t.onclick = () => showDetail(t.dataset.sym));
+    + grp("verkauf", "Verkaufen / Gewinne sichern", () => true) + rsGruppe();
+  klicks();
 }
 
 // ---------- Marktstimmung & Ticker ----------
@@ -1155,7 +1165,7 @@ function modalZu(m){ m.hidden = true; if (document.getElementById("ov").style.di
 document.querySelectorAll(".mdl").forEach(m => { m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) modalZu(m); }); });
 
 // ---------- Verlauf: welche Aufgaben an welchem Tag anstanden ----------
-let VH = null, vMonat = null, vSel = null;
+let VH = null, vMonat = null, vSel = null, vTab = "auf", RS = null, rsTag = {}, rsSuche = "";
 const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 function vText(t){
   if (t.typ === "kauf") return t.tranche >= 3 ? "Teilkauf 3 von 3 (Rest)" : `Teilkauf ${t.tranche} von 3 (ca. 1/3)`;
@@ -1167,6 +1177,50 @@ async function verlaufLaden(){
   try { const r = await fetch("aufgaben_historie.json?ts=" + Date.now()); VH = r.ok ? await r.json() : {tage: {}}; } catch(e) { VH = {tage: {}}; }
   return VH;
 }
+// Rücksetzer im Aufwärtstrend: alle Fälle aus der Kurshistorie, neueste zuerst
+async function rsLaden(){
+  if (RS) return RS;
+  let j = null; try { const r = await fetch("ruecksetzer.json?ts=" + Date.now()); if (r.ok) j = await r.json(); } catch(e) {}
+  if (!j) return {faelle: [], statistik: null, seit: null};
+  const faelle = []; Object.entries(j.aktien).forEach(([sym, x]) => { const a = DATA.find(q => q.symbol === sym);
+    x.faelle.forEach(f => { if (f.ok) faelle.push({...f, sym, name: x.name, cur: x.cur || (a && a.currency) || "", heute: a && f.d < a.stand ? (a.kurs / f.k - 1) * 100 : null}); }); });
+  faelle.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : a.w - b.w);
+  rsTag = {}; faelle.forEach(f => (rsTag[f.d] = rsTag[f.d] || []).push(f));
+  return RS = {faelle, statistik: j.statistik, seit: j.seit};
+}
+const rsZeile = (f, marke = "Rücksetzer") => `<div class="vrow rs" data-sym="${f.sym}" role="button" tabindex="0"><span class="vtyp">${marke}</span>
+    <div class="vmain"><b>${escH(f.name)}</b> <span class="mute small">${f.sym}</span><div class="small">${num1(f.w)} in einer Woche</div>
+      <div class="small mute">damals ${fmt(f.k, f.cur)} · Stopp ${fmt(f.s)}${f.sd ? ` · unter dem Stopp seit ${dateDe(f.sd)}` : ""}</div></div>
+    ${f.heute == null ? "" : `<span class="verg"><b class="${f.heute >= 0 ? "pos" : "neg"}">${num1(f.heute)}</b><span class="small mute">bis heute</span>${f.r12 != null ? `<span class="small mute">12 Wochen: ${num1(f.r12)}</span>` : ""}</span>`}</div>`;
+function rsKlicks(el){ el.querySelectorAll("[data-sym]").forEach(r => { const go = () => { modalZu(document.getElementById("mVerlauf")); showDetail(r.dataset.sym); };
+  r.onclick = go; r.onkeydown = e => { if (e.key === "Enter") go(); }; }); }
+function renderRs(){
+  const el = document.getElementById("vRs"); if (!RS || !RS.faelle.length) { el.innerHTML = '<div class="empty">Noch keine Fälle vorhanden.</div>'; return; }
+  const jahr = new Date((STAND || isoD(new Date())) + "T12:00:00"); jahr.setFullYear(jahr.getFullYear() - 1); const ab = isoD(jahr);
+  const letzte = RS.faelle.filter(f => f.d > ab), mit = letzte.filter(f => f.heute != null), plus = mit.filter(f => f.heute > 0).length, o = mit.reduce((s, f) => s + f.heute, 0) / (mit.length || 1);
+  const live = RS.faelle.filter(f => f.d >= RS.seit && f.heute != null), lp = live.filter(f => f.heute > 0).length, st = RS.statistik;
+  el.innerHTML = `<div class="vbil"><div class="vbk"><div><b>${mit.length ? Math.round(plus / mit.length * 100) : "–"} %</b><span>Letzte 12 Monate: ${plus} von ${mit.length} Fällen bis heute im Plus</span></div>
+      <div><b class="${o >= 0 ? "pos" : "neg"}">${num1(o)}</b><span>im Schnitt bis heute</span></div>
+      ${st ? `<div><b>${st.plus_pct} %</b><span>Seit ${st.seit.slice(0, 4)}: nach 12 Wochen im Plus (${st.n.toLocaleString("de-DE")} Fälle, üblich im Aufwärtstrend: ${st.normal_plus_pct} %)</span></div>` : ""}</div>
+    <p class="small">${live.length ? `Seit dem Einbau am ${dateDe(RS.seit)}: <b>${lp} von ${live.length}</b> im Plus. Alles davor ist Rückblick.` : `Live zählt die Gruppe ab dem ${dateDe(RS.seit)}. Alles davor ist Rückblick.`}</p>
+    <details><summary class="small">Regel und Rechenweg</summary>
+      <p class="small mute">Eine Aktie erscheint, wenn sie in einer Woche (5 Börsentage) mindestens 10 % gefallen ist, davor über ihrer steigenden 200-Tage-Linie stand und noch über dem Stopp der Wellenzählung liegt. Danach ist sie 20 Börsentage gesperrt.</p>
+      ${st ? `<p class="small mute">Nach 12 Wochen im Schnitt ${num1(st.mittel)}, üblich im Aufwärtstrend ${num1(st.normal_mittel)}. Verglichen mit derselben Aktie bleibt ein Vorsprung von ${num1(st.mehr).replace(" %", "")} Prozentpunkten. Im schlechtesten Zehntel lag man ${num1(st.schlecht10)} oder tiefer.</p>` : ""}
+      <p class="small mute">Der Rückblick nutzt nur Kurse, die am jeweiligen Tag bekannt waren. Er enthält aber nur Firmen, die heute auf der Watchlist stehen, und sieht deshalb eher zu gut aus. Ohne Verkauf am Stopp, Gebühren, Steuern und Wechselkurse.</p></details></div>
+    <input type="search" id="rsQ" placeholder="Aktie suchen (alle Jahre)" aria-label="Rücksetzer nach Aktie durchsuchen" value="${escH(rsSuche)}"><div id="rsListe"></div>`;
+  const liste = () => { const q = rsSuche.trim().toLowerCase(), xs = q ? RS.faelle.filter(f => f.name.toLowerCase().includes(q) || f.sym.toLowerCase().startsWith(q)) : letzte, L = document.getElementById("rsListe");
+    if (!xs.length) { L.innerHTML = '<div class="empty">Kein Fall zu dieser Aktie.</div>'; return; }
+    const gr = new Map(); xs.forEach(f => { const k = q ? f.d.slice(0, 4) : f.d.slice(0, 7); if (!gr.has(k)) gr.set(k, []); gr.get(k).push(f); });
+    L.innerHTML = [...gr].map(([k, fs], i) => { const m = fs.filter(f => f.heute != null), p = m.filter(f => f.heute > 0).length;
+      return `<details class="rsm" ${i < 2 || q ? "open" : ""}><summary><b>${q ? k : `${MONATE_LANG[+k.slice(5) - 1]} ${k.slice(0, 4)}`}</b><span class="small mute">${m.length ? `${p} von ${m.length} im Plus` : `${fs.length} ${fs.length === 1 ? "Fall" : "Fälle"}`}</span></summary>${fs.map(f => rsZeile(f, q ? dateDe(f.d) : wdKurz(f.d))).join("")}</details>`; }).join("");
+    rsKlicks(L); };
+  document.getElementById("rsQ").oninput = e => { rsSuche = e.target.value; liste(); }; liste();
+}
+function vTabSetzen(t){
+  vTab = t; document.querySelectorAll("[data-vtab]").forEach(b => { b.classList.toggle("on", b.dataset.vtab === t); b.setAttribute("aria-selected", b.dataset.vtab === t); });
+  document.getElementById("vAuf").hidden = t !== "auf"; document.getElementById("vRs").hidden = t !== "rs"; if (t === "rs") renderRs();
+}
+document.querySelectorAll("[data-vtab]").forEach(b => b.onclick = () => vTabSetzen(b.dataset.vtab));
 // Ergebnis einer Kaufaufgabe, wenn man den späteren Verkaufsaufgaben folgt: Ziel 1/2 = je 1/3, Stufe 3/4 = Rest.
 function kaufErgebnis(tag, t){
   const a = DATA.find(x => x.symbol === t.symbol); if (!a || !t.kurs || tag >= STAND) return null;
@@ -1195,7 +1249,8 @@ function renderBilanz(){
 }
 async function verlaufOeffnen(){
   modalAuf("mVerlauf");
-  const h = await verlaufLaden(), tage = Object.keys(h.tage).sort();
+  const [h] = await Promise.all([verlaufLaden(), rsLaden()]), tage = Object.keys(h.tage).sort();
+  vTabSetzen(vTab);
   if (!vSel) vSel = [...tage].reverse().find(d => h.tage[d].length) || STAND || isoD(new Date());
   const d = new Date(vSel + "T12:00:00"); vMonat = new Date(d.getFullYear(), d.getMonth(), 1);
   renderBilanz(); renderVerlauf();
@@ -1212,11 +1267,11 @@ function renderVerlauf(){
   if (lead < 5) html += '<span class="vday leer"></span>'.repeat(lead);
   for (let d = new Date(vMonat); d.getMonth() === vMonat.getMonth(); d.setDate(d.getDate() + 1)) {
     const wd = d.getDay(); if (wd === 0 || wd === 6) continue;
-    const iso = isoD(d), xs = h.tage[iso], k = xs ? xs.filter(t => t.typ === "kauf").length : 0, v = xs ? xs.length - k : 0;
+    const iso = isoD(d), xs = h.tage[iso], k = xs ? xs.filter(t => t.typ === "kauf").length : 0, v = xs ? xs.length - k : 0, r = xs && rsTag[iso] ? rsTag[iso].length : 0;
     const bekannt = !!xs, zukunft = letzt && iso > letzt;
     html += `<button type="button" class="vday${bekannt ? "" : " aus"}${iso === vSel ? " sel" : ""}${iso === STAND ? " heute" : ""}" data-d="${iso}" ${bekannt ? "" : "disabled"}
-      aria-label="${wdKurz(iso)} ${bekannt ? `${k} Käufe, ${v} Verkäufe` : (zukunft ? "noch offen" : "keine Daten")}">
-      <span class="vn">${d.getDate()}</span><span class="vdots">${k ? `<i class="dk">${k}</i>` : ""}${v ? `<i class="dv">${v}</i>` : ""}${bekannt && !k && !v ? '<i class="d0">–</i>' : ""}</span></button>`;
+      aria-label="${wdKurz(iso)} ${bekannt ? `${k} Käufe, ${v} Verkäufe${r ? `, ${r} Rücksetzer` : ""}` : (zukunft ? "noch offen" : "keine Daten")}">
+      <span class="vn">${d.getDate()}</span><span class="vdots">${k ? `<i class="dk">${k}</i>` : ""}${v ? `<i class="dv">${v}</i>` : ""}${r ? `<i class="dr">${r}</i>` : ""}${bekannt && !k && !v && !r ? '<i class="d0">–</i>' : ""}</span></button>`;
   }
   const el = document.getElementById("vDays"); el.innerHTML = html;
   el.querySelectorAll(".vday[data-d]:not([disabled])").forEach(b => b.onclick = () => { vSel = b.dataset.d; renderVerlauf(); });
@@ -1226,7 +1281,8 @@ function renderVerlaufTag(){
   const xs = ((VH && VH.tage[vSel]) || []).slice().sort((a, b) => (a.typ > b.typ ? 1 : -1) || (b.empfohlen ? 1 : 0) - (a.empfohlen ? 1 : 0));
   const el = document.getElementById("vTag");
   const titel = `<h3 class="vth">${wdKurz(vSel)}${vSel === STAND ? ' <span class="mute small">heute</span>' : ""}</h3>`;
-  if (!xs.length) { el.innerHTML = titel + '<div class="empty">An diesem Abend gab es nichts zu tun.</div>'; return; }
+  const rs = rsTag[vSel] || [], rsTeil = rs.length ? `<div class="grp">Rücksetzer im Aufwärtstrend · ${rs.length}</div>` + rs.map(f => rsZeile(f)).join("") : "";
+  if (!xs.length) { el.innerHTML = titel + '<div class="empty">An diesem Abend gab es keine Kauf- oder Verkaufsaufgabe.</div>' + rsTeil; rsKlicks(el); return; }
   const zeile = t => { const a = DATA.find(x => x.symbol === t.symbol), jetzt = a ? a.kurs : null, cur = t.currency || (a && a.currency) || "";
     const ch = jetzt != null && t.kurs ? (jetzt / t.kurs - 1) * 100 : null, gut = ch == null ? "" : ((t.typ === "kauf") === (ch >= 0) ? "pos" : "neg");
     const r = t.typ === "kauf" && !t.blockiert ? kaufErgebnis(vSel, t) : null, erg = r ? r.pct : (t.typ !== "kauf" && vSel < STAND ? ch : null);
@@ -1238,11 +1294,11 @@ function renderVerlaufTag(){
         <div class="small mute">damals ${fmt(t.kurs, cur)}${jetzt != null && vSel !== STAND ? ` · jetzt ${fmt(jetzt, cur)}${lief ? "" : ` <b class="${gut}">${sgn2(ch)} %</b>`}` : ""}${t.stopp ? ` · Stopp ${fmt(t.stopp)}` : ""}${t.nachgetragen ? " · nachgetragen" : ""}</div></div>${lief}</div>`; };
   const k = xs.filter(t => t.typ === "kauf"), v = xs.filter(t => t.typ !== "kauf");
   el.innerHTML = titel + (k.length ? `<div class="grp">Kaufen · ${k.length}</div>` + k.map(zeile).join("") : "")
-    + (v.length ? `<div class="grp">Verkaufen · ${v.length}</div>` + v.map(zeile).join("") : "");
+    + (v.length ? `<div class="grp">Verkaufen · ${v.length}</div>` + v.map(zeile).join("") : "") + rsTeil;
   el.querySelectorAll("[data-sym]").forEach(r => { const go = () => { modalZu(document.getElementById("mVerlauf")); showDetail(r.dataset.sym); };
     r.onclick = go; r.onkeydown = e => { if (e.key === "Enter") go(); }; });
 }
-document.getElementById("verlaufBtn").onclick = verlaufOeffnen;
+document.getElementById("verlaufBtn").onclick = () => { vTab = "auf"; verlaufOeffnen(); };
 
 // ---------- Aktienwunsch: per GitHub-Issue, der Rest läuft automatisch ----------
 const W_STATUS = {hinzugefuegt: ["ok", "hinzugefügt"], schon_drin: ["info", "schon drin"], zu_wenig_daten: ["warn", "zu wenig Kursdaten"], nicht_gefunden: ["neg", "nicht gefunden"]};
