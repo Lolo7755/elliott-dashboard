@@ -37,8 +37,16 @@ const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 function daysTo(iso){ return Math.round((new Date(iso) - new Date(new Date().toDateString())) / 864e5); }
 function dateDe(iso){ const [y, m, d] = iso.split("-"); return `${d}.${m}.${y.slice(2)}`; }
 function dateWd(iso){ return `${WT[new Date(iso).getDay()]} ${dateDe(iso)}`; }
+// Tage, an denen die deutschen Börsen geschlossen sind: Neujahr, Karfreitag, Ostermontag, 1. Mai, Weihnachten
+function boersenFeiertag(d){
+  if (["1-1", "5-1", "12-25", "12-26"].includes(`${d.getMonth() + 1}-${d.getDate()}`)) return true;
+  const y = d.getFullYear(), a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30,
+    l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), t = h + l - 7 * m + 114;
+  const ostern = new Date(y, Math.floor(t / 31) - 1, t % 31 + 1, 12), diff = Math.round((d - ostern) / 864e5);
+  return diff === -2 || diff === 1;
+}
 function naechsterHandelstag(iso){
-  const d = new Date(iso + "T12:00:00"); do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6);
+  const d = new Date(iso + "T12:00:00"); do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6 || boersenFeiertag(d));
   return d.toISOString().slice(0, 10);
 }
 function wdKurz(iso){ const d = new Date(iso + "T12:00:00"); return `${WT[d.getDay()]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`; }
@@ -132,7 +140,7 @@ function renderTodo(stand){
       <div class="small">${wann("kauf")} · ${(t => t ? `Teilkauf ${t.tranche} von 3 (ca. 1/3)` : a.signal.split(" – ")[0])((RAW.aufgaben || []).find(t => t.symbol === a.symbol && t.typ === "kauf"))}</div>
       ${a.uebernacht || a.ev != null ? `<div class="small mute">${a.ev != null ? `Erwartungswert ${evTxt(a.ev)}` : ""}${a.uebernacht ? `${a.ev != null ? " · " : ""}Über Nacht ${a.uebernacht.pos_pct} % positiv, Ø ${sgn2(a.uebernacht.mittel_pct)} %` : ""}</div>` : ""}
       <div class="small mute">${(a.check.pro || []).slice(0, 2).join(" · ")}</div>${zahlenHinweis(a, "kauf")}</div></div>`).join("") : "";
-  if (!list.length) { el.innerHTML = top + '<div class="empty" style="margin-top:8px">Heute nichts zu tun.<br><span class="small">Keine neuen Teilkäufe oder Verkäufe – bestehende Positionen einfach halten.</span></div>' + rsGruppe();
+  if (!list.length) { el.innerHTML = top + '<div class="empty" style="margin-top:8px">Heute nichts zu tun.<br><span class="small">Keine neuen Teilkäufe oder Verkäufe – bestehende Positionen einfach halten.</span></div>' + vorGruppe() + rsGruppe();
     klicks(); return; }
   const mfOf = a => a.markt_filter || {};
   const grp = (typ, title, filt) => { const xs = list.filter(a => aktionVon(a)[0] === typ && filt(a))
@@ -144,7 +152,7 @@ function renderTodo(stand){
       return `<div class="task" data-sym="${a.symbol}"><span class="pill ${t}">${lbl}</span><div><b>${a.name}</b> ${scoreBadge(a.check)}${isEmpf(a) ? " " + empfTag : ""}<br><span class="small mute">${sub}</span>${zahlenHinweis(a, typ)}</div></div>`; }).join(""); };
   el.innerHTML = top + grp("kauf", "Neue Kaufsignale (nach Score)", a => !mfOf(a).blockiert)
     + grp("kauf", "Kaufzone erreicht – pausiert durch Marktfilter", a => mfOf(a).blockiert)
-    + grp("verkauf", "Verkaufen / Gewinne sichern", () => true) + rsGruppe();
+    + grp("verkauf", "Verkaufen / Gewinne sichern", () => true) + vorGruppe() + rsGruppe();
   klicks();
 }
 
@@ -172,7 +180,8 @@ function renderMood(m){
 function moodCol(v){ return v < 25 ? "#b91c1c" : v < 45 ? "#ea580c" : v <= 55 ? "#a16207" : v <= 75 ? "#4d7c0f" : "#15803d"; }
 function renderTicker(m){
   if (!m || !m.indizes) return;
-  document.getElementById("ticker").innerHTML = m.indizes.map(i =>
+  const jetzt = i => (LIVE && LIVE.indizes || []).find(x => x.symbol === i.symbol) || i;
+  document.getElementById("ticker").innerHTML = m.indizes.map(jetzt).map(i =>
     `<span class="tk"><b>${i.name}</b>${i.kurs.toLocaleString("de-DE", {maximumFractionDigits: i.kurs < 10 ? 4 : 0})} ${pctTxt(i.tag_pct)}</span>`).join("");
 }
 
@@ -257,7 +266,7 @@ function squarify(items, x, y, w, h){
 }
 function renderHeatmap(){
   const el = document.getElementById("hmMap"), W = el.clientWidth; if (!W || !DATA.length) return;
-  const H = Math.round((W < 600 ? 860 : Math.max(440, Math.min(580, W * .42))) * Math.max(1, Math.sqrt(DATA.length / 139))), wert = a => a.perf ? a.perf[secTab] : null;
+  const H = Math.round((W < 600 ? 860 : Math.max(440, Math.min(580, W * .42))) * Math.max(1, Math.sqrt(DATA.length / 139))), wert = a => a.live && secTab === "tag" ? a.live.t : a.live && secTab === "woche" ? a.live.w : a.perf ? a.perf[secTab] : null;
   el.style.height = H + "px";
   const cs = getComputedStyle(document.documentElement), f = {g: hexRgb(cs.getPropertyValue("--green")), r: hexRgb(cs.getPropertyValue("--red")), p: hexRgb(cs.getPropertyValue("--panel2"))};
   const gr = {}; DATA.forEach(a => { const s = (a.meta && a.meta.sektor) || "Sonstige"; (gr[s] = gr[s] || []).push(a); });
@@ -296,7 +305,7 @@ async function renderFokus(){
   document.getElementById("wfName").textContent = a.name;
   const zi = a.ziele || {}, nr = [1, 2, 3].find(n => zi["t" + n] != null && zi["t" + n] > a.kurs);
   document.getElementById("wfInfo").innerHTML = `
-    <div class="wf-kurs">${fmt(a.kurs, a.currency)} <span class="${tag >= 0 ? "pos" : "neg"}">${tag == null ? "" : num1(tag)}</span></div>
+    <div class="wf-kurs">${fmt(a.kurs, a.currency)} <span class="${tag >= 0 ? "pos" : "neg"}">${tag == null ? "" : num1(tag)}</span></div>${a.live ? `<div class="wf-live"><span class="live"><i></i>${liveZeit()}</span> ${fmt(a.live.k, a.currency)} ${pctTxt(a.live.t)}</div>` : ""}
     <div class="wf-stat">${t ? `<b class="${t.typ === "kauf" ? "pos" : "neg"}">${vText(t)}</b><br>` : ""}${escH(a.status)}</div>${zahlenHinweis(a, t && t.typ)}
     <dl class="wf-dl"><div><dt>Kaufzone</dt><dd>${fmt(z.unten)} – ${fmt(z.oben)}</dd></div><div><dt>Nachkauf</dt><dd>${fmt(z.nachkauf)}</dd></div>
       <div><dt>Stopp</dt><dd class="neg">${fmt(z.invalidierung)}</dd></div><div><dt>${nr ? "Ziel " + nr : "Ziele"}</dt><dd class="pos">${nr ? fmt(zi["t" + nr]) : "alle erreicht"}</dd></div></dl>
@@ -469,11 +478,43 @@ function riskBox(a, v){
     <div class="mute small" style="margin-top:6px">CRV = Chance ÷ Risiko. Stopp = Invalidierung der Wellenzählung, Ziel = nächstes Kursziel über dem Kurs.</div>`;
 }
 
+// ---------- Live-Kurse: stündlich tagsüber (kurse.json). Nur Anzeige – Aufgaben, Verlauf und Trefferquote bleiben beim Abendstand ----------
+let LIVE = null;
+async function liveLaden(){
+  try { const r = await fetch("kurse.json?ts=" + Date.now(), {cache: "no-store"}); return r.ok ? await r.json() : null; } catch(e) { return null; }
+}
+const uhr = iso => new Date(iso).toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"});
+const liveZeit = () => LIVE ? (new Date(LIVE.erstellt).toDateString() === new Date().toDateString() ? "" : wdKurz(isoD(new Date(LIVE.erstellt))) + " ") + uhr(LIVE.erstellt) + " Uhr" : "";
+const jetztKurs = a => a.live ? a.live.k : a.kurs, jetztTag = a => a.live ? a.live.t : a.perf && a.perf.tag, jetztWoche = a => a.live ? a.live.w : a.perf && a.perf.woche;
+function liveSetzen(j){ // gilt nur, solange kein neuerer Abendlauf da ist
+  LIVE = j && j.erstellt > RAW.erstellt ? j : null;
+  DATA.forEach(a => { const l = LIVE && LIVE.kurse[a.symbol]; a.live = l && l.d > a.stand ? l : null; const w = jetztWoche(a); a.w1 = w != null ? w : -999; });
+  AUS = LIVE ? LIVE.ausreisser : RAW.ausreisser || []; TOPMV = LIVE ? LIVE.top_bewegungen : RAW.top_bewegungen || [];
+}
+function liveStand(){
+  const kursStand = Object.entries(DATA.reduce((m, a) => (m[a.stand] = (m[a.stand] || 0) + 1, m), {})).sort((x, y) => y[1] - x[1])[0], n = DATA.filter(a => a.live).length;
+  document.getElementById("stand").innerHTML = "Analyse " + new Date(RAW.erstellt).toLocaleString("de-DE", {dateStyle: "medium", timeStyle: "short"})
+    + (LIVE ? ` · <span class="live" title="${n} von ${DATA.length} Aktien haben heute schon gehandelt. Yahoo-Kurse können etwa 15 Minuten verzögert sein."><i></i>Kurse ${liveZeit()}</span>` : kursStand ? ` · Kurse vom ${dateDe(kursStand[0])}` : "");
+}
+// Welche Aufgabe es heute Abend gäbe, wenn die Kurse so blieben
+function vorGruppe(){
+  if (!LIVE || !Array.isArray(LIVE.vorlaeufig)) return "";
+  const xs = LIVE.vorlaeufig.map(t => ({t, a: DATA.find(x => x.symbol === t.symbol)})).filter(x => x.a);
+  const kopf = `<div class="grp vorgrp">Vorläufig für heute Abend${xs.length ? ` · ${xs.length}` : ""}<span>Stand ${liveZeit()}</span></div>`;
+  if (!xs.length) return kopf + '<p class="small mute rsleer">Bisher zeichnet sich keine neue Aufgabe ab.</p>';
+  return kopf + '<p class="small mute rsleer">Noch keine Aufgabe: Es zählt erst der Schlusskurs am Abend.</p>' + xs.map(({t, a}) =>
+    `<div class="task vor" data-sym="${a.symbol}"><span class="pill vor ${t.typ}">${t.blockiert ? "Pausiert" : t.typ === "kauf" ? "Kauf" : "Verkauf"}?</span><div><b>${escH(a.name)}</b> ${scoreBadge(a.check)}<br>
+      <span class="small mute">${vText(t)}<br>Kurs jetzt ${fmt(t.kurs, a.currency)}${t.typ === "kauf" && t.stopp ? ` · Stopp ${fmt(t.stopp)}` : ""}</span>${zahlenHinweis(a, t.typ)}</div></div>`).join("");
+}
+function liveZeigen(){
+  liveStand(); renderTicker(MARKT); renderTodo(STAND); renderOutliers(); renderHeatmap(); render();
+}
+
 // ---------- Laden ----------
 async function load(){
-  const [d, mk] = await Promise.all([
+  const [d, mk, lv] = await Promise.all([
     fetch("data.json?ts=" + Date.now()).then(r => r.json()),
-    fetch("makro.json?ts=" + Date.now()).then(r => r.ok ? r.json() : {termine: []}).catch(() => ({termine: []}))]);
+    fetch("makro.json?ts=" + Date.now()).then(r => r.ok ? r.json() : {termine: []}).catch(() => ({termine: []})), liveLaden()]);
   RAW = d; MAKRO = mk.termine || []; MARKT = d.markt; AUS = d.ausreisser || []; TOPMV = d.top_bewegungen || [];
   DATA = d.aktien.map(a => ({...a, dist: pct(a.kurs, a.zone.oben),
     anScore: (a.analysten && a.analysten.score) || 9,
@@ -485,6 +526,7 @@ async function load(){
     kstat: a.kurz ? AMPEL_ORDER[a.kurz.ampel] : 9,
     crv: (() => { const r = crvCalc(a, a.kurs); return r && r.ok ? r.crv : -1; })(),
     ev: a.ev != null ? a.ev : -99}));
+  liveSetzen(lv);
   const fill = (id, key) => { const el = document.getElementById(id);
     [...new Set(DATA.map(a => a.meta && a.meta[key]).filter(Boolean))].sort().forEach(v => el.add(new Option(v, v))); };
   fill("fLand", "land"); fill("fSektor", "sektor");
@@ -495,9 +537,7 @@ async function load(){
   renderTodo(STAND); renderOutliers(); renderFokus(); renderHeatmap();
   renderMarkt(); renderNews(); renderChancen(); renderLive(); renderWoche();
   const tq = d.trefferquote || {};
-  const kursStand = Object.entries(DATA.reduce((m, a) => (m[a.stand] = (m[a.stand] || 0) + 1, m), {})).sort((x, y) => y[1] - x[1])[0];
-  document.getElementById("stand").innerHTML = "Analyse " + new Date(d.erstellt).toLocaleString("de-DE", {dateStyle: "medium", timeStyle: "short"})
-    + (kursStand ? ` · Kurse vom ${dateDe(kursStand[0])}` : "");
+  liveStand(); const kursStand = kursStand0;
   const cnt = k => DATA.filter(a => a.ampel === k).length, n = DATA.length || 1;
   const nL = new Set(DATA.map(a => a.meta && a.meta.land).filter(Boolean)).size;
   const parts = [["gruen", "Kaufen / Halten", "var(--green)"], ["orange", "Abwarten / Sichern", "var(--orange)"], ["rot", "Abwärtstrend", "var(--red)"]];
@@ -538,8 +578,8 @@ function render(){
     <tr class="row" data-sym="${a.symbol}">
       <td><span class="dot ${a.ampel}"></span></td>
       <td><span class="nm">${a.name}</span> <span class="mute small">${a.symbol}</span>${isEmpf(a) ? " " + empfTag : ""}${a.meta ? `<div class="sub">${[a.meta.land, a.meta.sektor].filter(Boolean).join(", ")}</div>` : ""}</td>
-      <td class="num">${fmt(a.kurs, a.currency)}</td>
-      <td class="num">${wTxt(a.perf && a.perf.woche)}</td>
+      <td class="num">${fmt(jetztKurs(a), a.currency)}</td>
+      <td class="num">${wTxt(jetztWoche(a))}</td>
       <td class="num">${scoreBadge(a.check)}</td>
       <td class="num hide-m">${crvBadge(a)}</td>
       <td class="num hide-m">${evBadge(a)}</td>
@@ -676,7 +716,7 @@ async function showDetail(sym, h){
     <button class="btn" id="closeBtn" type="button">✕ Schließen</button>
     <div class="dtop">
       <div><h2><span class="dot ${a.ampel}" style="width:12px;height:12px"></span>${a.name}<span class="sym">${a.symbol}</span></h2>
-        <div class="dprice"><b>${fmt(k, c)}</b>${a.perf ? pctTxt(a.perf.tag) + " heute" : ""} <span class="mute">· Stand ${dateDe(a.stand)}${a.meta ? " · " + [a.meta.land, a.meta.sektor].filter(Boolean).join(", ") : ""}</span></div></div>
+        <div class="dprice"><b>${fmt(jetztKurs(a), c)}</b>${jetztTag(a) != null ? pctTxt(jetztTag(a)) + " heute" : ""} <span class="mute">· ${a.live ? `Kurs ${liveZeit()} · Analyse vom ${dateDe(a.stand)} mit ${fmt(a.kurs)}` : `Stand ${dateDe(a.stand)}`}${a.meta ? " · " + [a.meta.land, a.meta.sektor].filter(Boolean).join(", ") : ""}</span></div></div>
     </div>
     <div class="dtools">
       <div class="htabs" role="tablist">${tab("lang", "Langfristig", a)}${tab("kurz", "Kurzfristig", hasKurz ? a.kurz : null)}</div>
@@ -1365,6 +1405,8 @@ async function updPruefen(){
   const [v, t] = await Promise.all([holeVersion(), datenTag()]);
   if (v && VER && v.version !== VER.version) updHinweis("version");
   else if (t && DATA_TAG && t !== DATA_TAG) updHinweis("daten");
+  const j = RAW ? await liveLaden() : null; // neue Stundenkurse still übernehmen, ohne neu zu laden
+  if (j && j.erstellt > RAW.erstellt && (!LIVE || j.erstellt !== LIVE.erstellt)) { liveSetzen(j); liveZeigen(); }
 }
 document.getElementById("updBtn").onclick = () => location.reload();
 document.getElementById("neuBtn").onclick = () => neuZeigen(null);

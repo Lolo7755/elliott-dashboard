@@ -642,3 +642,9 @@ body.fein .wfok{padding:0}
 .rsm summary b{font:700 16px var(--display)} .rsm summary b::before{content:"";display:inline-block;width:6px;height:6px;margin:0 11px 2px 3px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s} .rsm[open] summary b::before{transform:rotate(45deg) translate(-1px,-1px)}
 #vRs .vbk{grid-template-columns:auto auto minmax(0,1fr)}
 @media (max-width:760px){ #vRs .vbk{grid-template-columns:1fr 1fr} #vRs .vbk>div:nth-child(3){grid-column:1/-1} }
+
+/* ---------- Stündliche Kurse und vorläufige Aufgaben ---------- */
+.live{color:var(--txt);font-weight:600;white-space:nowrap} .live i{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--accent);vertical-align:1px}
+.wf-live{font-size:13px;font-variant-numeric:tabular-nums}
+.vorgrp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px} .vorgrp span{font-weight:500}
+.pill.vor{background:none;box-shadow:inset 0 0 0 1px currentColor;color:var(--mute)} .pill.vor.kauf{color:var(--green)} .pill.vor.verkauf{color:var(--red)}

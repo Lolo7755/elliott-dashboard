@@ -1,6 +1,11 @@
 {
-  "version": "2026-12-24.5",
+  "version": "2026-12-26.1",
   "aenderungen": [
+    {"version": "2026-12-26.1", "datum": "26.12.2026", "punkte": [
+      "Kurse stündlich: Montag bis Freitag von 9 bis 21 Uhr aktualisieren sich Kurse, Heatmap, Kursband und Ausreißer von selbst",
+      "„Vorläufig für heute Abend“: zeigt tagsüber, welche Aufgabe sich abzeichnet. Verbindlich bleibt der Schlusskurs am Abend",
+      "Verkaufstermine überspringen jetzt Börsenfeiertage"
+    ]},
     {"version": "2026-12-24.5", "datum": "24.12.2026", "punkte": [
       "Neue Gruppe „Rücksetzer im Aufwärtstrend“ unter „Heute zu tun“: mindestens 10 % in einer Woche gefallen, davor im Aufwärtstrend, noch über dem Stopp",
       "Rückblick dazu im Verlauf: alle Fälle seit 2017 mit Ergebnis und Suche nach Aktie"
