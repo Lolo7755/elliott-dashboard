@@ -629,7 +629,7 @@ body.fein .wfok{padding:0}
 .verg b.pos{color:var(--green)} .verg b.neg{color:var(--red)}
 @media (max-width:760px){ .vbk{grid-template-columns:1fr 1fr} .volzeile{align-items:flex-start} }
 
-/* ---------- Rücksetzer im Aufwärtstrend ---------- */
+/* ---------- Rücksetzer-Prinzip ---------- */
 :root{--rs:#8b5cf6} [data-theme="light"]{--rs:#6d3fd4} [data-theme="dark"]{--rs:#a78bfa}
 .rsgrp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px}
 .rsleer{margin:0 0 8px}
@@ -640,8 +640,16 @@ body.fein .wfok{padding:0}
 #vRs input[type=search]{width:100%;max-width:340px;margin:0 0 10px}
 .rsm{margin:0 0 6px} .rsm summary{cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 4px;list-style:none} .rsm summary::-webkit-details-marker{display:none}
 .rsm summary b{font:700 16px var(--display)} .rsm summary b::before{content:"";display:inline-block;width:6px;height:6px;margin:0 11px 2px 3px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s} .rsm[open] summary b::before{transform:rotate(45deg) translate(-1px,-1px)}
-#vRs .vbk{grid-template-columns:auto auto minmax(0,1fr)}
-@media (max-width:760px){ #vRs .vbk{grid-template-columns:1fr 1fr} #vRs .vbk>div:nth-child(3){grid-column:1/-1} }
+#vRs .vbk{grid-template-columns:1fr 1fr} #vRs .vbk span{display:block} #vRs .spv{color:var(--txt);margin-top:2px}
+.rsoffk0{margin:12px 2px 4px;font-weight:700} .rsoffk0 .mute{font-weight:500}
+.rsoff{display:flex;justify-content:space-between;gap:14px;padding:9px 4px;border-top:1px solid var(--line);cursor:pointer} .rsoffk0+.rsoff{border-top:0}
+.rsoffk{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.rsmehr summary{cursor:pointer;padding:6px 4px;color:var(--mute)}
+#vVergl{margin-top:6px} .vvt{font:700 16px var(--display)} .vvergl table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+#vVergl table :is(th,td){position:static;padding:6px 0 6px 10px;border:0;border-radius:0;background:none;text-align:right;font-size:14px;white-space:nowrap;cursor:default}
+#vVergl table thead th{font-size:12px;font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0} #vVergl table tbody th{padding-left:0;text-align:left;font-weight:700;color:var(--txt)}
+.vvergl b.pos{color:var(--green)} .vvergl b.neg{color:var(--red)}
+@media (max-width:760px){ #vRs .vbk{grid-template-columns:1fr} #vVergl table :is(th,td){font-size:13px;padding-left:6px} #vVergl table thead th{font-size:11px} }
 
 /* ---------- Stündliche Kurse und vorläufige Aufgaben ---------- */
 .live{color:var(--txt);font-weight:600;white-space:nowrap} .live i{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--accent);vertical-align:1px}
