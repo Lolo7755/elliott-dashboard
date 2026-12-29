@@ -22,6 +22,8 @@ COUNTRY_DE = {
     "Taiwan": "Taiwan", "India": "Indien", "Canada": "Kanada", "Australia": "Australien",
     "Brazil": "Brasilien", "Uruguay": "Uruguay", "Argentina": "Argentinien",
     "Cayman Islands": "Kaimaninseln", "Israel": "Israel", "Singapore": "Singapur", "Luxembourg": "Luxemburg",
+    "Belgium": "Belgien", "Norway": "Norwegen", "Finland": "Finnland", "Austria": "Österreich", "Poland": "Polen",
+    "Mexico": "Mexiko", "South Africa": "Südafrika",
 }
 
 

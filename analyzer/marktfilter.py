@@ -24,7 +24,7 @@ RS_GRENZE = -0.08  # eigene Schwäche ab -8 Prozentpunkten ggü. Index (20 Tage)
 LABEL = {"gesund": "Gesund", "schwach": "Angeschlagen", "abverkauf": "Abverkauf"}
 INDEX_NAME = {"^GSPC": "S&P 500", "^STOXX50E": "Euro Stoxx 50", "^N225": "Nikkei 225", "^HSI": "Hang Seng",
               "^KS11": "KOSPI", "^NSEI": "Nifty 50", "^AXJO": "ASX 200", "^GDAXI": "DAX"}
-EUROPA = (".DE", ".PA", ".AS", ".MI", ".MC", ".SW", ".CO", ".L", ".ST", ".HE", ".OL", ".BR", ".VI", ".LS", ".IR")
+EUROPA = (".DE", ".PA", ".AS", ".MI", ".MC", ".SW", ".CO", ".L", ".ST", ".HE", ".OL", ".BR", ".VI", ".LS", ".IR", ".WA")
 
 
 def index_fuer(symbol: str) -> str:
