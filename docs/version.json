@@ -1,10 +1,8 @@
 {
-  "version": "2026-12-29.1",
+  "version": "2026-12-29.2",
   "aenderungen": [
-    {"version": "2026-12-29.1", "datum": "29.12.2026", "punkte": [
-      "Rücksetzer-Prinzip: Kaufen ab 7 % Minus in einer Woche, wenn der Kurs noch über der 200-Tage-Linie steht. Verkaufen ab +50 %, spätestens nach 12 Monaten",
-      "„Noch im Kaufbereich“: Rücksetzer bleiben bis zu 10 Börsentage sichtbar, falls du einen Abend verpasst",
-      "Verlauf: Elliott und Rücksetzer im Vergleich mit dem S&P 500"
+    {"version": "2026-12-29.2", "datum": "29.12.2026", "punkte": [
+      "Das Rücksetzer-Prinzip von heute Nachmittag ist wieder entfernt, der vorherige Stand ist zurück"
     ]},
     {"version": "2026-12-26.1", "datum": "26.12.2026", "punkte": [
       "Kurse stündlich: Montag bis Freitag von 9 bis 21 Uhr aktualisieren sich Kurse, Heatmap, Kursband und Ausreißer von selbst",

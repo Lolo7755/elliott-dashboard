@@ -122,25 +122,14 @@ function aufgaben(){
     return true;
   });
 }
-// Rücksetzer-Prinzip: eigene Kauf- und Verkaufsregel (rs_heute.json), getrennt von den Elliott-Aufgaben
-let RSH = null;
-const rsMit = k => ((RSH && RSH[k]) || []).map(t => ({t, a: DATA.find(x => x.symbol === t.symbol)})).filter(x => x.a);
-const elliottVerkauf = sym => (RAW.aufgaben || []).some(t => t.symbol === sym && t.typ === "verkauf");
+// Rücksetzer im Aufwärtstrend: eigene Gruppe, zählt nicht zu den normalen Kaufaufgaben
 function rsGruppe(){
-  const link = '<button type="button" class="vbtn" data-rs>Bilanz</button>', ks = rsMit("kauf"), vs = rsMit("verkauf"), os = rsMit("offen"), n = ks.length + vs.length;
-  const kopf = `<div class="grp rsgrp"><span>Rücksetzer-Prinzip${n ? ` · ${n}` : ""}</span>${link}</div>`;
-  if (!RSH) return kopf + '<p class="small mute rsleer">Wird ab dem nächsten Lauf täglich geprüft.</p>';
-  const kauf = ({t, a}) => `<div class="task rs" data-sym="${a.symbol}"><span class="pill rs">Kaufen</span><div><b>${escH(a.name)}</b> ${scoreBadge(a.check)}<br>
-    <span class="small mute"><b class="when">${wann("kauf")}</b><br>${num1(t.woche_pct)} in einer Woche, weiter über der 200-Tage-Linie<br>Kurs ${fmt(t.kurs, a.currency)} · Verkaufen ab ${fmt(t.ziel, a.currency)} (+50 %), spätestens nach 12 Monaten</span>
-    ${elliottVerkauf(a.symbol) ? '<div class="zhinw">Das Elliott-Prinzip meldet hier heute einen Verkauf</div>' : ""}${zahlenHinweis(a, "kauf")}</div></div>`;
-  const verkauf = ({t, a}) => `<div class="task" data-sym="${a.symbol}"><span class="pill verkauf">Verkaufen</span><div><b>${escH(a.name)}</b> ${scoreBadge(a.check)}<br>
-    <span class="small mute"><b class="when">${wann("verkauf")}</b><br>${t.grund === "ziel" ? "Ziel von +50 % erreicht" : "12 Monate sind vorbei"}: ${num1(t.pct)} seit dem Signal<br>Gilt für den Kauf vom ${dateDe(t.kauf)} bei ${fmt(t.kauf_kurs, a.currency)}</span></div></div>`;
-  const offen = ({t, a}) => { const j = jetztKurs(a), drueber = j > t.kurs;
-    return `<div class="rsoff" data-sym="${a.symbol}" role="button" tabindex="0"><div><b>${escH(a.name)}</b><div class="small mute">Signal am ${wdKurz(t.datum)} bei ${fmt(t.kurs, a.currency)}</div></div>
-      <div class="rsoffk"><b>${fmt(j, a.currency)}</b><div class="small mute">${drueber ? "heute darüber" : `noch ${t.rest === 1 ? "1 Tag" : t.rest + " Tage"}`}</div></div></div>`; };
-  const mehr = ks.length > 6 ? `<details class="rsmehr"><summary class="small">${ks.length - 6} weitere Käufe anzeigen</summary>${ks.slice(6).map(kauf).join("")}</details>` : "";
-  return kopf + (n ? "" : '<p class="small mute rsleer">Heute kein neues Signal.</p>') + vs.map(verkauf).join("") + ks.slice(0, 6).map(kauf).join("") + mehr
-    + (os.length ? `<div class="rsoffk0 small">Noch im Kaufbereich <span class="mute">· Kurs nicht über dem Signal der letzten 10 Tage</span></div>${os.filter(x => x.t.rest > 0).map(offen).join("")}` : "");
+  const xs = Array.isArray(RAW.ruecksetzer) ? RAW.ruecksetzer : null, link = '<button type="button" class="vbtn" data-rs>Rückblick</button>';
+  const kopf = n => `<div class="grp rsgrp"><span>Rücksetzer im Aufwärtstrend${n ? ` · ${n}` : ""}</span>${link}</div>`;
+  const ys = (xs || []).map(t => ({t, a: DATA.find(x => x.symbol === t.symbol)})).filter(x => x.a);
+  if (!ys.length) return kopf(0) + `<p class="small mute rsleer">${xs ? "Heute keiner: Keine Aktie ist im Aufwärtstrend in einer Woche um 10 % gefallen." : "Wird ab dem nächsten Lauf täglich geprüft."}</p>`;
+  return kopf(ys.length) + ys.map(({t, a}) => `<div class="task rs" data-sym="${a.symbol}"><span class="pill rs">Rücksetzer</span><div><b>${escH(a.name)}</b> ${scoreBadge(a.check)}<br>
+    <span class="small mute"><b class="when">${num1(t.woche_pct)} in einer Woche</b><br>Möglicher Nachkauf bei ${fmt(a.kurs, a.currency)} · Stopp ${fmt(t.stopp)}</span>${zahlenHinweis(a, "kauf")}</div></div>`).join("");
 }
 function renderTodo(stand){
   const list = aufgaben(), el = document.getElementById("todo");
@@ -151,8 +140,7 @@ function renderTodo(stand){
       <div class="small">${wann("kauf")} · ${(t => t ? `Teilkauf ${t.tranche} von 3 (ca. 1/3)` : a.signal.split(" – ")[0])((RAW.aufgaben || []).find(t => t.symbol === a.symbol && t.typ === "kauf"))}</div>
       ${a.uebernacht || a.ev != null ? `<div class="small mute">${a.ev != null ? `Erwartungswert ${evTxt(a.ev)}` : ""}${a.uebernacht ? `${a.ev != null ? " · " : ""}Über Nacht ${a.uebernacht.pos_pct} % positiv, Ø ${sgn2(a.uebernacht.mittel_pct)} %` : ""}</div>` : ""}
       <div class="small mute">${(a.check.pro || []).slice(0, 2).join(" · ")}</div>${zahlenHinweis(a, "kauf")}</div></div>`).join("") : "";
-  if (!list.length) { const rsN = rsMit("kauf").length + rsMit("verkauf").length;
-    el.innerHTML = top + (rsN ? '<div class="grp">Elliott-Prinzip</div><p class="small mute rsleer">Heute kein neues Signal.</p>' : '<div class="empty" style="margin-top:8px">Heute nichts zu tun.<br><span class="small">Keine neuen Käufe oder Verkäufe – bestehende Positionen einfach halten.</span></div>') + rsGruppe() + vorGruppe();
+  if (!list.length) { el.innerHTML = top + '<div class="empty" style="margin-top:8px">Heute nichts zu tun.<br><span class="small">Keine neuen Teilkäufe oder Verkäufe – bestehende Positionen einfach halten.</span></div>' + vorGruppe() + rsGruppe();
     klicks(); return; }
   const mfOf = a => a.markt_filter || {};
   const grp = (typ, title, filt) => { const xs = list.filter(a => aktionVon(a)[0] === typ && filt(a))
@@ -162,9 +150,9 @@ function renderTodo(stand){
       if (mfOf(a).blockiert) { t = "warten"; lbl = "Pausiert"; sub = mfOf(a).hinweise[0]; }
       else if (mfOf(a).reduziert) sub = `<b class="when">${wann(typ)}</b><br>Nur Teilkauf 1 (ca. 1/3) – Markt angeschlagen`;
       return `<div class="task" data-sym="${a.symbol}"><span class="pill ${t}">${lbl}</span><div><b>${a.name}</b> ${scoreBadge(a.check)}${isEmpf(a) ? " " + empfTag : ""}<br><span class="small mute">${sub}</span>${zahlenHinweis(a, typ)}</div></div>`; }).join(""); };
-  el.innerHTML = top + grp("kauf", "Elliott: Kaufen (nach Score)", a => !mfOf(a).blockiert)
-    + grp("kauf", "Elliott: Kaufzone erreicht – pausiert durch Marktfilter", a => mfOf(a).blockiert)
-    + grp("verkauf", "Elliott: Verkaufen / Gewinne sichern", () => true) + rsGruppe() + vorGruppe();
+  el.innerHTML = top + grp("kauf", "Neue Kaufsignale (nach Score)", a => !mfOf(a).blockiert)
+    + grp("kauf", "Kaufzone erreicht – pausiert durch Marktfilter", a => mfOf(a).blockiert)
+    + grp("verkauf", "Verkaufen / Gewinne sichern", () => true) + vorGruppe() + rsGruppe();
   klicks();
 }
 
@@ -511,14 +499,12 @@ function liveStand(){
 // Welche Aufgabe es heute Abend gäbe, wenn die Kurse so blieben
 function vorGruppe(){
   if (!LIVE || !Array.isArray(LIVE.vorlaeufig)) return "";
-  const xs = [...LIVE.vorlaeufig, ...(LIVE.vorlaeufig_rs || []).map(t => ({...t, rs: true}))].map(t => ({t, a: DATA.find(x => x.symbol === t.symbol)})).filter(x => x.a);
+  const xs = LIVE.vorlaeufig.map(t => ({t, a: DATA.find(x => x.symbol === t.symbol)})).filter(x => x.a);
   const kopf = `<div class="grp vorgrp">Vorläufig für heute Abend${xs.length ? ` · ${xs.length}` : ""}<span>Stand ${liveZeit()}</span></div>`;
   if (!xs.length) return kopf + '<p class="small mute rsleer">Bisher zeichnet sich keine neue Aufgabe ab.</p>';
-  const text = (t, a) => !t.rs ? `Elliott: ${vText(t)}<br>Kurs jetzt ${fmt(t.kurs, a.currency)}${t.typ === "kauf" && t.stopp ? ` · Stopp ${fmt(t.stopp)}` : ""}`
-    : t.typ === "kauf" ? `Rücksetzer: ${num1(t.woche_pct)} in einer Woche<br>Kurs jetzt ${fmt(t.kurs, a.currency)}` : `Rücksetzer: ${t.grund === "ziel" ? "Ziel von +50 % erreicht" : "12 Monate sind vorbei"} (${num1(t.pct)})<br>Kurs jetzt ${fmt(t.kurs, a.currency)}`;
   return kopf + '<p class="small mute rsleer">Noch keine Aufgabe: Es zählt erst der Schlusskurs am Abend.</p>' + xs.map(({t, a}) =>
     `<div class="task vor" data-sym="${a.symbol}"><span class="pill vor ${t.typ}">${t.blockiert ? "Pausiert" : t.typ === "kauf" ? "Kauf" : "Verkauf"}?</span><div><b>${escH(a.name)}</b> ${scoreBadge(a.check)}<br>
-      <span class="small mute">${text(t, a)}</span>${zahlenHinweis(a, t.typ)}</div></div>`).join("");
+      <span class="small mute">${vText(t)}<br>Kurs jetzt ${fmt(t.kurs, a.currency)}${t.typ === "kauf" && t.stopp ? ` · Stopp ${fmt(t.stopp)}` : ""}</span>${zahlenHinweis(a, t.typ)}</div></div>`).join("");
 }
 function liveZeigen(){
   liveStand(); renderTicker(MARKT); renderTodo(STAND); renderOutliers(); renderHeatmap(); render();
@@ -526,11 +512,10 @@ function liveZeigen(){
 
 // ---------- Laden ----------
 async function load(){
-  const [d, mk, lv, rh] = await Promise.all([
+  const [d, mk, lv] = await Promise.all([
     fetch("data.json?ts=" + Date.now()).then(r => r.json()),
-    fetch("makro.json?ts=" + Date.now()).then(r => r.ok ? r.json() : {termine: []}).catch(() => ({termine: []})), liveLaden(),
-    fetch("rs_heute.json?ts=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)]);
-  RSH = rh; RAW = d; MAKRO = mk.termine || []; MARKT = d.markt; AUS = d.ausreisser || []; TOPMV = d.top_bewegungen || [];
+    fetch("makro.json?ts=" + Date.now()).then(r => r.ok ? r.json() : {termine: []}).catch(() => ({termine: []})), liveLaden()]);
+  RAW = d; MAKRO = mk.termine || []; MARKT = d.markt; AUS = d.ausreisser || []; TOPMV = d.top_bewegungen || [];
   DATA = d.aktien.map(a => ({...a, dist: pct(a.kurs, a.zone.oben),
     anScore: (a.analysten && a.analysten.score) || 9,
     quote: (a.backtest && a.backtest.quote_pct != null) ? a.backtest.quote_pct : -1,
@@ -567,8 +552,8 @@ async function load(){
   const tage = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
   if (kursStand) { const dt = new Date(kursStand[0]);
     document.getElementById("heroDate").textContent = `${tage[dt.getDay()]}, ${dt.getDate()}. ${dt.toLocaleString("de-DE", {month: "long"})}`; }
-  const auf = aufgaben(), nk = auf.filter(a => aktionVon(a)[0] === "kauf" && !(a.markt_filter && a.markt_filter.blockiert)).length + rsMit("kauf").length,
-    nv = auf.filter(a => aktionVon(a)[0] === "verkauf").length + rsMit("verkauf").length, L = d.marktfilter && d.marktfilter.lage, S = MARKT && MARKT.stimmung;
+  const auf = aufgaben(), nk = auf.filter(a => aktionVon(a)[0] === "kauf" && !(a.markt_filter && a.markt_filter.blockiert)).length,
+    nv = auf.filter(a => aktionVon(a)[0] === "verkauf").length, L = d.marktfilter && d.marktfilter.lage, S = MARKT && MARKT.stimmung;
   const satz = [];
   if (L) satz.push(`Der Markt ist <b>${LAGE_SATZ[L.regime]}</b>`);
   if (S) satz.push(`${L ? "die" : "Die"} Stimmung steht bei <b>${S.wert} (${S.label})</b>`);
@@ -598,7 +583,7 @@ function render(){
       <td class="num">${scoreBadge(a.check)}</td>
       <td class="num hide-m">${crvBadge(a)}</td>
       <td class="num hide-m">${evBadge(a)}</td>
-      <td title="${a.signal.replace(/"/g, "'")}">${a.status}${a.markt_filter && (a.markt_filter.blockiert || a.markt_filter.reduziert) ? ' <span class="tag warn">Filter</span>' : ""}${(Array.isArray(RAW.aufgaben) ? RAW.aufgaben.some(t => t.symbol === a.symbol) || [...((RSH && RSH.kauf) || []), ...((RSH && RSH.verkauf) || [])].some(t => t.symbol === a.symbol) : a.status_vorher && a.status_vorher !== a.status) ? '<span class="tag new" title="Heute steht für diese Aktie eine Aufgabe an">neu</span>' : ""}</td>
+      <td title="${a.signal.replace(/"/g, "'")}">${a.status}${a.markt_filter && (a.markt_filter.blockiert || a.markt_filter.reduziert) ? ' <span class="tag warn">Filter</span>' : ""}${(Array.isArray(RAW.aufgaben) ? RAW.aufgaben.some(t => t.symbol === a.symbol) : a.status_vorher && a.status_vorher !== a.status) ? '<span class="tag new" title="Heute steht für diese Aktie eine Aufgabe an">neu</span>' : ""}</td>
       <td class="hide-m">${a.kurz ? `<span class="kz"><span class="dot ${a.kurz.ampel}"></span>${a.kurz.status}</span>` : '<span class="mute">–</span>'}</td>
       <td class="sig hide-l hide-m">${a.signal}${a.markt_filter && (a.markt_filter.blockiert || a.markt_filter.reduziert) ? ' <span class="tag warn" title="' + a.markt_filter.hinweise.join(" · ") + '">Marktfilter</span>' : ""}</td>
       <td class="hide-m">${anTxt(a)}</td>
@@ -1220,7 +1205,7 @@ function modalZu(m){ m.hidden = true; if (document.getElementById("ov").style.di
 document.querySelectorAll(".mdl").forEach(m => { m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) modalZu(m); }); });
 
 // ---------- Verlauf: welche Aufgaben an welchem Tag anstanden ----------
-let VH = null, vMonat = null, vSel = null, vTab = "auf", RS = null, rsTag = {}, rsVerk = {}, rsSuche = "";
+let VH = null, vMonat = null, vSel = null, vTab = "auf", RS = null, rsTag = {}, rsSuche = "";
 const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 function vText(t){
   if (t.typ === "kauf") return t.tranche >= 3 ? "Teilkauf 3 von 3 (Rest)" : `Teilkauf ${t.tranche} von 3 (ca. 1/3)`;
@@ -1232,42 +1217,41 @@ async function verlaufLaden(){
   try { const r = await fetch("aufgaben_historie.json?ts=" + Date.now()); VH = r.ok ? await r.json() : {tage: {}}; } catch(e) { VH = {tage: {}}; }
   return VH;
 }
-// Rücksetzer-Prinzip: alle Käufe und Verkäufe aus der Kurshistorie, neueste zuerst
+// Rücksetzer im Aufwärtstrend: alle Fälle aus der Kurshistorie, neueste zuerst
 async function rsLaden(){
   if (RS) return RS;
   let j = null; try { const r = await fetch("ruecksetzer.json?ts=" + Date.now()); if (r.ok) j = await r.json(); } catch(e) {}
-  if (!j || !j.regel) return {faelle: [], statistik: null, seit: null, sp: {}, spT: []};
-  const sp = j.sp500 || {}, spT = Object.keys(sp).sort(), spEnde = spT.length ? sp[spT[spT.length - 1]] : null, faelle = [];
-  Object.entries(j.aktien).forEach(([sym, x]) => { const a = DATA.find(q => q.symbol === sym);
-    x.faelle.forEach(f => { const erg = f.vk ? (f.vk / f.k - 1) * 100 : a && f.d < a.stand ? (a.kurs / f.k - 1) * 100 : null;
-      faelle.push({...f, sym, name: x.name, cur: x.cur || (a && a.currency) || "", erg, spx: f.sp != null ? f.sp : f.s0 && spEnde && erg != null ? (spEnde / f.s0 - 1) * 100 : null}); }); });
+  if (!j) return {faelle: [], statistik: null, seit: null};
+  const faelle = []; Object.entries(j.aktien).forEach(([sym, x]) => { const a = DATA.find(q => q.symbol === sym);
+    x.faelle.forEach(f => { if (f.ok) faelle.push({...f, sym, name: x.name, cur: x.cur || (a && a.currency) || "", heute: a && f.d < a.stand ? (a.kurs / f.k - 1) * 100 : null}); }); });
   faelle.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : a.w - b.w);
-  rsTag = {}; rsVerk = {}; faelle.forEach(f => { (rsTag[f.d] = rsTag[f.d] || []).push(f); if (f.v) (rsVerk[f.v] = rsVerk[f.v] || []).push(f); });
-  return RS = {faelle, statistik: j.statistik, gegen: j.gegenprobe, seit: j.seit, sp, spT};
+  rsTag = {}; faelle.forEach(f => (rsTag[f.d] = rsTag[f.d] || []).push(f));
+  return RS = {faelle, statistik: j.statistik, seit: j.seit};
 }
-const rsZeile = (f, marke = "Kauf", verkauf = false) => `<div class="vrow rs" data-sym="${f.sym}" role="button" tabindex="0"><span class="vtyp">${marke}</span>
-    <div class="vmain"><b>${escH(f.name)}</b> <span class="mute small">${f.sym}</span><div class="small">${verkauf ? `Verkaufen: ${f.g === "ziel" ? "Ziel von +50 % erreicht" : "12 Monate vorbei"}` : `Rücksetzer: ${num1(f.w)} in einer Woche`}</div>
-      <div class="small mute">${verkauf ? `gekauft am ${dateDe(f.d)} bei ${fmt(f.k, f.cur)} · verkauft bei ${fmt(f.vk, f.cur)}` : `damals ${fmt(f.k, f.cur)}${f.vk ? ` · verkauft bei ${fmt(f.vk, f.cur)}` : ` · Verkaufen ab ${fmt(f.k * 1.5, f.cur)}`}`}</div></div>
-    ${f.erg == null ? "" : `<span class="verg"><b class="${f.erg >= 0 ? "pos" : "neg"}">${num1(f.erg)}</b><span class="small mute">${f.v ? (verkauf ? "Ergebnis" : "verkauft am " + dateDe(f.v)) : "noch offen"}</span>${f.spx != null ? `<span class="small mute">S&P 500: ${num1(f.spx)}</span>` : ""}</span>`}</div>`;
+const rsZeile = (f, marke = "Rücksetzer") => `<div class="vrow rs" data-sym="${f.sym}" role="button" tabindex="0"><span class="vtyp">${marke}</span>
+    <div class="vmain"><b>${escH(f.name)}</b> <span class="mute small">${f.sym}</span><div class="small">${num1(f.w)} in einer Woche</div>
+      <div class="small mute">damals ${fmt(f.k, f.cur)} · Stopp ${fmt(f.s)}${f.sd ? ` · unter dem Stopp seit ${dateDe(f.sd)}` : ""}</div></div>
+    ${f.heute == null ? "" : `<span class="verg"><b class="${f.heute >= 0 ? "pos" : "neg"}">${num1(f.heute)}</b><span class="small mute">bis heute</span>${f.r12 != null ? `<span class="small mute">12 Wochen: ${num1(f.r12)}</span>` : ""}</span>`}</div>`;
 function rsKlicks(el){ el.querySelectorAll("[data-sym]").forEach(r => { const go = () => { modalZu(document.getElementById("mVerlauf")); showDetail(r.dataset.sym); };
   r.onclick = go; r.onkeydown = e => { if (e.key === "Enter") go(); }; }); }
 function renderRs(){
   const el = document.getElementById("vRs"); if (!RS || !RS.faelle.length) { el.innerHTML = '<div class="empty">Noch keine Fälle vorhanden.</div>'; return; }
   const jahr = new Date((STAND || isoD(new Date())) + "T12:00:00"); jahr.setFullYear(jahr.getFullYear() - 1); const ab = isoD(jahr);
-  const letzte = RS.faelle.filter(f => f.d > ab), st = RS.statistik, g = RS.gegen, live = RS.faelle.filter(f => f.d >= RS.seit), auf = live.filter(f => !f.v).length;
-  const karte = (x, t) => `<div><b>${num1(x.mittel)}</b><span>${t}: im Schnitt je Kauf, ${x.plus_pct} % im Plus</span><span class="spv">S&P 500 im selben Zeitraum: ${num1(x.sp_mittel)}</span></div>`;
-  el.innerHTML = `<div class="vbil"><div class="vbk">${g ? karte(g, `Gegenprobe mit großen Werten von 2016 (${g.n.toLocaleString("de-DE")} Käufe)`) : ""}${st ? karte(st, `Deine Watchlist seit ${st.seit.slice(0, 4)} (${st.n.toLocaleString("de-DE")} Käufe)`) : ""}</div>
-    <p class="small">Die Gegenprobe ist die realistischere Zahl, denn deine Watchlist enthält die Gewinner von heute. ${live.length ? `Live seit ${dateDe(RS.seit)}: <b>${live.length} ${live.length === 1 ? "Kauf" : "Käufe"}</b>, davon ${auf} noch offen. Alles davor ist Rückblick.` : `Live zählt die Regel ab dem ${dateDe(RS.seit)}. Alles davor ist Rückblick.`}</p>
+  const letzte = RS.faelle.filter(f => f.d > ab), mit = letzte.filter(f => f.heute != null), plus = mit.filter(f => f.heute > 0).length, o = mit.reduce((s, f) => s + f.heute, 0) / (mit.length || 1);
+  const live = RS.faelle.filter(f => f.d >= RS.seit && f.heute != null), lp = live.filter(f => f.heute > 0).length, st = RS.statistik;
+  el.innerHTML = `<div class="vbil"><div class="vbk"><div><b>${mit.length ? Math.round(plus / mit.length * 100) : "–"} %</b><span>Letzte 12 Monate: ${plus} von ${mit.length} Fällen bis heute im Plus</span></div>
+      <div><b class="${o >= 0 ? "pos" : "neg"}">${num1(o)}</b><span>im Schnitt bis heute</span></div>
+      ${st ? `<div><b>${st.plus_pct} %</b><span>Seit ${st.seit.slice(0, 4)}: nach 12 Wochen im Plus (${st.n.toLocaleString("de-DE")} Fälle, üblich im Aufwärtstrend: ${st.normal_plus_pct} %)</span></div>` : ""}</div>
+    <p class="small">${live.length ? `Seit dem Einbau am ${dateDe(RS.seit)}: <b>${lp} von ${live.length}</b> im Plus. Alles davor ist Rückblick.` : `Live zählt die Gruppe ab dem ${dateDe(RS.seit)}. Alles davor ist Rückblick.`}</p>
     <details><summary class="small">Regel und Rechenweg</summary>
-      <p class="small mute"><b>Kaufen:</b> Die Aktie ist in einer Woche (5 Börsentage) mindestens 7 % gefallen und schließt trotzdem über ihrer 200-Tage-Linie. Danach ist sie 20 Börsentage gesperrt.</p>
-      <p class="small mute"><b>Noch im Kaufbereich:</b> Bis zu 10 Börsentage nach dem Signal, solange der Kurs nicht über dem Signalkurs und noch über der 200-Tage-Linie liegt.</p>
-      <p class="small mute"><b>Verkaufen:</b> Bei einem Schlusskurs von mindestens +50 %, spätestens nach 250 Börsentagen (12 Monaten).${st ? ` In deiner Watchlist erreichten ${st.ziel_pct} % der Käufe die +50 %, im schlechtesten Zehntel lag man am Ende ${num1(st.schlecht10)} oder tiefer.` : ""}</p>
-      <p class="small mute">Gerechnet mit Schlusskursen, die am jeweiligen Tag bekannt waren. Ohne Gebühren, Steuern, Dividenden und Wechselkurse. Die Durchschnitte zählen nur Käufe, die schon wieder verkauft wären.</p></details></div>
+      <p class="small mute">Eine Aktie erscheint, wenn sie in einer Woche (5 Börsentage) mindestens 10 % gefallen ist, davor über ihrer steigenden 200-Tage-Linie stand und noch über dem Stopp der Wellenzählung liegt. Danach ist sie 20 Börsentage gesperrt.</p>
+      ${st ? `<p class="small mute">Nach 12 Wochen im Schnitt ${num1(st.mittel)}, üblich im Aufwärtstrend ${num1(st.normal_mittel)}. Verglichen mit derselben Aktie bleibt ein Vorsprung von ${num1(st.mehr).replace(" %", "")} Prozentpunkten. Im schlechtesten Zehntel lag man ${num1(st.schlecht10)} oder tiefer.</p>` : ""}
+      <p class="small mute">Der Rückblick nutzt nur Kurse, die am jeweiligen Tag bekannt waren. Er enthält aber nur Firmen, die heute auf der Watchlist stehen, und sieht deshalb eher zu gut aus. Ohne Verkauf am Stopp, Gebühren, Steuern und Wechselkurse.</p></details></div>
     <input type="search" id="rsQ" placeholder="Aktie suchen (alle Jahre)" aria-label="Rücksetzer nach Aktie durchsuchen" value="${escH(rsSuche)}"><div id="rsListe"></div>`;
   const liste = () => { const q = rsSuche.trim().toLowerCase(), xs = q ? RS.faelle.filter(f => f.name.toLowerCase().includes(q) || f.sym.toLowerCase().startsWith(q)) : letzte, L = document.getElementById("rsListe");
     if (!xs.length) { L.innerHTML = '<div class="empty">Kein Fall zu dieser Aktie.</div>'; return; }
     const gr = new Map(); xs.forEach(f => { const k = q ? f.d.slice(0, 4) : f.d.slice(0, 7); if (!gr.has(k)) gr.set(k, []); gr.get(k).push(f); });
-    L.innerHTML = [...gr].map(([k, fs], i) => { const m = fs.filter(f => f.erg != null), p = m.filter(f => f.erg > 0).length;
+    L.innerHTML = [...gr].map(([k, fs], i) => { const m = fs.filter(f => f.heute != null), p = m.filter(f => f.heute > 0).length;
       return `<details class="rsm" ${i < 2 || q ? "open" : ""}><summary><b>${q ? k : `${MONATE_LANG[+k.slice(5) - 1]} ${k.slice(0, 4)}`}</b><span class="small mute">${m.length ? `${p} von ${m.length} im Plus` : `${fs.length} ${fs.length === 1 ? "Fall" : "Fälle"}`}</span></summary>${fs.map(f => rsZeile(f, q ? dateDe(f.d) : wdKurz(f.d))).join("")}</details>`; }).join("");
     rsKlicks(L); };
   document.getElementById("rsQ").oninput = e => { rsSuche = e.target.value; liste(); }; liste();
@@ -1278,25 +1262,13 @@ function vTabSetzen(t){
 }
 document.querySelectorAll("[data-vtab]").forEach(b => b.onclick = () => vTabSetzen(b.dataset.vtab));
 // Ergebnis einer Kaufaufgabe, wenn man den späteren Verkaufsaufgaben folgt: Ziel 1/2 = je 1/3, Stufe 3/4 = Rest.
-function spAm(tag){ if (!RS || !RS.spT || !RS.spT.length) return null; let v = null; for (const d of RS.spT) { if (d > tag) break; v = RS.sp[d]; } return v; }
 function kaufErgebnis(tag, t){
   const a = DATA.find(x => x.symbol === t.symbol); if (!a || !t.kurs || tag >= STAND) return null;
-  let rest = 1, erg = 0, bis = null, spx = 0; const s0 = spAm(tag), spSeit = d => s0 ? spAm(d) / s0 - 1 : 0;
+  let rest = 1, erg = 0, bis = null;
   for (const d of Object.keys(VH.tage).sort()) { if (d <= tag || rest < .01) continue;
     VH.tage[d].filter(x => x.symbol === t.symbol && x.typ === "verkauf" && !x.blockiert && x.kurs).forEach(x => {
-      const teil = x.stufe >= 3 ? rest : Math.min(rest, 1 / 3); erg += teil * (x.kurs / t.kurs - 1); spx += teil * spSeit(d); rest -= teil; if (rest < .01) bis = d; }); }
-  return {pct: (erg + Math.max(0, rest) * (a.kurs / t.kurs - 1)) * 100, bis, teils: rest < .99 && !bis, spx: s0 ? (spx + Math.max(0, rest) * spSeit(STAND)) * 100 : null};
-}
-// Beide Prinzipien und der S&P 500 im jeweils selben Zeitraum
-function renderVergleich(){
-  const el = document.getElementById("vVergl"), tage = Object.keys(VH.tage).sort(), ab = tage[0]; if (!ab || !RS || !RS.faelle.length) { el.hidden = true; return; }
-  const e = []; tage.forEach(d => VH.tage[d].forEach(t => { if (t.typ === "kauf" && !t.blockiert) { const r = kaufErgebnis(d, t); if (r && r.spx != null) e.push([r.pct, r.spx]); } }));
-  const r = RS.faelle.filter(f => f.d >= ab && f.erg != null && f.spx != null).map(f => [f.erg, f.spx]);
-  if (!e.length && !r.length) { el.hidden = true; return; } el.hidden = false;
-  const o = (xs, i) => xs.reduce((s, x) => s + x[i], 0) / xs.length, c = v => `<b class="${v >= 0 ? "pos" : "neg"}">${num1(v)}</b>`;
-  const z = (n, xs) => xs.length ? `<tr><th scope="row">${n}</th><td>${xs.length}</td><td>${Math.round(xs.filter(x => x[0] > 0).length / xs.length * 100)} %</td><td>${c(o(xs, 0))}</td><td>${num1(o(xs, 1))}</td></tr>` : "";
-  el.innerHTML = `<b class="vvt">Welches Prinzip liegt vorn?</b><table><thead><tr><td></td><th scope="col">Käufe</th><th scope="col">im Plus</th><th scope="col">Ø je Kauf</th><th scope="col">S&P 500</th></tr></thead><tbody>${z("Elliott", e)}${z("Rücksetzer", r)}</tbody></table>
-    <p class="small mute">Alle Käufe seit ${dateDe(ab)} bis heute oder bis zum Verkauf. Die Spalte S&P 500 zeigt, was der Index in genau denselben Zeiträumen gebracht hat. ${RS.seit > ab ? `Rücksetzer vor dem ${dateDe(RS.seit)} sind Rückblick. ` : ""}Wirklich aussagekräftig wird das erst nach vielen Monaten.</p>`;
+      const teil = x.stufe >= 3 ? rest : Math.min(rest, 1 / 3); erg += teil * (x.kurs / t.kurs - 1); rest -= teil; if (rest < .01) bis = d; }); }
+  return {pct: (erg + Math.max(0, rest) * (a.kurs / t.kurs - 1)) * 100, bis, teils: rest < .99 && !bis};
 }
 function renderBilanz(){
   const ks = [], vs = [];
@@ -1308,7 +1280,7 @@ function renderBilanz(){
   const so = [...ks].sort((a, b) => b.pct - a.pct), best = so[0], schw = so[so.length - 1], runter = vs.filter(x => x < 0).length;
   const stufen = [1, 2, 3].map(n => [n, ks.filter(x => Math.min(3, x.t.tranche) === n)]).filter(x => x[1].length)
     .map(([n, xs]) => `Teilkauf ${n}: ${plus(xs)} von ${xs.length} im Plus, Ø ${f(o(xs.map(x => x.pct)))}`).join(" · ");
-  el.innerHTML = `<div class="vbk"><div><b>${Math.round(plus(ks) / ks.length * 100)} %</b><span>Elliott: ${plus(ks)} von ${ks.length} Käufen im Plus</span></div>
+  el.innerHTML = `<div class="vbk"><div><b>${Math.round(plus(ks) / ks.length * 100)} %</b><span>Trefferquote: ${plus(ks)} von ${ks.length} Käufen im Plus</span></div>
       <div>${f(o(ks.map(x => x.pct)))}<span>im Schnitt je Kauf</span></div>
       ${vs.length ? `<div><b>${runter} von ${vs.length}</b><span>Verkäufen: Kurs steht heute tiefer (Ø ${num1(o(vs))})</span></div>` : ""}
       <div class="vbt"><span>Bester: ${escH(best.t.name)} ${f(best.pct)}</span><span>Schwächster: ${escH(schw.t.name)} ${f(schw.pct)}</span></div></div>
@@ -1321,7 +1293,7 @@ async function verlaufOeffnen(){
   vTabSetzen(vTab);
   if (!vSel) vSel = [...tage].reverse().find(d => h.tage[d].length) || STAND || isoD(new Date());
   const d = new Date(vSel + "T12:00:00"); vMonat = new Date(d.getFullYear(), d.getMonth(), 1);
-  renderVergleich(); renderBilanz(); renderVerlauf();
+  renderBilanz(); renderVerlauf();
 }
 function renderVerlauf(){
   const h = VH || {tage: {}}, tage = Object.keys(h.tage).sort(), erst = tage[0], letzt = tage[tage.length - 1];
@@ -1335,7 +1307,7 @@ function renderVerlauf(){
   if (lead < 5) html += '<span class="vday leer"></span>'.repeat(lead);
   for (let d = new Date(vMonat); d.getMonth() === vMonat.getMonth(); d.setDate(d.getDate() + 1)) {
     const wd = d.getDay(); if (wd === 0 || wd === 6) continue;
-    const iso = isoD(d), xs = h.tage[iso], k = xs ? xs.filter(t => t.typ === "kauf").length : 0, v = xs ? xs.length - k : 0, r = xs ? (rsTag[iso] || []).length + (rsVerk[iso] || []).length : 0;
+    const iso = isoD(d), xs = h.tage[iso], k = xs ? xs.filter(t => t.typ === "kauf").length : 0, v = xs ? xs.length - k : 0, r = xs && rsTag[iso] ? rsTag[iso].length : 0;
     const bekannt = !!xs, zukunft = letzt && iso > letzt;
     html += `<button type="button" class="vday${bekannt ? "" : " aus"}${iso === vSel ? " sel" : ""}${iso === STAND ? " heute" : ""}" data-d="${iso}" ${bekannt ? "" : "disabled"}
       aria-label="${wdKurz(iso)} ${bekannt ? `${k} Käufe, ${v} Verkäufe${r ? `, ${r} Rücksetzer` : ""}` : (zukunft ? "noch offen" : "keine Daten")}">
@@ -1349,8 +1321,8 @@ function renderVerlaufTag(){
   const xs = ((VH && VH.tage[vSel]) || []).slice().sort((a, b) => (a.typ > b.typ ? 1 : -1) || (b.empfohlen ? 1 : 0) - (a.empfohlen ? 1 : 0));
   const el = document.getElementById("vTag");
   const titel = `<h3 class="vth">${wdKurz(vSel)}${vSel === STAND ? ' <span class="mute small">heute</span>' : ""}</h3>`;
-  const rs = rsTag[vSel] || [], rv = rsVerk[vSel] || [], rsTeil = rs.length + rv.length ? `<div class="grp">Rücksetzer-Prinzip · ${rs.length + rv.length}</div>` + rs.map(f => rsZeile(f)).join("") + rv.map(f => rsZeile(f, "Verkauf", true)).join("") : "";
-  if (!xs.length) { el.innerHTML = titel + '<div class="empty">An diesem Abend gab es keine Elliott-Aufgabe.</div>' + rsTeil; rsKlicks(el); return; }
+  const rs = rsTag[vSel] || [], rsTeil = rs.length ? `<div class="grp">Rücksetzer im Aufwärtstrend · ${rs.length}</div>` + rs.map(f => rsZeile(f)).join("") : "";
+  if (!xs.length) { el.innerHTML = titel + '<div class="empty">An diesem Abend gab es keine Kauf- oder Verkaufsaufgabe.</div>' + rsTeil; rsKlicks(el); return; }
   const zeile = t => { const a = DATA.find(x => x.symbol === t.symbol), jetzt = a ? a.kurs : null, cur = t.currency || (a && a.currency) || "";
     const ch = jetzt != null && t.kurs ? (jetzt / t.kurs - 1) * 100 : null, gut = ch == null ? "" : ((t.typ === "kauf") === (ch >= 0) ? "pos" : "neg");
     const r = t.typ === "kauf" && !t.blockiert ? kaufErgebnis(vSel, t) : null, erg = r ? r.pct : (t.typ !== "kauf" && vSel < STAND ? ch : null);
