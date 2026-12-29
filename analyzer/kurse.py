@@ -4,7 +4,7 @@ Stündlicher Kurs-Lauf während der Börsenzeiten: python -m analyzer.kurse
 Schreibt nur docs/kurse.json (Kurse, Tagesveränderung, Kursband, Ausreißer). Aufgaben, Signale, Verlauf und
 Trefferquote entstehen weiterhin ausschließlich im Abendlauf mit Schlusskursen.
 
-"vorlaeufig" zeigt, welche Aufgabe es abends gäbe, wenn die Kurse so blieben. Gerechnet wird mit derselben
+"vorlaeufig" (Elliott) und "vorlaeufig_rs" (Rücksetzer) zeigen, welche Aufgabe es abends gäbe, wenn die Kurse so blieben. Gerechnet wird mit derselben
 Logik wie abends, aber auf einer Kopie des Aufgaben-Gedächtnisses.
 
 Mit --probe wird der letzte Börsentag nachgerechnet und nur ausgegeben, nichts gespeichert.
@@ -22,6 +22,7 @@ from pathlib import Path
 import pandas as pd
 
 from analyzer import aufgaben as AUF
+from analyzer import ruecksetzer as RS
 from analyzer.elliott import analyze
 from analyzer.market import INDIZES
 
@@ -126,6 +127,11 @@ def rechnen(docs: Path = DOCS, probe: bool = False) -> dict | None:
     except Exception as e:
         print(f"Vorläufige Aufgaben: {e}", file=sys.stderr)
         vor = None
+    try:
+        vor_rs = RS.vorlaeufig(RS.lesen(docs / "ruecksetzer.json"), live, aktien)
+    except Exception as e:
+        print(f"Vorläufige Rücksetzer: {e}", file=sys.stderr)
+        vor_rs = None
 
     idx = []
     for sym, name in INDIZES:
@@ -137,7 +143,7 @@ def rechnen(docs: Path = DOCS, probe: bool = False) -> dict | None:
     return {"erstellt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "abend": abend["erstellt"],
             "dauer_s": round(time.time() - t0), "kurse": kurse, "indizes": idx,
             "ausreisser": [ein(s) for s in beweg if abs(kurse[s]["t"]) >= 10], "top_bewegungen": [ein(s) for s in beweg[:6]],
-            "vorlaeufig": vor}
+            "vorlaeufig": vor, "vorlaeufig_rs": vor_rs}
 
 
 def main() -> int:
@@ -148,6 +154,7 @@ def main() -> int:
         return 0
     print(f"{len(j['kurse'])} Aktien mit neuem Kurs, {len(j['indizes'])} Indizes, {j['dauer_s']} s")
     print("Vorläufig:", json.dumps(j["vorlaeufig"], ensure_ascii=False))
+    print("Vorläufig Rücksetzer:", json.dumps(j["vorlaeufig_rs"], ensure_ascii=False))
     if probe:
         abend = json.loads((DOCS / "data.json").read_text(encoding="utf-8"))
         s = lambda xs: sorted((x["symbol"], x["typ"], x.get("tranche") or x.get("stufe")) for x in xs or [])
