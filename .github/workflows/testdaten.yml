@@ -1,0 +1,73 @@
+name: Testdaten (vorübergehend)
+
+# Legt Tageskurse für einen Rückblick-Test im getrennten Zweig "testdaten" ab. Das Dashboard bleibt unberührt.
+# Wird nur von Hand gestartet und nach dem Test wieder entfernt.
+on:
+  workflow_dispatch:
+    inputs:
+      aktion:
+        default: "holen"
+        type: choice
+        options: ["holen", "aufraeumen"]
+
+permissions:
+  contents: write
+
+jobs:
+  daten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zweig entfernen
+        if: inputs.aktion == 'aufraeumen'
+        run: git push origin --delete testdaten
+      - uses: actions/setup-python@v5
+        if: inputs.aktion == 'holen'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: inputs.aktion == 'holen'
+        run: pip install -r requirements.txt
+      - name: Kurse holen
+        if: inputs.aktion == 'holen'
+        run: |
+          cat > /tmp/holen.py <<'PY'
+          import csv, time
+          import numpy as np, pandas as pd, yfinance as yf
+          wl = [r["symbol"] for r in csv.DictReader(open("watchlist.csv", encoding="utf-8"))]
+          us16 = "AAPL ABBV ABT ACN AIG ALL AMGN AMZN AXP BA BAC BIIB BK BLK BMY BRK-B C CAT CL CMCSA COF COP COST CSCO CVS CVX DD DHR DIS DUK EMR EXC F META FDX GD GE GILD GM GOOGL GS HAL HD HON IBM INTC JNJ JPM KMI KO LLY LMT LOW MA MCD MDLZ MDT MET MMM MO MRK MS MSFT NEE NKE ORCL OXY BKNG PEP PFE PG PM PYPL QCOM SBUX SLB SO SPG T TGT TXN UNH UNP UPS USB RTX V VZ WBA WFC WMT XOM".split()
+          de16 = "ADS ALV BAS BAYN BEI BMW CBK CON MBG DB1 DBK DHL DTE EOAN FME FRE HEI HEN3 IFX LHA MRK MUV2 PSM RWE SAP SIE TKA VNA VOW3".split()
+          syms = list(dict.fromkeys(wl + us16 + [d + ".DE" for d in de16] + ["^GSPC", "^STOXX", "^GDAXI", "SPY"]))
+          teile = {}
+          for i in range(0, len(syms), 50):
+              p = syms[i:i + 50]
+              for v in range(3):
+                  fehl = [s for s in p if s not in teile]
+                  if not fehl: break
+                  d = yf.download(fehl, period="10y", interval="1d", auto_adjust=False, group_by="ticker", threads=6, progress=False)
+                  for s in fehl:
+                      try:
+                          x = d[s].dropna(subset=["Close"])
+                          if len(x) > 50: teile[s] = x
+                      except Exception as e: print(s, e)
+                  time.sleep(3)
+          tage = pd.DatetimeIndex(sorted(set().union(*[x.index for x in teile.values()])))
+          namen = list(teile)
+          felder = {f: np.stack([teile[s][f].reindex(tage).to_numpy("float32") for s in namen]) for f in ["Open", "High", "Low", "Close", "Adj Close", "Volume"]}
+          np.savez_compressed("/tmp/kurse.npz", tage=tage.strftime("%Y-%m-%d").to_numpy("U10"), namen=np.array(namen), wl=np.array(wl), us16=np.array(us16), de16=np.array([x + ".DE" for x in de16]), **{k.replace(" ", ""): v for k, v in felder.items()})
+          print(len(namen), "Aktien", len(tage), "Tage", "fehlt:", [s for s in syms if s not in teile])
+          PY
+          python /tmp/holen.py
+          ls -la /tmp/kurse.npz
+      - name: Ablegen
+        if: inputs.aktion == 'holen'
+        run: |
+          git config user.name "elliott-bot"
+          git config user.email "elliott-bot@users.noreply.github.com"
+          git checkout --orphan testdaten
+          git rm -rqf .
+          cp /tmp/kurse.npz .
+          git add kurse.npz
+          git commit -qm "Testdaten"
+          git push -f origin testdaten
