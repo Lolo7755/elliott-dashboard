@@ -305,9 +305,13 @@ def main() -> int:
     except Exception as e:
         print(f"Aufgaben-Verlauf-Fehler {e}", file=sys.stderr)
 
-    # Rücksetzer-Prinzip: eigene Kauf- und Verkaufsregel, getrennt von den Elliott-Aufgaben
+    # Rücksetzer im Aufwärtstrend: eigene Gruppe, getrennt von den normalen Aufgaben
+    rs_heute = None
     try:
-        RS.speichern(DOCS, kurse, {r["symbol"]: r for r in results}, mkt["tage"]["spx"] if mkt else None)
+        rs = RS.berechnen(kurse, {r["symbol"]: r for r in results}, RS.lesen(DOCS / "ruecksetzer.json"))
+        (DOCS / "ruecksetzer.json").write_text(json.dumps(rs, ensure_ascii=False), encoding="utf-8")
+        rs_heute = RS.heute(rs, results, aufgaben)
+        print(f"Rücksetzer heute: {[x['symbol'] for x in rs_heute]}  Statistik: {json.dumps(rs['statistik'], ensure_ascii=False)}")
     except Exception as e:
         print(f"Rücksetzer-Fehler {e}", file=sys.stderr)
 
@@ -395,7 +399,7 @@ def main() -> int:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     (DOCS / "data.json").write_text(
         json.dumps({"erstellt": now, "modus": "schnell" if SCHNELL else "voll", "dauer_s": round(time.time() - t_start), "trefferquote": gesamt, "markt": markt, "ausreisser": ausreisser,
-                    "top_bewegungen": top, "marktfilter": marktfilter, "empfehlungen": empfehlungen, "aufgaben": aufgaben, "kommentar": kommentar,
+                    "top_bewegungen": top, "marktfilter": marktfilter, "empfehlungen": empfehlungen, "aufgaben": aufgaben, "ruecksetzer": rs_heute, "kommentar": kommentar,
                     "live_bilanz": live_stat, "chancen": chancen, "wichtige_news": wichtige_news,
                     "aktien": summary, "fehler": errors}, ensure_ascii=False),
         encoding="utf-8",
