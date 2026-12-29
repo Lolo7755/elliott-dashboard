@@ -237,7 +237,7 @@ const HM_SCALE = {tag: 3, woche: 7, monat: 14, ytd: 40};
 const escH = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const aufgabeVon = sym => (RAW.aufgaben || []).find(t => t.symbol === sym);
 const KURZNAME = {"0939.HK": "CCB", "1288.HK": "Agri Bank", "1398.HK": "ICBC", "3988.HK": "BoC", "3328.HK": "BoCom", "3968.HK": "CMB", "0857.HK": "PetroCh.", "0941.HK": "Ch. Mobile", "1088.HK": "Shenhua",
-  "2318.HK": "Ping An", "2628.HK": "China Life", "0883.HK": "CNOOC", "8306.T": "MUFG", "8316.T": "SMFG", "8058.T": "Mitsub.", "9983.T": "Uniqlo", "8035.T": "Tokyo El.", "000660.KS": "SK Hynix", "D05.SI": "DBS"};
+  "2318.HK": "Ping An", "2628.HK": "China Life", "0883.HK": "CNOOC", "8306.T": "MUFG", "8316.T": "SMFG", "8058.T": "Mitsub.", "9983.T": "Uniqlo", "8035.T": "Tokyo El.", "000660.KS": "SK Hynix", "D05.SI": "DBS", "7011.T": "Mitsub. H."};
 function kachelText(a){ if (KURZNAME[a.symbol]) return KURZNAME[a.symbol]; // Zahlenkürzel (Asien) sagen niemandem etwas – dort den Namen nehmen
   const s = a.symbol.replace(/\.[A-Z]{1,3}$/, ""); return /^\d/.test(s) ? a.name.split(" ")[0] : s; }
 function hexRgb(h){ h = h.trim().replace("#", ""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }

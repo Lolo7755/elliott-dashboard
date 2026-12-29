@@ -1,6 +1,10 @@
 {
-  "version": "2026-12-29.2",
+  "version": "2026-12-29.3",
   "aenderungen": [
+    {"version": "2026-12-29.3", "datum": "29.12.2026", "punkte": [
+      "46 neue Aktien ab dem Abendlauf (gegen 22:15 Uhr): Kernkraft und Stromnetze, europäische Rüstung, Rohstoffe, Gesundheit, Banken und mehr",
+      "Neue Länder: Norwegen, Finnland, Österreich, Polen, Israel, Mexiko und Südafrika"
+    ]},
     {"version": "2026-12-29.2", "datum": "29.12.2026", "punkte": [
       "Das Rücksetzer-Prinzip von heute Nachmittag ist wieder entfernt, der vorherige Stand ist zurück"
     ]},
