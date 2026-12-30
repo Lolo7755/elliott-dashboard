@@ -31,6 +31,7 @@ from analyzer.extras import fetch_meta, fetch_news, fetch_quartale, fetch_termin
 from analyzer.market import fetch_market
 from analyzer.scenarios import build as build_scenarios
 from analyzer.score import entscheidungscheck
+from analyzer import handelstag as HT
 from analyzer import marktfilter as MF
 from analyzer import journal as J
 from analyzer import aufgaben as AUF
@@ -95,10 +96,16 @@ def fetch(symbol: str):
     df.index = pd.DatetimeIndex(df.index).tz_localize(None).normalize()
     # Leere Kurszeilen (Yahoo liefert nachts für den letzten Tag teils nur das Datum) zuerst entfernen: sonst
     # verdrängen sie echte Kurse, und der Schutz gegen veraltete Daten in main() erkennt den alten Stand nicht.
-    df = df.dropna(subset=["High", "Low", "Close"])
+    voll = df.dropna(subset=["High", "Low", "Close"])
+    leer = [d for d in df.index.unique() if d not in voll.index]
+    # Laufenden Handelstag weglassen (z. B. Tokio, wenn der Nachtlauf startet): Es zählen nur Schlusskurse
+    df = HT.nur_fertige(voll[~voll.index.duplicated(keep="last")].sort_index(), symbol)
     if df.empty:
         raise ValueError("keine Kursdaten")
-    df = df[~df.index.duplicated(keep="last")].sort_index()
+    try:
+        df = HT.nachtragen(df, leer, symbol, t)
+    except Exception as e:
+        print(f"     {symbol}: letzter Tag nicht nachgetragen ({e})", file=sys.stderr)
     try:
         cur = t.fast_info.get("currency") or ""
     except Exception:
@@ -179,7 +186,7 @@ def main() -> int:
             res["datei"] = datei(sym)
             res["quartale"] = fetch_quartale(ticker)
             res["analysten"] = fetch_analysts(ticker, res["kurs"])
-            res["meta"] = fetch_meta(ticker)
+            res["meta"] = fetch_meta(ticker, sym, (prev or {}).get("meta"))
             res["termine"] = fetch_termine(ticker)
             res["news"] = fetch_news(ticker, name=item["name"])
             try:

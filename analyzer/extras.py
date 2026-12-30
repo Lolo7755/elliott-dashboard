@@ -34,10 +34,17 @@ def _info(ticker) -> dict:
         return {}
 
 
-def fetch_meta(ticker) -> dict:
+# Angaben für Aktien, bei denen Yahoo Land und Branche nicht mitliefert
+META_ERSATZ = {"FISV": {"sektor": "Technologie", "land": "USA", "branche": "Information Technology Services"}}
+
+
+def fetch_meta(ticker, symbol: str = "", vorher: dict | None = None) -> dict:
+    """Land und Branche. Liefert Yahoo nichts, gilt die letzte bekannte Angabe, sonst META_ERSATZ."""
     info = _info(ticker)
     s, c = info.get("sector"), info.get("country")
-    return {"sektor": SECTOR_DE.get(s, s), "land": COUNTRY_DE.get(c, c), "branche": info.get("industry")}
+    neu = {"sektor": SECTOR_DE.get(s, s), "land": COUNTRY_DE.get(c, c), "branche": info.get("industry")}
+    ersatz = META_ERSATZ.get(symbol, {})
+    return {k: v or (vorher or {}).get(k) or ersatz.get(k) for k, v in neu.items()}
 
 
 def _to_date(x):
