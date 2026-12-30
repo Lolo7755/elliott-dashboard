@@ -1,6 +1,10 @@
 {
-  "version": "2026-12-29.3",
+  "version": "2026-12-30.1",
   "aenderungen": [
+    {"version": "2026-12-30.1", "datum": "30.12.2026", "punkte": [
+      "Aufgaben entstehen nur noch aus Schlusskursen. Nächtliche Zwischenstände aus Asien zählen nicht mehr mit",
+      "Kurz nach 22 Uhr sind Asien, Europa und die USA auf dem Stand desselben Tages"
+    ]},
     {"version": "2026-12-29.3", "datum": "29.12.2026", "punkte": [
       "46 neue Aktien ab dem Abendlauf (gegen 22:15 Uhr): Kernkraft und Stromnetze, europäische Rüstung, Rohstoffe, Gesundheit, Banken und mehr",
       "Neue Länder: Norwegen, Finnland, Österreich, Polen, Israel, Mexiko und Südafrika"
