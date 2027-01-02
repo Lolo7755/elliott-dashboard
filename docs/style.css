@@ -40,6 +40,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.015em}
 .logo{width:36px;height:36px;flex:none;filter:drop-shadow(0 4px 10px rgba(20,184,166,.35))}
 .brand h1{font-size:18px;margin:0;font-weight:800}
 .brand small{display:block;color:var(--mute);font-size:12px}
+.brand .takt{font-size:11px;margin-top:1px} .brand .takt b{font-weight:600;color:var(--txt)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--panel);
   color:var(--txt);text-decoration:none;font:500 13px var(--font);cursor:pointer}
